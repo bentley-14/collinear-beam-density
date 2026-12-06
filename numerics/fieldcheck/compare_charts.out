@@ -1,0 +1,64 @@
+Exact symbolic comparison of the chart maps between the regular chart (pair 23) and the chart of red.py in the
+code with the Lean definitions. Identification claims (ComputedCertificate.lean header): `from_lc` is
+`fromLC pair23` (inside `hxLC`), and "`fromLC q = z` implies `to_lc z = q` on the box, the branch being fixed by
+the reference number" (inside `huniq`).
+
+Transcriptions, all by hand, term by term:
+  LEAN    : CertificateChart.lean (PairMatrix, S3, pair23, E1, E2, mPrime, fromLC);
+            BranchInteger.lean (D2, codeArg);
+  PAIRS   : lc.py (PAIRS[23]) and krawczyk.pair_enclosure, checked to enclose pair23;
+  FROM    : lc.py `from_lc`, floating point;
+  FROMJ   : jets.py `from_lc_jets`, the validated map used by krawczyk.seg_box / family.seg_sig,
+            values and the 6 x 6 Jacobian (against the derivative of the Lean fromLC);
+  TO      : lc.py `to_lc`, floating point, applied to fromLC(y);
+  TOJ     : jets.py `to_lc_jets`, the validated map, applied to fromLC(y) (values).
+  CJARG   : jets.py `cjarg`, the angle part of both validated maps, against Lean codeArg.
+
+Variables: y = (p, q, wr, wi, nr, ni, phi) in the regular chart (xi = p + i q, omega = wr + i wi, nu = nr + i ni).
+Root symbols: r4 = (1 + |xi|^4)^(1/4) (so mPrime = r4^3), sE1 = |E1| (square |E1|^2).
+Branches. The square root of to_lc is taken (TO) as the root closest to the reference sref and (TOJ) as
+g sqrt(w / g^2) with the principal square root (half-angle formula). Here this is encoded by the branch
+condition Re(xi / g) > 0 (resp. Re(xi conj sref) > 0): the positive square root of TOJ's radicand A is written as
+Re(xi / g), and the transcription asserts exactly that A = Re(xi / g)^2; then the root returned is xi. That the
+reference number lies on this side on the whole box is verified by the interval computation, not here.
+Output: compare_charts.out (this directory).
+
+pair matrix: lc.PAIRS[23] = [[1/2, -S3], [-S3, -1/2]] in the layout c[0,0]=c11, c[0,1]=c12, c[1,0]=c21, c[1,1]=c22, and krawczyk.pair_enclosure encloses Lean pair23 exactly (rational test): True
+
+LEAN fromLC pair23 - FROM from_lc (lc.py), complex components
+  zeta: reduced numerator 0
+  beta1: reduced numerator 0
+  beta2: reduced numerator 0
+LEAN fromLC pair23 - FROMJ from_lc_jets values (jets.py)
+  component 0 (x (Re zeta)): reduced numerator 0
+  component 1 (y (Im zeta)): reduced numerator 0
+  component 2 (a (Re beta1)): reduced numerator 0
+  component 3 (b (Im beta1)): reduced numerator 0
+  component 4 (c (Re beta2)): reduced numerator 0
+  component 5 (d (Im beta2)): reduced numerator 0
+FROMJ Jacobian entries - derivative of LEAN fromLC (36 entries; roots differentiated through their relations)
+  all 36 entries reduce to 0, angle column 0: True
+
+CJARG value on E1 - LEAN codeArg(h, k, E1 pair23 y) (arg h + 2 pi k = A_h): reduced numerator 0
+  (arctan is injective, so equal tangents of the two arctan terms give equal values)
+CJARG gradient on E1 - derivative of LEAN codeArg(h, k, E1 pair23 y): all 6 entries reduce to 0: True
+
+TO to_lc (lc.py) applied to LEAN fromLC pair23 y, on the branch of the reference:
+  radicand of m: |D2|^2/N - (1/r4)^4 (so m = r4^-3, the positive root): reduced numerator 0
+  square root: D1/D2 - xi^2 (so the square root of lc.to_lc is +-xi; the sign of sref picks xi): reduced numerator 0
+  nu:    m B2/D2 - nu: reduced numerator 0
+  omega: conj(xi) m B1/(2 D2) - omega: reduced numerator 0
+  angle: D2(fromLC y) * E1(y) - 1 (so arg D2 = -arg E1 mod 2 pi and phi + arg E1 + arg D2 = phi mod 2 pi): reduced numerator 0
+  Lean D2 (BranchInteger.lean) - code D2 (lc.to_lc, jets.to_lc_jets) at zeta: reduced numerator 0
+TOJ to_lc_jets (jets.py) applied to LEAN fromLC pair23 y, branch Re(xi/g) > 0 (radicands asserted exactly inside):
+  component 0: TOJ - y: reduced numerator 0
+  component 1: TOJ - y: reduced numerator 0
+  component 2: TOJ - y: reduced numerator 0
+  component 3: TOJ - y: reduced numerator 0
+  component 4: TOJ - y: reduced numerator 0
+  component 5: TOJ - y: reduced numerator 0
+
+Negative control (component b of FROMJ perturbed by 1e-12 p): reduces to 0: False (must be False)
+Negative control (TOJ nu perturbed by 1e-12 q): reduces to 0: False (must be False)
+
+RESULT: IDENTICAL: from_lc = from_lc_jets = Lean fromLC pair23 (values; the validated Jacobian equals the derivative of fromLC); to_lc and to_lc_jets invert fromLC exactly on the branch of the reference number; cjarg is Lean codeArg (value and gradient); D2 E1 = 1 on the chart.

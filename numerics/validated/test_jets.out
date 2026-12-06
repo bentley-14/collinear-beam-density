@@ -1,0 +1,5 @@
+60 chart-change calls, 0 failures
+largest amount by which a floating point value lies outside its enclosure: 0.0e+00 (rounding level expected)
+largest distance of a finite-difference derivative from its enclosure: 1.2e-09 (finite-difference error expected, about 1e-8)
+largest width of a point Jacobian enclosure: 1.7e-13
+arctan enclosure on [-1/2, 1/2]: 0 of 2001 points outside or wider than t^5/5 at t = 1/2

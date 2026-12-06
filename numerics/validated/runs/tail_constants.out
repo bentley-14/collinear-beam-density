@@ -1,0 +1,17 @@
+Lean: K1 = 11161/5000, K2 = 1 (EndToEndAnalytic.lean)
+RATIONAL_FRAMES tail factor at L^-: brow' = 3.0467547017020227 (float used), exact sum |W'^-1_3j| = 3.0467547017020227; float >= exact: True; >= K1 = 11161/5000: True  (ratio 1.364911)
+RATIONAL_FRAMES tail factor at E^+: brow' = 1.0 (float used), exact sum |W'^-1_3j| = 1; float >= exact: True; >= K2 = 1: True  (ratio 1.000000)
+float-frame tail factor (manifolds.cone_constants, r = 1e-09) at L: brow = 3.046754701702089 >= K1: True
+float-frame tail factor (manifolds.cone_constants, r = 1e-06) at L: brow = 3.046754701702089 >= K1: True
+float-frame tail factor (manifolds.cone_constants, r = 0.0001) at L: brow = 3.046754701702089 >= K1: True
+float-frame tail factor (manifolds.cone_constants, r = 1e-09) at E: brow = 1.0000000000000675 >= K2: True
+float-frame tail factor (manifolds.cone_constants, r = 1e-06) at E: brow = 1.0000000000000675 >= K2: True
+float-frame tail factor (manifolds.cone_constants, r = 0.0001) at E: brow = 1.0000000000000675 >= K2: True
+RadiusLminus.lean aL = 1224744871391589/1000000000000000; constant of lean_radii (frame_*.json) = 1224744871391589/1000000000000000: equal
+RadiusLminus.lean ell0 = 30071/10000000000000; constant of lean_radii (frame_*.json) = 30071/10000000000000: equal
+RadiusLminus.lean ellK = 251693/10000; constant of lean_radii (frame_*.json) = 251693/10000: equal
+RadiusEplus.lean bE = 166196746779531/250000000000000; constant of lean_radii (frame_*.json) = 166196746779531/250000000000000: equal
+RadiusEplus.lean ell0 = 1900003731/10000000000000000000; constant of lean_radii (frame_*.json) = 1900003731/10000000000000000000: equal
+RadiusEplus.lean ellK = 224923/2500; constant of lean_radii (frame_*.json) = 224923/2500: equal
+
+ALL HOLD: the printed rotation enclosures (run_family.tails in RATIONAL_FRAMES mode) imply henc with K1 = 11161/5000, K2 = 1

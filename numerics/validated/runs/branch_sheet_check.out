@@ -1,0 +1,11 @@
+a_plus: 129 intervals, 129 entering nodes, smallest ratio 0.9958419198
+a_minus: 173 intervals, 173 entering nodes, smallest ratio 0.9982724705
+a_bridge: 4 intervals, 4 entering nodes, smallest ratio 0.9982844968
+f0_up: 105 intervals, 105 entering nodes, smallest ratio 0.9989895541
+f0_dn: 68 intervals, 68 entering nodes, smallest ratio 0.9991204592
+f1_up: 89 intervals, 89 entering nodes, smallest ratio 0.9991278742
+f1_dn: 109 intervals, 109 entering nodes, smallest ratio 0.9990876310
+f2_up: 136 intervals, 136 entering nodes, smallest ratio 0.9991434704
+f2_dn: 300 intervals, 300 entering nodes, smallest ratio 0.9993780041
+f3u: 165 intervals, 165 entering nodes, smallest ratio 0.9997879863
+ALL PASS: 1278 entering nodes, Re(xi conj g)/|g|^2 >= 0.9958419198

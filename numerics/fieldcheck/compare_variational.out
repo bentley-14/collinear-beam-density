@@ -1,0 +1,35 @@
+Exact symbolic comparison of the linearized (variational) equations used by the code with the Lean derivative.
+Identification claim (ComputedCertificate.lean header, `hnd`): "the code's linearized system is the Lean variational
+system". Here the pointwise part: the derivative jets that the validated integrator carries (ND = 7, seeded with the
+identity, red.rstep_r / lc.gstep_r) are, at order 0, the Jacobian of the field, and that Jacobian is the Lean one.
+
+Transcriptions, all by hand, term by term:
+  LEAN    : RadiusEplusJac.lean (`dN dP dM dNrN diP3 diM3 dF1r dF1i dF2r dF2i dv jac`), the explicit derivative
+            of State.field; `fderiv_fieldVec_apply` (RadiusEplusJac.lean) proves fderiv fieldVec w u =
+            (jac (ofVec w) (ofVec u)).toVec at regular states. With State.N .. State.v of CollisionManifold.lean.
+  RJET    : red.py `rtaylor` at order k = 0 with first-order jets (c1.conv: product rule;
+            red.gpower at k = 0: d(s^alpha) = alpha s^alpha (1/s) ds). Entry (i, j) of the
+            Jacobian is the jet entry 1 + j of the order-1 coefficient of series i.
+  LJET    : lc.py `ltaylor` the same way, against the derivative of the Lean fieldLC
+            (CertificateChart.lean; Lean has no explicit Jacobian of fieldLC, so the comparison is with the
+            symbolic derivative of the transcribed Lean definition, roots differentiated through their relations),
+            and the angle row against the derivative of codeIntegrand (BranchInteger.lean).
+Not compared here: the structured jets of family.py (sj.py, blocks p >= 1 = derivatives along the family
+parameter); their block 0 uses the same two rules (sj.mul8_acc, sj.spow). The full `hnd` claim (a solution
+of the Lean variational problem gives a solution of the code's linear system, delta X_i = w(t_i) + c_i f(x_i)) is
+an argument about solutions, not an algebraic identity: NOT COMPARABLE here.
+Output: compare_variational.out (this directory).
+
+RJET (red.rtaylor jets, k = 0) Jacobian entry (i, j) - coefficient of u_j in LEAN jac component i
+  all 36 entries reduce to 0, psi column 0: True
+  (LEAN jac is linear in the direction u: True)
+  angle row (psi' = b): jet entries [0, 0, 0, 1, 0, 0, 0] (= e_b: True)
+
+LJET (lc.ltaylor jets, k = 0) Jacobian entry (i, j) - derivative of LEAN fieldLC component i in coordinate j
+  all 36 entries reduce to 0, phi column 0: True
+  angle row (D phi = |xi|^2 Im nu) against the derivative of LEAN codeIntegrand: all 6 entries reduce to 0: True
+
+Negative control (RJET entry (a, x) perturbed by 1e-12 y): reduces to 0: False (must be False)
+Negative control (LJET entry (Im omega, Re nu) perturbed by 1e-12 p): reduces to 0: False (must be False)
+
+RESULT: IDENTICAL: the derivative jets of rtaylor are the Lean jac (= fderiv fieldVec by fderiv_fieldVec_apply), all 36 entries; the derivative jets of ltaylor are the derivative of the Lean fieldLC, all 36 entries, and of codeIntegrand in the angle row.

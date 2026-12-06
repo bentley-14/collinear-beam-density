@@ -1,0 +1,4 @@
+interval   1: test passed (largest bound/radius 0.901), largest tight/rad 0.669 (50 s)
+interval   2: test passed (largest bound/radius 0.983), largest tight/rad 0.793 (97 s)
+interval   3: test passed (largest bound/radius 0.970), largest tight/rad 0.683 (142 s)
+interval   4: test passed (largest bound/radius 0.824), largest tight/rad 0.669 (181 s)

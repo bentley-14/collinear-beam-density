@@ -1,0 +1,49 @@
+Exact symbolic comparison of the reduced field of the code (numerics/validated/red.py) with
+Lean's `fieldVec` (lean/CollinearScattering/CollisionManifold.lean `State.field`, and
+lean/CollinearScattering/DensityStatement.lean `fieldVec`).
+
+Three transcriptions, all by hand, term by term:
+  LEAN  : State.field (CollisionManifold.lean) through fieldVec (DensityStatement.lean);
+  FLOAT : red.py `field`, the floating point field used for Newton and tests;
+  JET   : red.py `rtaylor` at order k = 0: the order-1 Taylor coefficient it writes,
+          (1/(k+1)) * (order-k coefficient of the right-hand side) = the right-hand side itself. This is the
+          field that the validated integrator actually encloses.
+
+Square roots are symbols with their defining relations:
+  sP = sqrt(P), sM = sqrt(M), sN = sqrt(N)   (positive symbols),
+  P = (a0 x + b0)^2 + (a0 y)^2,  M = (a0 x - b0)^2 + (a0 y)^2,  N = 1 + x^2 + y^2,
+  a0 = sqrt(3/2), b0 = sqrt(1/2)  (exact sympy surds).
+Each difference is put over a common denominator, and its numerator is reduced modulo
+sP^2 - P, sM^2 - M, sN^2 - N (polynomial remainder in sP, sM, sN); the field components are compared
+exactly, component by component.
+Output: compare_red_field.out (this directory).
+
+LEAN - FLOAT (red.py field)
+  component 0 (x): difference identically 0 without relations: True; numerator mod relations: 0
+  component 1 (y): difference identically 0 without relations: True; numerator mod relations: 0
+  component 2 (a): difference identically 0 without relations: True; numerator mod relations: 0
+  component 3 (b): difference identically 0 without relations: True; numerator mod relations: 0
+  component 4 (c): difference identically 0 without relations: True; numerator mod relations: 0
+  component 5 (d): difference identically 0 without relations: True; numerator mod relations: 0
+
+LEAN - JET (red.py rtaylor, k=0)
+  component 0 (x): difference identically 0 without relations: True; numerator mod relations: 0
+  component 1 (y): difference identically 0 without relations: True; numerator mod relations: 0
+  component 2 (a): difference identically 0 without relations: False; numerator mod relations: 0
+  component 3 (b): difference identically 0 without relations: False; numerator mod relations: 0
+  component 4 (c): difference identically 0 without relations: False; numerator mod relations: 0
+  component 5 (d): difference identically 0 without relations: False; numerator mod relations: 0
+
+FLOAT - JET
+  component 0 (x): difference identically 0 without relations: True; numerator mod relations: 0
+  component 1 (y): difference identically 0 without relations: True; numerator mod relations: 0
+  component 2 (a): difference identically 0 without relations: False; numerator mod relations: 0
+  component 3 (b): difference identically 0 without relations: False; numerator mod relations: 0
+  component 4 (c): difference identically 0 without relations: False; numerator mod relations: 0
+  component 5 (d): difference identically 0 without relations: False; numerator mod relations: 0
+
+7th component (psi): FLOAT gives b, JET gives b; Lean fieldVec has 6 components (the angle is coordinate 3 = b integrated separately, CertificateRanges/BranchInteger).
+
+Negative control (component b perturbed by 1e-12 x): numerator mod relations is nonzero: True
+
+RESULT: IDENTICAL: all 18 component differences are exactly 0.

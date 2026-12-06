@@ -1,0 +1,58 @@
+Exact symbolic comparison of the regularized (Levi-Civita) field, its energy relation and its time change in
+the code with the Lean definitions. Identification claims (ComputedCertificate.lean header):
+`field_lc`, `G_lc`, `theta_lc` of lc.py are `fieldLC`, `GLC`, `thetaLC`.
+
+Transcriptions, all by hand, term by term:
+  LEAN   : CertificateChart.lean (Lp, Lm, Wlc, wp, wm, fieldLC, GLC, thetaLC),
+           BranchInteger.lean (codeIntegrand, the code's angle rate D phi);
+  FLOAT  : lc.py `field_lc`, `G_lc`, `theta_lc`;
+  JET    : lc.py `ltaylor` at order k = 0: the order-1 coefficient it writes is
+           (1/(k+1)) * (order-k coefficient of the right-hand side) = the right-hand side itself; this is the field
+           the validated integrator `gstep_r` (kind 1) encloses. Its gradient part (the jets, ND = 7) is compared in
+           compare_variational.py;
+  GJET   : jets.py `G_lc_jets`, used by krawczyk.G_any / G_lc_box and family.G_node, value
+           and gradient (the gradient against the derivative of the Lean GLC).
+
+Variables: xi = p + i q, omega = wr + i wi, nu = nr + i ni (lc.field_lc, CertificateChart.lean).
+Root symbols (fc_common): sLp = |L+|, sLm = |L-| (squares = |L+-|^2), r4 = (1 + |xi|^4)^(1/4).
+Constants exact: a0 = sqrt(3/2), b0 = sqrt(1/2) (CollisionManifold.lean). The interval constants
+A0L, A0H, B0L, B0H of red.py are checked to enclose them (exact rational test).
+Output: compare_lc.out (this directory).
+
+Interval constants red.A0L <= sqrt(3/2) <= red.A0H and red.B0L <= sqrt(1/2) <= red.B0H (exact squares): True
+
+LEAN fieldLC - FLOAT field_lc (lc.py)
+  component 0 (Re xi): reduced numerator 0
+  component 1 (Im xi): reduced numerator 0
+  component 2 (Re omega): reduced numerator 0
+  component 3 (Im omega): reduced numerator 0
+  component 4 (Re nu): reduced numerator 0
+  component 5 (Im nu): reduced numerator 0
+
+LEAN fieldLC - JET ltaylor k=0 (lc.py)
+  component 0 (Re xi): reduced numerator 0
+  component 1 (Im xi): reduced numerator 0
+  component 2 (Re omega): reduced numerator 0
+  component 3 (Im omega): reduced numerator 0
+  component 4 (Re nu): reduced numerator 0
+  component 5 (Im nu): reduced numerator 0
+
+7th component (angle rate D phi): LEAN codeIntegrand - FLOAT m2 * nu.imag (lc.py field_lc): reduced numerator 0
+7th component (angle rate D phi): LEAN codeIntegrand - JET series 36 (lc.py ltaylor): reduced numerator 0
+energy: LEAN GLC - FLOAT G_lc (lc.py): reduced numerator 0
+energy: LEAN GLC - GJET G_lc_jets value (jets.py): reduced numerator 0
+time change: LEAN thetaLC - FLOAT theta_lc (lc.py): reduced numerator 0
+
+energy gradient: GJET G_lc_jets gradient entries - derivative of LEAN GLC (roots differentiated through their relations)
+  d/dp: reduced numerator 0
+  d/dq: reduced numerator 0
+  d/dwr: reduced numerator 0
+  d/dwi: reduced numerator 0
+  d/dnr: reduced numerator 0
+  d/dni: reduced numerator 0
+  d/dphi: GJET gives 0 (GLC does not depend on the angle)
+
+Negative control (component Im omega perturbed by 1e-12 p): difference reduces to 0: False (must be False)
+Negative control (GLC perturbed by 1e-12 nr ni): difference reduces to 0: False (must be False)
+
+RESULT: IDENTICAL: fieldLC = field_lc = ltaylor (k=0) in all 6 components; codeIntegrand = their 7th component; GLC = G_lc = G_lc_jets (value and gradient); thetaLC = theta_lc.

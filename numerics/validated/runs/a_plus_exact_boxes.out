@@ -1,0 +1,3 @@
+a_plus interval 127: data = rat record True; replay run: 1 cell(s) = [-w, w], |xi|^2 >= 3.3762e-05 on the 20 regular-chart segments; all 320 nodes: E inside B True, E inside the exact hull True (B endpoints outside it: 1972)
+a_plus interval 128: data = rat record True; replay run: 1 cell(s) = [-w, w], |xi|^2 >= 1.4091e-05 on the 20 regular-chart segments; all 320 nodes: E inside B True, E inside the exact hull True (B endpoints outside it: 1973)
+a_plus interval 129: data = rat record True; replay run: 1 cell(s) = [-w, w], |xi|^2 >= 2.9537e-06 on the 20 regular-chart segments; all 320 nodes: E inside B True, E inside the exact hull True (B endpoints outside it: 1969)

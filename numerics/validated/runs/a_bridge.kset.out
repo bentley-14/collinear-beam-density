@@ -1,0 +1,11 @@
+mode KSET: field hS (pieces in Clustering.Kset n delta B), tubes of the structured integration of family.seg_sig; no Krawczyk test
+pieces covered: all 319 segments (299 in the chart of red.py, 20 regular-chart segments of pair 23 mapped by fromLC)
+interval   1: ok    N <= 10.5721, P >= 4.5145e-01, M >= 6.6785e-03, |beta|^2 <= 81.7619  (red.py: N 10.57 P 4.515e-01 M 5.000e-01 S 81.76; regular: N 3.969 P 6.922e-01 M 6.678e-03 S 44.12, |xi|^2 >= 5.045e-02)  n = 10.5722, delta = 0.00667849, B = 81.7620  [1615 tubes, 0 splits, 18.7 s]
+interval   2: ok    N <= 10.4999, P >= 4.5455e-01, M >= 6.5420e-03, |beta|^2 <= 81.0791  (red.py: N 10.5 P 4.546e-01 M 5.000e-01 S 81.08; regular: N 3.954 P 6.978e-01 M 6.542e-03 S 44.51, |xi|^2 >= 4.992e-02)  n = 10.4999, delta = 0.00654200, B = 81.0791  [1618 tubes, 0 splits, 86.1 s]
+interval   3: ok    N <= 10.4396, P >= 4.5756e-01, M >= 6.3886e-03, |beta|^2 <= 80.5612  (red.py: N 10.44 P 4.576e-01 M 5.000e-01 S 80.56; regular: N 3.94 P 7.033e-01 M 6.389e-03 S 45.02, |xi|^2 >= 4.932e-02)  n = 10.4396, delta = 0.00638863, B = 80.5613  [1616 tubes, 0 splits, 24.9 s]
+interval   4: ok    N <= 10.3617, P >= 4.6115e-01, M >= 6.2403e-03, |beta|^2 <= 79.8212  (red.py: N 10.36 P 4.611e-01 M 5.000e-01 S 79.82; regular: N 3.923 P 7.096e-01 M 6.240e-03 S 45.52, |xi|^2 >= 4.873e-02)  n = 10.3618, delta = 0.00624026, B = 79.8212  [1617 tubes, 0 splits, 147.8 s]
+
+runs/a_bridge intervals 1 to 4: 4 of 4 have every piece in an explicit Kset
+   one triple for all of them: n = 10.5722, delta = 0.00624026, B = 81.7620  (N <= 10.5721, min(P, M) >= 6.240268e-03, |beta|^2 <= 81.7619)
+   (277.5 s, 69.4 s per interval)
+   record: runs/a_bridge.kset.json

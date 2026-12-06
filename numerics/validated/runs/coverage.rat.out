@@ -1,0 +1,15 @@
+# RATIONAL_FRAMES pass: the coverage of the six ranges on the .rat records.
+# a_plus 1..129: runs/a_plus.rat.range_0_128.json (psis of intervals 1 and 129, clearance > 0 on all: True)
+# a_minus_bridge: runs/a_minus_bridge.rat.verified.json, 176 intervals, |xi|^2 >= 0.0487
+# f0: runs/f0.rat.verified.json, 172 intervals, |xi|^2 >= 0.1123
+# f1: runs/f1.rat.verified.json, 197 intervals, |xi|^2 >= 0.1500
+# f2: runs/f2.rat.verified.json, 435 intervals, |xi|^2 >= 0.1840
+# f3u: runs/f3u.rat.verified.json, 165 intervals, |xi|^2 >= 0.2455
+# command: python3 circle_cover.py --intervals -1.8548252619776184 0.020421537548555836 -2.50688508424761 -1.8481463393127062 -2.7452266821704034 -2.4987526297533167 -2.9101383864927994 -2.7347492084358973 -3.1189634468457523 -2.896740305375272 3.1166292827562705 3.170836352605537
+interval [-1.8548252619776184, 0.020421537548555836] rad = [-106.274, 1.170] degrees
+interval [-2.50688508424761, -1.8481463393127062] rad = [-143.634, -105.891] degrees
+interval [-2.7452266821704034, -2.4987526297533167] rad = [-157.290, -143.168] degrees
+interval [-2.9101383864927994, -2.7347492084358973] rad = [-166.739, -156.690] degrees
+interval [-3.1189634468457523, -2.896740305375272] rad = [-178.703, -165.971] degrees
+interval [3.1166292827562705, 3.170836352605537] rad = [178.570, 181.676] degrees
+COVERED: every angle is congruent modulo 2 pi to a verified rotation or to its negative.

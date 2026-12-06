@@ -1,0 +1,12 @@
+# KSET pass: field hS on every interval of the ten chains
+a_plus_0_128    129 intervals,  129 with an explicit Kset; n = 10.5599, delta = 0.000000000000361820, B = 5143660
+a_minus         173 intervals,  173 with an explicit Kset; n = 19.5150, delta = 0.00667849, B = 180.306
+a_bridge          4 intervals,    4 with an explicit Kset; n = 10.5722, delta = 0.00624026, B = 81.7620
+f0_up           105 intervals,  105 with an explicit Kset; n = 23.5864, delta = 0.0323281, B = 230.296
+f0_dn            68 intervals,   68 with an explicit Kset; n = 26.3069, delta = 0.0486354, B = 266.008
+f1_up            89 intervals,   89 with an explicit Kset; n = 29.1189, delta = 0.0567007, B = 304.083
+f1_dn           109 intervals,  109 with an explicit Kset; n = 33.4434, delta = 0.0702611, B = 365.462
+f2_up           136 intervals,  136 with an explicit Kset; n = 37.6080, delta = 0.0841408, B = 427.425
+f2_dn           300 intervals,  300 with an explicit Kset; n = 46.3672, delta = 0.0970084, B = 581.135
+f3u             165 intervals,  165 with an explicit Kset; n = 50.8631, delta = 0.0886769, B = 659.199
+ALL 1278 intervals: every piece lies in Kset n delta B with n = 50.8631, delta = 0.000000000000361820, B = 5143660

@@ -1,0 +1,4 @@
+mode RATIONAL_FRAMES: records runs/a_minus.rat.verified.json and runs/a_bridge.rat.verified.json; join test in the frozen rational frames
+runs/a_minus (173 verified intervals) and runs/a_bridge (4 verified intervals) share their first interval and run in opposite directions.
+Together they are one continuous family of transversal connecting orbits on which the rotation takes every value in
+[-2.506885, -1.848146] rad = [-143.6339, -105.8910] degrees. Lower bound of |xi|^2: 0.0487.

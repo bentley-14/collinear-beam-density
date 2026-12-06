@@ -1,0 +1,14 @@
+ends_wprime.py: dG/de > 0 and the sign of c = 3 v - 2 Re beta_1 in the frozen frames W' on the Lean balls (no integration)
+W' W'^-1 = I exactly: True (L^-), True (E^+); rho / r = 1.732050807569052 (L^-), 2.000000000000139 (E^+)
+a_plus    132 intervals, largest rho 3.9547e-08 (L^-), 5.6972e-08 (E^+): L^- c in [-2.449491, -2.449489], dG/de in [6.928203, 6.928204]; E^+ c in [2.659148, 2.659148], dG/de in [2.659148, 2.659148]: ok
+a_minus   173 intervals, largest rho 9.3149e-08 (L^-), 5.3280e-08 (E^+): L^- c in [-2.449493, -2.449487], dG/de in [6.928202, 6.928204]; E^+ c in [2.659148, 2.659148], dG/de in [2.659148, 2.659148]: ok
+a_bridge    4 intervals, largest rho 3.9547e-08 (L^-), 5.3477e-08 (E^+): L^- c in [-2.449491, -2.449489], dG/de in [6.928203, 6.928204]; E^+ c in [2.659148, 2.659148], dG/de in [2.659148, 2.659148]: ok
+f0_up     105 intervals, largest rho 1.1156e-07 (L^-), 4.5051e-08 (E^+): L^- c in [-2.449493, -2.449486], dG/de in [6.928202, 6.928204]; E^+ c in [2.659148, 2.659148], dG/de in [2.659148, 2.659148]: ok
+f0_dn      68 intervals, largest rho 1.2284e-07 (L^-), 4.1259e-08 (E^+): L^- c in [-2.449493, -2.449486], dG/de in [6.928202, 6.928204]; E^+ c in [2.659148, 2.659148], dG/de in [2.659148, 2.659148]: ok
+f1_up      89 intervals, largest rho 1.3380e-07 (L^-), 3.9574e-08 (E^+): L^- c in [-2.449494, -2.449486], dG/de in [6.928202, 6.928204]; E^+ c in [2.659148, 2.659148], dG/de in [2.659148, 2.659148]: ok
+f1_dn     109 intervals, largest rho 1.4959e-07 (L^-), 3.6976e-08 (E^+): L^- c in [-2.449494, -2.449485], dG/de in [6.928202, 6.928205]; E^+ c in [2.659148, 2.659148], dG/de in [2.659148, 2.659148]: ok
+f2_up     136 intervals, largest rho 1.6394e-07 (L^-), 3.4695e-08 (E^+): L^- c in [-2.449495, -2.449485], dG/de in [6.928202, 6.928205]; E^+ c in [2.659148, 2.659148], dG/de in [2.659148, 2.659148]: ok
+f2_dn     300 intervals, largest rho 1.9634e-07 (L^-), 3.7158e-08 (E^+): L^- c in [-2.449496, -2.449484], dG/de in [6.928201, 6.928205]; E^+ c in [2.659148, 2.659148], dG/de in [2.659148, 2.659148]: ok
+f3u       165 intervals, largest rho 2.0956e-07 (L^-), 3.7896e-08 (E^+): L^- c in [-2.449496, -2.449483], dG/de in [6.928201, 6.928205]; E^+ c in [2.659148, 2.659148], dG/de in [2.659148, 2.659148]: ok
+at rho = R = 1/1000000 (every rho the RATIONAL_FRAMES mode accepts): L^- c in [-2.449520, -2.449459], dG/de in [6.928194, 6.928212]; E^+ c in [2.659143, 2.659153], dG/de in [2.659147, 2.659149]: ok
+all chains: ok (0.4 s)

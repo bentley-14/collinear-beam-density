@@ -1,0 +1,64 @@
+Exact comparison of the algebraic parts of the end rows of the Krawczyk system (RATIONAL_FRAMES mode) with the
+Lean end conditions EndL / EndE (EndToEndContinuity.lean) and the end fields of ComputedInterval
+(ComputedCertificate.lean: o1 hbase1 hx0, o2 hbase2 hxN, hL1lo .. hL2hi). Identification claim: "the code's end
+rows with the manifold parametrization Phi describe the Lean local unstable / stable manifold".
+
+Compared exactly (rational arithmetic, fractions.Fraction; square roots by exact squaring):
+  1. frames: Lean RadiusLminus.frame / RadiusEplus.frame (frame_apply_0..5, RadiusLminus.lean,
+     RadiusEplus.lean, parsed from the Lean source) against the frozen frame W' that the code uses
+     (numerics/radius/gen/frame_*.json "W", read by lean_radii.lean_side), and the
+     Lean inverse (frame_symm_apply, RadiusLminus.lean, RadiusEplus.lean) against "Wi" (the code's tail factor
+     brow' = sum_j |Wi_3j|); W Wi = I; the float enclosures (WLiv, WEiv) of lean_radii._rat_setup contain W';
+  2. blocks: the code's unstable / stable index sets (lean_radii.lean_side) against the Lean product types
+     E3 x E3 (L^-) and E2 x E4 (E^+);
+  3. rest points: Lean Lminus = <0, -1, -sqrt 6, 0, 0, sqrt 6>, Eplus = <0, 0, sqrt(5 sqrt 2), 0, 0, 0>
+     (CollisionManifold.lean) inside the code's enclosures PL, PE (manifolds.py);
+  4. constants: aL, bL, ell0, ellK (RadiusLminus.lean), aE, bE, ell0, ellK (RadiusEplus.lean)
+     against frame_*.json "lean_constants" (lean_radii.lean_side), and the forms
+     ellL rho = ell0 + ellK rho, ellE (CertificateExplicit.lean) against lean_radii.rest_checks;
+  5. base conditions: Lean hbase1 ||u1 0|| + ellL rho1 * rho1 / aL <= rho1, hbase2 ||s2 0|| + ellE rho2 * rho2 / bE
+     <= rho2 (ComputedCertificate.lean) against lean_radii.check and family.krawczyk_fam (same inequality
+     divided by rho > 0);
+  6. slope ranges: (63/100) ellL rho1 <= L1 <= 1, (377/1000) ellE rho2 <= L2 <= 1 (ComputedCertificate.lean) against
+     lean_radii.SLOPE_LOW and lean_radii.rational_ends.
+NOT COMPARABLE (not algebraic; see compare_ends.out): that a point satisfying the code's end rows (two stable
+shape rows at L^- with the slope bound, the energy relation G(x_0) = 0 in place of the third stable row; one
+unstable row at E^+ with the energy relation of the last node in place of the second) lies on the Lean local
+manifold, i.e. that G = 0 determines the dropped coordinate on the ball (the manifold lies in G = 0 and the
+dropped direction is transverse to it). As supporting information (not a proof) the script prints the gradient
+of G at the rest points in the Lean frame coordinates.
+Output: compare_ends.out (this directory).
+
+--- end L^- (RadiusLminus.lean, frame_Lminus.json)
+1. Lean frame (frame_apply_0..5) = code W' (36 entries, exact): True
+   Lean frame.symm (frame_symm_apply) = code Wi (exact): True
+   W Wi = I (exact): True
+   float enclosures of the code (WLiv / WEiv) contain W' entrywise: True
+2. blocks: code unstable rows [0, 1, 2], stable rows [3, 4, 5] = Lean E3 x E3 (rows 0..2 | 3..5): True
+4. constants: Lean a = 1224744871391589/1000000000000000, b = 1595567780886167/1000000000000000, ell0 = 30071/10000000000000, ellK = 251693/10000 equal the code's (frame json lean_constants): True
+
+--- end E^+ (RadiusEplus.lean, frame_Eplus.json)
+1. Lean frame (frame_apply_0..5) = code W' (36 entries, exact): True
+   Lean frame.symm (frame_symm_apply) = code Wi (exact): True
+   W Wi = I (exact): True
+   float enclosures of the code (WLiv / WEiv) contain W' entrywise: True
+2. blocks: code unstable rows [0, 1], stable rows [2, 3, 4, 5] = Lean E2 x E4 (rows 0..1 | 2..5): True
+4. constants: Lean a = 1329573974236247/500000000000000, b = 166196746779531/250000000000000, ell0 = 1900003731/10000000000000000000, ellK = 224923/2500 equal the code's (frame json lean_constants): True
+
+3. rest points: Lean Lminus <0, -1, -sqrt 6, 0, 0, sqrt 6> lies in the code's box PL (exact squares): True
+   Lean Eplus <0, 0, sqrt(5 sqrt 2), 0, 0, 0> lies in the code's box PE (exact fourth powers): True
+
+4b. ell(rho) = ell0 + ellK rho (CertificateExplicit.lean) is lean_radii.rest_checks `l = lean["e0"] + lean["K"] * rho`: True
+5. hbase1 ||u|| + ellL(rho) rho / aL <= rho: lean_radii.check `hbL = (uLp + kL["ell"] * rhoL / LS["L"]["a"]) / rhoL` (<= 1): True
+   hbase2 ||s|| + ellE(rho) rho / bE <= rho: lean_radii.check `hbE = (sEp + kE["ell"] * rhoE / LS["E"]["b"]) / rhoE` (<= 1): True
+   family.krawczyk_fam: bL = uL + ellL rL / aL <= rL and bE = sE + ellE rE / bE <= rE (the same inequalities, outward rounded): True
+6. slope ranges: Lean hL1lo (63/100) ellL rho1 <= L1, hL2lo (377/1000) ellE rho2 <= L2, hL1hi hL2hi <= 1 vs lean_radii.SLOPE_LOW and `L <= 1.0`: True
+   Lean hbase forms in ComputedCertificate.lean (the statements compared in 5): True
+
+Negative control (Lean L^- frame entry (3, 1) changed by 1e-15): compares equal: False (must be False)
+
+supporting: dG at L^- in the coordinates z of the Lean frame (dG . W'^-1 e_j): 0, -2.85339e-09, -9.11167e-19, 1.59342e-24, -5.6465e-09, 6.9282
+supporting: dG at E^+ in the coordinates z of the Lean frame (dG . W'^-1 e_j): 0, 2.65915, 0, 0, 0, 0
+  (the energy relation G = 0 replaces the row whose coefficient is not small: row 5 at L^-, row 1 at E^+, the rows the code does not impose; that G = 0 and the imposed rows put the point on the Lean manifold is the NOT COMPARABLE part)
+
+RESULT: IDENTICAL (algebraic parts): frames and inverses, block splits, rest points, constants, ell(rho), base and slope conditions of the code equal those of the Lean end conditions. NOT COMPARABLE: the replacement of one manifold row by the energy relation at each end (analytic).

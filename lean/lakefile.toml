@@ -1,0 +1,26 @@
+name = "collinear_scattering"
+defaultTargets = ["CollinearScattering"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "6f1ef4e5dd604a435bddba4747b13970cd65d2a1"
+
+[[lean_lib]]
+name = "CollinearScattering"
+
+# The LeanEval proof of Theorem 1.1 of Maderna and Venturelli (vendor/leaneval_mv/README.md), Apache-2.0.
+[[lean_lib]]
+name = "ChallengeDeps"
+srcDir = "vendor/leaneval_mv"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Submission"
+srcDir = "vendor/leaneval_mv"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Solution"
+srcDir = "vendor/leaneval_mv"
+leanOptions = { autoImplicit = false }

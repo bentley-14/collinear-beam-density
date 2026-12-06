@@ -1,0 +1,341 @@
+{
+ "threshold": 0.98,
+ "m": 128,
+ "K": 16,
+ "hmax": 0.05,
+ "settings": "RATIONAL_FRAMES=1 krawczyk_fam m=128 hmax=0.05",
+ "code": "369ae0caa1e406a224fc676b8e86a381f7e34fdd5f3b77ce04ce1ee579c7149c",
+ "intervals": [
+  {
+   "chain": "f0_dn",
+   "interval": 47,
+   "ratio_m64": 0.9998858997556828,
+   "ratio_m128": 0.8937850979266828,
+   "ok": true,
+   "print": "4ef4c633d1a8f103df4cfa74717c69a58f49a82ac52e54d28a959cff50786fd4"
+  },
+  {
+   "chain": "f2_dn",
+   "interval": 210,
+   "ratio_m64": 0.9988485138496486,
+   "ratio_m128": 0.7436207683704924,
+   "ok": true,
+   "print": "2ab94688932dee7fb367895986ccada0b251c20da0832b5872af8a9ff5962bde"
+  },
+  {
+   "chain": "f2_dn",
+   "interval": 278,
+   "ratio_m64": 0.9981574882961821,
+   "ratio_m128": 0.8879754075009807,
+   "ok": true,
+   "print": "085ae42731550de41db8f49b91f81734e17e6924d4ee368edfb71a948e8eb317"
+  },
+  {
+   "chain": "f2_up",
+   "interval": 7,
+   "ratio_m64": 0.9974905109566964,
+   "ratio_m128": 0.9472014402448722,
+   "ok": true,
+   "print": "41bcf791934964b4879ddedac79981d134bc8e579af3c6c828f6690bc6bcb2b2"
+  },
+  {
+   "chain": "f2_up",
+   "interval": 14,
+   "ratio_m64": 0.9971032790626115,
+   "ratio_m128": 0.9216691718753774,
+   "ok": true,
+   "print": "929a2b407032662f7ff66948ca4c27083d1e460f2f81756b327e173211f67cff"
+  },
+  {
+   "chain": "f1_up",
+   "interval": 62,
+   "ratio_m64": 0.9962685477803302,
+   "ratio_m128": 0.9055190608651826,
+   "ok": true,
+   "print": "160baa471faeb62c666d02ee8f808bea3524e3c1701277fa0d4e4df567c72c6e"
+  },
+  {
+   "chain": "f0_dn",
+   "interval": 24,
+   "ratio_m64": 0.9949323732142091,
+   "ratio_m128": 0.8715214803028759,
+   "ok": true,
+   "print": "6a0c982a5fefd8b32bce401ea668af6659c5ca0a82519d5bceb76b5c6ed4cb0a"
+  },
+  {
+   "chain": "f2_up",
+   "interval": 105,
+   "ratio_m64": 0.9945767307590985,
+   "ratio_m128": 0.9264636153394236,
+   "ok": true,
+   "print": "f4272a69197d59ffa0377c59008da7617f4a085a4943c68d71cc596e8157988b"
+  },
+  {
+   "chain": "f0_up",
+   "interval": 50,
+   "ratio_m64": 0.9945204985957493,
+   "ratio_m128": 0.9422547439664143,
+   "ok": true,
+   "print": "3e5fb4bc7dec28e4c5701f9ad6165e2ad46e220f0ac7f8ed4f642b18d3ebcb6c"
+  },
+  {
+   "chain": "f1_up",
+   "interval": 57,
+   "ratio_m64": 0.9928505879217643,
+   "ratio_m128": 0.7773611624844947,
+   "ok": true,
+   "print": "93a4c01ecacd9c04997a4adeb6af2147bd1f1304f2f0d3f9337db15cad14a21a"
+  },
+  {
+   "chain": "f1_up",
+   "interval": 50,
+   "ratio_m64": 0.9926686223995854,
+   "ratio_m128": 0.7711522522188444,
+   "ok": true,
+   "print": "6c863542e2cd9b3f90c1b2aa686410037823084fe65bf0c1a371513ee9f1864f"
+  },
+  {
+   "chain": "f1_dn",
+   "interval": 33,
+   "ratio_m64": 0.9911119773691194,
+   "ratio_m128": 0.8660769137481852,
+   "ok": true,
+   "print": "1bf8ff3639e88eda10eda9157734163aafdc11a16dd3f44be51004a58d52e770"
+  },
+  {
+   "chain": "a_minus",
+   "interval": 75,
+   "ratio_m64": 0.9910470153488814,
+   "ratio_m128": 0.9095239447662105,
+   "ok": true,
+   "print": "50e45c512e057ace37c44e985f878c5c571b418ed22e490721e0e42a5f78490d"
+  },
+  {
+   "chain": "f2_up",
+   "interval": 34,
+   "ratio_m64": 0.9905893014525534,
+   "ratio_m128": 0.8805492997020704,
+   "ok": true,
+   "print": "8114c556fe86b4399bef8ffea62b1c601caf083a2607857153edadc629cf459e"
+  },
+  {
+   "chain": "a_minus",
+   "interval": 32,
+   "ratio_m64": 0.9903715658717227,
+   "ratio_m128": 0.7920785560257936,
+   "ok": true,
+   "print": "ea0a6e25181d81649d9e793b4005e0f5e1829b2dc38f72c50b28287693e61807"
+  },
+  {
+   "chain": "f0_dn",
+   "interval": 46,
+   "ratio_m64": 0.9900490258224288,
+   "ratio_m128": 0.8404075908335477,
+   "ok": true,
+   "print": "05c3b0f68dd162bbd11334b79e7b82de29f249bcd6b39446f9772c79001a70d7"
+  },
+  {
+   "chain": "f1_up",
+   "interval": 51,
+   "ratio_m64": 0.9900069953849756,
+   "ratio_m128": 0.7863959683108296,
+   "ok": true,
+   "print": "529cd52d266dcfea3bb690d711d93a6e1ee60f54431af0629026e4a91f1780c7"
+  },
+  {
+   "chain": "f1_dn",
+   "interval": 32,
+   "ratio_m64": 0.9893767076833908,
+   "ratio_m128": 0.8158010088075832,
+   "ok": true,
+   "print": "ad2ba77f77bc01ef19f49675353934486abe8760cafd89f504060fa6c083cc2e"
+  },
+  {
+   "chain": "a_minus",
+   "interval": 4,
+   "ratio_m64": 0.9883608443101012,
+   "ratio_m128": 0.9544209055976292,
+   "ok": true,
+   "print": "973c215ae6350aa223ba673ffcea822363e4cec2571d6bad4e7f600f4bfaf0e8"
+  },
+  {
+   "chain": "a_minus",
+   "interval": 69,
+   "ratio_m64": 0.9880327035140896,
+   "ratio_m128": 0.957969838911583,
+   "ok": true,
+   "print": "461939c7f9481e7f77353aaa3d97162b75929fa6138d20180d562d398ce714fd"
+  },
+  {
+   "chain": "f2_up",
+   "interval": 53,
+   "ratio_m64": 0.9880031155342835,
+   "ratio_m128": 0.9390237302106912,
+   "ok": true,
+   "print": "34fe08d42c694db3a248cd14db01cb5dd1ebe29df7c30a4dd62e9ae5bc06b7e3"
+  },
+  {
+   "chain": "f0_dn",
+   "interval": 23,
+   "ratio_m64": 0.9878226424060504,
+   "ratio_m128": 0.8308240627978668,
+   "ok": true,
+   "print": "a0923ca1d95d46502afcfaef44a100b0cc1ddc4abdb06bc31158a971cc0d183a"
+  },
+  {
+   "chain": "a_minus",
+   "interval": 33,
+   "ratio_m64": 0.9873899214135289,
+   "ratio_m128": 0.811864645999074,
+   "ok": true,
+   "print": "45e26e8850e6694041b7980f2c2309c6c44c83800647f30dc26353d232f9ea77"
+  },
+  {
+   "chain": "a_plus",
+   "interval": 110,
+   "ratio_m64": 0.9856064293711757,
+   "ratio_m128": 0.7800151524722436,
+   "ok": true,
+   "print": "3030407b1a18e9fe54e09286c2531321d3651e293fffdaa7bc908604bcf8d7ae"
+  },
+  {
+   "chain": "f1_dn",
+   "interval": 31,
+   "ratio_m64": 0.9855893775137187,
+   "ratio_m128": 0.7823831535101737,
+   "ok": true,
+   "print": "d4a2a41437abac29a0c233467bdbfc1842801a9a19b3f6a4ab1bd89e2e033cfb"
+  },
+  {
+   "chain": "a_plus",
+   "interval": 81,
+   "ratio_m64": 0.9846237227719499,
+   "ratio_m128": 0.9594278691457199,
+   "ok": true,
+   "print": "520f88c408d8ca23fa5dce68092ba5b99d80ef8e9674e8f2cb09de362635b460"
+  },
+  {
+   "chain": "f3u",
+   "interval": 19,
+   "ratio_m64": 0.9844205475589519,
+   "ratio_m128": 0.8820702207956486,
+   "ok": true,
+   "print": "679e3418fb9ac38e172abec4a02dd0e55dcb1a527cc08b3f74a4c699736d732d"
+  },
+  {
+   "chain": "a_minus",
+   "interval": 172,
+   "ratio_m64": 0.9843685149422037,
+   "ratio_m128": 0.9167865364800521,
+   "ok": true,
+   "print": "66f78cfccd3483220dbb3b0db286261917d5eb5faa102af4214b50f2c3363d4b"
+  },
+  {
+   "chain": "f3u",
+   "interval": 46,
+   "ratio_m64": 0.9837020131187195,
+   "ratio_m128": 0.8760053443327944,
+   "ok": true,
+   "print": "89751770399e715a66bd4fdd904fb29444967d582c73b287bab2e0fb53556c9d"
+  },
+  {
+   "chain": "a_plus",
+   "interval": 119,
+   "ratio_m64": 0.9833424252226904,
+   "ratio_m128": 0.9511400886607496,
+   "ok": true,
+   "print": "9a2fd100690bab4b1f4c01ef5a2acd42e7af61bf5b973e6e80ad9d7d19324750"
+  },
+  {
+   "chain": "a_plus",
+   "interval": 74,
+   "ratio_m64": 0.9832584376358164,
+   "ratio_m128": 0.9220079597725108,
+   "ok": true,
+   "print": "c8d7c16b6620a5149ed3bd276b8374ef44d038b615ab4c7f722951de2cf7e548"
+  },
+  {
+   "chain": "f2_up",
+   "interval": 84,
+   "ratio_m64": 0.9832040001611365,
+   "ratio_m128": 0.8698262443710283,
+   "ok": true,
+   "print": "0005705684390a101cf777c2b3df8b20bc1a85821ef041fb8c9479912a5a2514"
+  },
+  {
+   "chain": "a_bridge",
+   "interval": 2,
+   "ratio_m64": 0.9831313723819922,
+   "ratio_m128": 0.8834621948852931,
+   "ok": true,
+   "print": "8ce5ce808665cfd12a9cc4e431bc281b9bcf8bb89de541e73ec7ef5bc61ba927"
+  },
+  {
+   "chain": "f2_up",
+   "interval": 83,
+   "ratio_m64": 0.9829152377899789,
+   "ratio_m128": 0.833868312269364,
+   "ok": true,
+   "print": "a763480b9908a954d89c7d54c0da345e4e3596540047ecaff7cea8791ca04009"
+  },
+  {
+   "chain": "f2_up",
+   "interval": 32,
+   "ratio_m64": 0.9824277340065253,
+   "ratio_m128": 0.7749068575763507,
+   "ok": true,
+   "print": "129c043cd44e7e62fc1bf4dc95ab0105f048a05e439032aa2b4fcc197f9a707c"
+  },
+  {
+   "chain": "f0_up",
+   "interval": 84,
+   "ratio_m64": 0.9815345924962239,
+   "ratio_m128": 0.9171324959094187,
+   "ok": true,
+   "print": "94d3690e983c5d5cc875f52b87b31c29a03c5409ab928b748e71f083b14b5eaf"
+  },
+  {
+   "chain": "a_minus",
+   "interval": 15,
+   "ratio_m64": 0.9811020917715788,
+   "ratio_m128": 0.9328954312385057,
+   "ok": true,
+   "print": "9002e8059d971d065316714064b8b5012a67d62bdb986c183d5e45f13215e8f4"
+  },
+  {
+   "chain": "f1_dn",
+   "interval": 78,
+   "ratio_m64": 0.9810510957948719,
+   "ratio_m128": 0.8762830925917489,
+   "ok": true,
+   "print": "5c6d2c99807c436e0c508282984b64c22e37e50dea05fc8108ed43a8c7873361"
+  },
+  {
+   "chain": "a_plus",
+   "interval": 13,
+   "ratio_m64": 0.9807292976729018,
+   "ratio_m128": 0.9778323351817371,
+   "ok": true,
+   "print": "651a5ebd7193c548fe95eb6f7f686c6f21cb0e51d9f2debe14e65a15931c1609"
+  },
+  {
+   "chain": "f2_dn",
+   "interval": 14,
+   "ratio_m64": 0.9805846255695704,
+   "ratio_m128": 0.9331851802109488,
+   "ok": true,
+   "print": "07e30e6b8a5c86aa1ace54d81744c9785c8dda9ad09c1e6c826a44830f638bd0"
+  },
+  {
+   "chain": "f2_up",
+   "interval": 31,
+   "ratio_m64": 0.9800818934734205,
+   "ratio_m128": 0.7464302383086056,
+   "ok": true,
+   "print": "075d60623767b4cff1d36bbbcc762ab3cd54db90df1a87462a266a52dc5117bc"
+  }
+ ],
+ "all_pass": true,
+ "largest_ratio_m128": 0.9778323351817371,
+ "doc": "Second certificate, with a wider margin, for the intervals whose RATIONAL_FRAMES Krawczyk test passed closest to\nthe threshold (the three smallest margins fail at Taylor order 18 with 64 slabs and pass with\n128). The test is that of rat_tight.py (verify_chain.ends_for in RATIONAL_FRAMES mode, family.krawczyk_fam, Taylor\norder K = 16, hmax = 0.05) on the same stored interval data, with m = 128 slabs of the parameter interval instead of\n64. A pass at either setting is a sufficient condition for the same statement (the Krawczyk operator maps the stored\nbox into its interior for every parameter), so a pass here is a second, independent certificate of that statement;\nit does not change the interval data, the radii, or anything the joins and the Lean hypotheses use.\n\n    python3 margin_recheck.py [THRESHOLD]       default 0.98: every interval whose stored ratio (worst_i of\n                                                runs/<chain>.rat.tight*.npz, m = 64) exceeds THRESHOLD\n\nWrites runs/margin_recheck_m128.json (per interval: stored ratio at m = 64, ratio at m = 128, pass, fingerprint) and\nprints one line per interval; exit status 1 unless every interval passes at m = 128.\n"
+}

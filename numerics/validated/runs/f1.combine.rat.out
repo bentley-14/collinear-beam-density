@@ -1,0 +1,7 @@
+mode RATIONAL_FRAMES: records runs/f1_up.rat.verified.json and runs/f1_dn.rat.verified.json; join test in the frozen rational frames
+first intervals not identical bit for bit (same system and same centre at s0; derivative vectors or radii differ).
+   solution of the first interval of runs/f1_up at s0 inside the uniqueness box of the first interval of runs/f1_dn: True (largest enclosure / radius 0.676)
+   same branch of the angle: True (enclosures [-2.821973, -2.818437] and [-2.821973, -2.818437] rad)
+runs/f1_up (89 verified intervals) and runs/f1_dn (109 verified intervals) have a common orbit at the centre of their first intervals (join test) and run in opposite directions.
+Together they are one continuous family of transversal connecting orbits on which the rotation takes every value in
+[-2.910138, -2.734749] rad = [-166.7386, -156.6896] degrees. Lower bound of |xi|^2: 0.1500.

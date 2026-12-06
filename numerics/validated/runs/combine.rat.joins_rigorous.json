@@ -1,0 +1,60 @@
+{
+"pairs": [
+{
+"pair": [
+"a_minus",
+"a_bridge"
+],
+"frame_equal": true,
+"centre_equal": true,
+"first_intervals_identical": true,
+"opposite": true,
+"ok": true,
+"T_over_rad_max": 0.6691589877376497,
+"margin": 1.6821167933014457e-11,
+"note": "X (node vector of a_minus interval 1 at sigma = 0, |X - xh| <= T) has sigma' = 0 in a_bridge interval 1 (same s0, dvec, xh) and lies in xh +- rad of a_bridge"
+},
+{
+"pair": [
+"f0_up",
+"f0_dn"
+],
+"frame_equal": true,
+"centre_equal": true,
+"first_intervals_identical": true,
+"opposite": true,
+"ok": true,
+"T_over_rad_max": 0.6836172724053117,
+"margin": 1.664018741097549e-11,
+"note": "X (node vector of f0_up interval 1 at sigma = 0, |X - xh| <= T) has sigma' = 0 in f0_dn interval 1 (same s0, dvec, xh) and lies in xh +- rad of f0_dn"
+},
+{
+"pair": [
+"f1_up",
+"f1_dn"
+],
+"frame_equal": true,
+"centre_equal": true,
+"first_intervals_identical": false,
+"opposite": true,
+"ok": true,
+"T_over_rad_max": 0.6755710733074901,
+"margin": 1.6405639817153375e-11,
+"note": "X (node vector of f1_up interval 1 at sigma = 0, |X - xh| <= T) has sigma' = 0 in f1_dn interval 1 (same s0, dvec, xh) and lies in xh +- rad of f1_dn"
+},
+{
+"pair": [
+"f2_up",
+"f2_dn"
+],
+"frame_equal": true,
+"centre_equal": true,
+"first_intervals_identical": false,
+"opposite": true,
+"ok": true,
+"T_over_rad_max": 0.6781245015458891,
+"margin": 1.6218293262615866e-11,
+"note": "X (node vector of f2_up interval 1 at sigma = 0, |X - xh| <= T) has sigma' = 0 in f2_dn interval 1 (same s0, dvec, xh) and lies in xh +- rad of f2_dn"
+}
+]
+}

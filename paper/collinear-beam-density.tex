@@ -1,0 +1,2350 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb, mathtools}
+\usepackage{longtable}
+\usepackage{newunicodechar}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{‖}{\ensuremath{\|}}
+\newunicodechar{•}{\ensuremath{\bullet}}
+\newunicodechar{₀}{\ensuremath{{}_0}}
+\newunicodechar{ℕ}{\ensuremath{\mathbb{N}}}
+\newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{∑}{\ensuremath{\sum}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{𝓝}{\ensuremath{\mathcal{N}}}
+\usepackage{url}
+\def\UrlBreaks{\do\.\do\_\do\/\do\-}
+\def\UrlBigBreaks{}
+\emergencystretch=12em
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue,
+  pdftitle={Scattering images of collinear beams in the planar Newtonian n-body problem},
+  pdfauthor={Shilp Shah}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{property}[theorem]{Property}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\begin{document}
+
+\title[Scattering images of collinear beams]{Scattering images of collinear beams in the planar Newtonian $n$-body problem}
+
+\author{Shilp Shah}
+
+\date{December 2026}
+
+\begin{abstract}
+For the planar Newtonian $n$-body problem, fix a centred tuple of pairwise distinct collinear
+incoming velocities. We prove that the outgoing velocities of collision-free scattering orbits
+with these incoming data fill a nonempty relatively open subset of the energy sphere for every
+$n\geq 3$ and all positive masses. This extends the planar nonempty-interior theorem of
+Duignan, Moeckel, Montgomery and Yu to collinear incoming configurations. For three equal
+masses we give a computer-assisted proof that the scattered image contains the whole energy
+sphere: every tuple of pairwise distinct outgoing velocities with the momentum and energy of the
+beam is attained. In particular the image is dense.
+The Lean kernel checks the deduction of this statement from an explicit list of properties of
+six chains of connecting orbits; an interval computation, which Lean does not check, verifies those properties.
+The first result uses the second-order longitudinal deflection at weak coupling. The second
+uses shadowing near triple collision. A solution with the prescribed incoming velocities
+approximates any prescribed state of a hyperbolic Lagrange ejection at an admissible rotation.
+The whole energy sphere is obtained by solving the matching equations with the outcome
+prescribed, at ejections where the outcome map is regular; a matrix Riccati identity shows that
+the minimizing ejections with zero angular momentum are regular.
+We also give a new proof, for the ejections that occur in this argument, of the classical
+clustering of the shape at total collision. The analytic
+proofs, the theorem of Maderna and Venturelli (through an existing formal proof) and the
+deductions from the certified properties are checked in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Scattered images of beams}
+
+Let $a=(a_1,\dots,a_n)$ be a fixed tuple of incoming velocities with zero total momentum.
+We say that $a$ scatters to $b=(b_1,\dots,b_n)$ if a collision-free Newtonian solution defined
+for all time has velocity limits $a$ at $-\infty$ and $b$ at $+\infty$. Fixing $a$ determines
+an incoming beam. Its scattered image consists of the outgoing velocity tuples realized as the
+asymptotic offsets vary. For pairwise distinct outgoing velocities, conservation of energy and
+momentum places $b$ on the energy sphere of $a$ (Definition~\ref{def:sphere} and
+Remark~\ref{rem:sphere}).
+
+Montgomery asks whether the scattered image of a beam is open and dense in the sphere of
+outgoing directions \cite[Chapter~4]{MontgomeryFour}. For planar non-collinear incoming
+configurations, Duignan, Moeckel, Montgomery and Yu prove that this image has nonempty interior
+\cite[Theorem~5.5]{DMMY}. The collinear case presents a distinct degeneracy. The first-order
+deflection is transverse to the incoming velocities, so it cannot account for variation in
+their longitudinal components. We obtain the missing directions at second order.
+
+Our density result for three equal masses uses a different family of trajectories. One
+rectilinear orbit of the incoming beam ends in triple collision at an Euler configuration.
+Nearby orbits of the same beam pass close to triple collision and can shadow hyperbolic
+ejections through Lagrange configurations. Control of the rotation during this passage is
+essential because the outgoing velocities are prescribed in a fixed frame. We know of no
+earlier density result for a fixed collinear incoming beam in the full three-dimensional energy
+sphere of the planar Newtonian three-body problem with collision-free trajectories;
+Theorem~\ref{thmB} is such a result, with the computer-assisted status described below.
+
+Theorem~\ref{thmD} replaces closure by equality on the energy sphere. Shadowing alone gives
+outcomes near those of the ejections. To attain a prescribed outcome we add three outcome
+equations and three parameters of the ejection to the matching equations, which requires an ejection at which the outgoing
+velocities depend on the ejection with invertible derivative. The ejections that minimize the
+free-time action have this property.
+
+\subsection{Results}
+
+We use the scattering relation and energy sphere defined in Section~\ref{ch:statement}.
+
+\begin{maintheorem}[An open set in the image]\label{thmA}
+Let $n \ge 3$, $G > 0$ and $m_1, \dots, m_n > 0$, and let $a_i = v_i e$ with $e \neq 0$,
+$v_1, \dots, v_n$ pairwise distinct and $\sum_i m_i a_i = 0$. Then the set of $b$ to which $a$
+scatters contains a nonempty relatively open subset of the energy sphere of $a$.
+\end{maintheorem}
+
+Section~\ref{ch:open} proves Theorem~\ref{thmA} by perturbation at large separation.
+
+\begin{maintheorem}[Density for three equal masses; computer-assisted]\label{thmB}
+For three equal masses, every gravitational constant
+$G > 0$ and every collinear $a$ with zero total momentum, the set of $b$ to which $a$ scatters
+is dense in the energy sphere of $a$.
+\end{maintheorem}
+
+Theorem~\ref{thmB} is a computer-assisted theorem, in the sense familiar from
+\cite{Tucker, KapelaZgliczynski}, and its proof has two parts with different guarantees. The
+first part is the implication from the computational Hypothesis~\ref{hyp:computed} to the
+density statement. It is proved in this paper and checked by the Lean kernel; the formal theorem
+is exactly this implication (Appendix~\ref{app:formal}). The second part is the verification of
+Hypothesis~\ref{hyp:computed} by an interval computation (Appendix~\ref{app:computation}). Lean
+does not check that computation. It uses interval code written for this work, whose
+components are listed in Appendix~\ref{app:computation}. Theorems~\ref{thmA} and~\ref{thmC} use no computer
+assistance beyond the formal verification of their proofs.
+
+The theorem of Maderna and Venturelli supplies hyperbolic ejections with prescribed outgoing
+velocities. It is a published theorem, and a formal proof of it \cite{LeanEval, LeanEvalMV} is
+part of the formalization, so it is proved, not assumed. Hypothesis~\ref{hyp:computed} concerns six chains of connecting orbits on the
+equal-mass collision manifold. Section~\ref{ch:limits} derives rotation coverage from these
+chains, and Appendix~\ref{app:computation} describes their interval certificates.
+
+A connecting orbit is a trajectory of the blown-up flow on the collision manifold from the
+Lagrange collision point to the Euler ejection point. Its rotation is the angular displacement
+of the configuration along the orbit. Admissibility requires transversality and slow approach
+to the Euler point in the sense of Definition~\ref{def:admissible}.
+
+\begin{maintheorem}[Shadowing near triple collision]\label{thmC}
+Let $G = 1$ and let three bodies of unit mass have incoming velocities $a_i = v_i e$ with $e \neq 0$,
+$\sum_i v_i = 0$ and $v_2$ strictly between $v_1$ and $v_3$. Then there is an angle $\theta_0$
+with the following property. For every admissible rotation $\Delta$, every hyperbolic ejection
+from total collision whose limiting configuration is the equilateral configuration $L_0$ of
+Section~\ref{ch:statement} rotated by
+$\theta_0 + \Delta$ and whose outcome lies in the energy sphere of $a$, every time $t_0 > 0$ and
+every $\delta > 0$, some solution with incoming velocities $a$ passes within $\delta$ of the
+state of the ejection at time $t_0$.
+\end{maintheorem}
+
+In the normalization of Section~\ref{ch:reconstruction} the angle is $\theta_0 = 0$
+(Remark~\ref{rem:theta0}). Theorem~\ref{thmC} does not by itself assert that admissible
+rotations exist: if there were none it would hold vacuously. Their existence, for a set of
+rotations whose closure covers the circle up to sign, follows from Hypothesis~\ref{hyp:computed}.
+
+\begin{maintheorem}[The full energy sphere for three equal masses; computer-assisted]\label{thmD}
+For three equal masses, every gravitational constant $G > 0$ and every collinear $a$ with zero
+total momentum, $a$ scatters to every point of the energy sphere of $a$.
+\end{maintheorem}
+
+The energy sphere consists of the tuples with the momentum and energy of $a$ and pairwise
+distinct velocities; parallel outgoing velocities are included. Theorem~\ref{thmD} contains
+Theorem~\ref{thmB} and has the same two parts. The implication from
+Hypothesis~\ref{hyp:computed} to the statement is checked by the Lean kernel, and the formal
+theorem is exactly this implication. Hypothesis~\ref{hyp:computed} is verified by the same
+interval computation; Theorem~\ref{thmD} uses no further computed input. Section~\ref{ch:full}
+gives the proof of the implication in outline, and the complete argument is the formal one
+(Appendix~\ref{app:formal}).
+
+Theorem~\ref{thm:accumulation} gives the shadowing statement of Theorem~\ref{thmC}. Continuity of the outgoing
+velocity at a hyperbolic ejection then places the corresponding rotated outcome in the closure
+of the scattered image. The same conclusion holds for limits of admissible rotations and for
+the reflected family (Theorem~\ref{thm:main}). To obtain Theorem~\ref{thmB}, it remains to
+identify the limiting configurations of the ejections and to cover the circle of rotations.
+Theorem~\ref{thm:clustering} and the theorem of Maderna and Venturelli give ejection coverage.
+Hypothesis~\ref{hyp:computed} supplies rotation coverage.
+
+\subsection{Relation to Montgomery's question and to earlier work}
+
+Together, Theorem~\ref{thmA} and \cite[Theorem~5.5]{DMMY} give nonempty interior for every
+planar beam of $n\geq 3$ bodies with pairwise distinct incoming velocities, under the usual
+identification of asymptotic directions with velocities at fixed energy. For collinear beams of three equal masses, Theorem~\ref{thmD} shows that the image contains
+every outgoing velocity tuple with pairwise distinct entries and the momentum and energy of the
+beam. This set is open and dense in the
+sphere of outgoing directions; its complement is the union of the three circles on which two
+outgoing velocities coincide (Remark~\ref{rem:sphere}). Montgomery's question for other beams,
+other masses and more bodies is not addressed here beyond Theorem~\ref{thmA}. Maderna and Venturelli discuss the corresponding
+problem for pairs of incoming and outgoing configurations in
+\cite[Appendix]{MadernaVenturelliBusemann}. For homogeneous strong-force potentials, Lie and Yu
+obtain infinitely many scattering orbits between each prescribed pair of collision-free
+normalized configurations at every positive energy \cite{LieYu}.
+
+Moeckel studies positive-energy scattering in the isosceles three-body problem with regularized
+binary collisions \cite{MoeckelIsosceles}. For a range of masses including equal masses, he
+proves that a fixed isosceles incoming shape reaches all isosceles outgoing shapes with at most
+one exception. His argument and the present one use the dynamics near infinity and near triple collision.
+Theorem~\ref{thmD} treats collision-free planar motions with arbitrary distinct collinear
+incoming speeds and retains the orientation of the outgoing velocity triangle. In particular,
+its target is the three-dimensional energy sphere.
+
+Moeckel used chains of rest points and connecting orbits on McGehee's collision manifold
+\cite{McGehee} to construct chaotic dynamics near triple collision
+\cite{Moeckel1983,Moeckel1989} and to combine near-collision passages with excursions near
+infinity \cite{Moeckel2007}. Devaney \cite{Devaney} and Sim\'o and Mart\'{\i}nez
+\cite{SimoMartinez} analysed the collision manifold in the isosceles problem. In
+Theorem~\ref{thmC} the incoming velocities remain fixed throughout the shadowing construction.
+Six matching equations determine an orbit in the specified beam, and estimates for the angular
+displacement determine the orientation at its ejection end.
+
+\subsection{Method}
+
+\emph{Nonempty interior.}
+Newtonian scaling reduces the proof of Theorem~\ref{thmA} to weak coupling. A contraction
+argument constructs a family with fixed incoming velocities and a uniform lower bound on pair
+separations. We expand the transverse deflection to first order and the longitudinal deflection
+to second order. An exact identity expresses the latter coefficient in terms of first-order
+quantities. At the synchronous configuration the two linear terms are a weighted graph
+Laplacian and a negative semidefinite form in the encounter times. The kernel of the latter
+consists of translations along the beam and time translations. Restriction to complementary subspaces gives
+an invertible linear model for the rescaled outcome map. A Lipschitz estimate for the
+remainder then gives a relatively open set of outcomes.
+
+\emph{Shadowing.}
+A blow-up of McGehee type yields a six-dimensional reduced system near triple collision
+\cite{McGehee}. In reversed time the rectilinear collision orbit in the beam leaves the
+Euler rest point $E^+$, and the prescribed Lagrange ejection approaches the Lagrange rest
+point $L^-$. We join a passage of duration $\sigma$ near $L^-$ to a passage of duration
+$\tau$ near $E^+$ by a segment close to a connecting orbit on the collision manifold.
+At the final section the orbit must lie in the reversed beam. The unknowns are the three
+beam offsets, the two residence times and one offset transverse to the connecting orbit.
+For each sufficiently large winding number, the Poincar\'e-Miranda theorem
+\cite{Miranda,Kulpa} gives a solution of the six real equations. The angular displacement
+converges to the sum of the rotation along the connection and the contribution from the
+ejection. The following table records the terms that determine the signs on the matching
+faces. The complex bending equation accounts for two real equations.
+
+\begin{center}
+\small
+\begin{tabular}{p{0.36\textwidth}p{0.22\textwidth}p{0.32\textwidth}}
+Equation & Unknown & Leading term \\ \hline
+longitudinal coordinate at the exit of $E^+$ & offset $\xi$ along the beam & sign change
+(Theorem~\ref{thm:sign}) \\
+bending coordinate (complex) & offset $x$ and phase of $\tau$ & $x Z_0$ with $Z_0 \neq 0$
+(Theorem~\ref{thm:chart}) \\
+angular momentum & offset $y$ & $y\, g$ with $g \neq 0$ (Theorem~\ref{thm:chart}) \\
+energy at the entrance of $E^+$ & residence time $\sigma$ & $\sqrt 6\,\sigma - v_E \tau$
+(Lemma~\ref{lem:energy}) \\
+transversality at the entrance of $E^+$ & offset $\mu$ & $c\,\mu$ with $c \neq 0$
+(Theorem~\ref{thm:defect}) \\
+\end{tabular}
+\end{center}
+
+The longitudinal sign change follows from comparison for the collinear gap equations, which
+form a cooperative system after a change of sign of one gap (Lemma~\ref{lem:comparison}). Slow approach at $E^+$ supplies the nonzero
+entrance amplitude in the bending equation (Theorem~\ref{thm:slow}), which determines the signs of
+its amplitude and phase components. The angular momentum decays at twice the rate of the bending
+amplitude during the Euler passage. This separation of rates determines the admissible window
+for $y$ (Lemma~\ref{lem:ellsharp}).
+
+\emph{The full energy sphere.}
+The ejections near the Lagrange rest point form a four-parameter family, and their outgoing
+velocities define a map into the four-dimensional space of centred velocity triples. At a
+member where this map has an injective derivative, two parameters of the family control the
+shape of the outgoing triangle to first order and the position along a chain of connecting
+orbits controls its orientation. We solve the six matching equations together with these three
+conditions by the Poincar\'e-Miranda theorem in nine variables, using shadowing estimates that
+are uniform in the parameters. Conservation of energy then fixes the size, so the prescribed
+outcome is attained. Regular members exist over every outcome. The motion from total collision
+given by the proof of the theorem of Maderna and Venturelli minimizes the free-time action. It
+therefore has zero angular momentum, is never collinear and leaves a Lagrange configuration. For
+such an ejection a factorization of the index form by a matrix Riccati equation shows that no
+nonzero Jacobi field is tangent to the family of ejections and leaves the outgoing velocities
+unchanged to first order.
+
+\emph{Shape clustering.}
+Classical total-collision theory places the limiting normalized shapes among the central
+configurations \cite{SiegelMoser}. Section~\ref{ch:clustering} gives a proof for the ejections
+used here. Monotonicity of the reduced radial velocity bounds the accumulated shape kinetic
+energy. A crossing estimate excludes approach to a binary configuration. On the resulting
+compact set, a Barbalat-type argument yields decay of the shape force.
+
+\subsection{Formal verification}
+
+The Lean~4 development \cite{Lean4} uses Mathlib \cite{Mathlib} to prove
+Theorems~\ref{thmA} and~\ref{thmC}, shape clustering, and the implications in
+Theorems~\ref{thmB} and~\ref{thmD}. Theorem~1.1 of \cite{MadernaVenturelli} is not a hypothesis of the formal
+statement: the development includes, unchanged, a Lean proof of its formal statement written for
+the LeanEval benchmark \cite{LeanEval, LeanEvalMV} (Apache-2.0, directory
+\texttt{lean/vendor/leaneval\_mv}). The kernel checks these deductions using propositional extensionality,
+classical choice and soundness of quotients. Appendix~\ref{app:formal} identifies the
+corresponding formal declarations. Appendix~\ref{app:computation} gives the interval
+inequalities and their correspondence with the hypotheses of the certificate theorem.
+
+\subsection{Organization}
+
+Section~\ref{ch:statement} reduces density to ejection coverage, rotation coverage and
+accumulation in phase space. Section~\ref{ch:open} proves Theorem~\ref{thmA}.
+Sections~\ref{ch:reduced} and~\ref{ch:local} introduce the reduced flow and its local passage
+maps. Sections~\ref{ch:beam} to~\ref{ch:reconstruction} construct the beam chart, solve the
+matching equations and reconstruct the physical orbit of Theorem~\ref{thmC}.
+Sections~\ref{ch:clustering} and~\ref{ch:limits} establish the remaining implications for
+Theorem~\ref{thmB}. Section~\ref{ch:full} describes the proof of Theorem~\ref{thmD}.
+Section~\ref{sec:scope} records the scope of the results.
+
+\section{Scattering and the reduction to shadowing}\label{ch:statement}
+
+Throughout, a point of the plane is an element of $\mathbb{R}^2$ with the Euclidean norm, $G > 0$
+is the gravitational constant and $m_1, m_2, m_3 > 0$ are the masses.
+
+\subsection{Scattering}
+
+\begin{definition}[Solution]\label{def:solution}
+A pair of functions $q, p : \mathbb{R} \to (\mathbb{R}^2)^3$ is a \emph{solution} if for all
+$t$ the positions $q_i(t)$ are pairwise distinct, $\dot q_i(t) = p_i(t)$, and
+\[ \dot p_i(t) = G \sum_{j \neq i} m_j \frac{q_j(t) - q_i(t)}{|q_j(t) - q_i(t)|^3}. \]
+\end{definition}
+
+\begin{definition}[Scattering relation]\label{def:scatters}
+
+The velocities $a$ \emph{scatter to} $b$ if there is a solution with $p_i(t) \to a_i$ as
+$t \to -\infty$ and $p_i(t) \to b_i$ as $t \to +\infty$ for $i = 1, 2, 3$.
+\end{definition}
+
+\begin{definition}[Energy sphere]\label{def:sphere}
+The \emph{energy sphere} of $a$ is the set of $b \in (\mathbb{R}^2)^3$ with
+$\sum_i m_i b_i = 0$, $\sum_i m_i |b_i|^2 = \sum_i m_i |a_i|^2$ and $b_i \neq b_j$ for $i \neq j$.
+\end{definition}
+
+\begin{definition}[Collinear beam]\label{def:collinear}
+The velocities $a$ are \emph{collinear} if $a_i = v_i e$ for a vector $e \neq 0$ and pairwise
+distinct real numbers $v_1, v_2, v_3$.
+\end{definition}
+
+\begin{definition}[Density for equal masses]\label{def:density}
+
+We say that equal-mass collinear beams have dense scattered image if, for all $G > 0$ and $\mu > 0$, and all collinear $a$ with $\sum_i \mu a_i = 0$, the
+energy sphere of $a$ (for masses $m_i = \mu$) is contained in the closure of the set of $b$ to
+which $a$ scatters.
+\end{definition}
+
+\begin{remark}\label{rem:sphere}
+The energy sphere of Definition~\ref{def:sphere} is not the whole sphere: it omits the outgoing
+velocities in which two bodies have the same velocity. The omitted set is closed and nowhere
+dense in the sphere $\{\sum_i m_i b_i = 0,\ \sum_i m_i |b_i|^2 = \sum_i m_i |a_i|^2\}$ (for three
+bodies in the plane, a union of three circles in a three-dimensional sphere), so the
+energy sphere is dense in the sphere and density of the image in one is equivalent to density
+in the other. The statement of Definition~\ref{def:density} is an inclusion of the energy
+sphere in the closure of the image; it does not require outcomes to lie in the energy sphere.
+Montgomery \cite{MontgomeryFour} records outgoing \emph{directions}, that is outgoing
+velocities up to positive scaling; at fixed energy the two descriptions correspond to each other
+by scaling.
+\end{remark}
+
+\subsection{Ejections and the three inputs}
+
+\begin{definition}[Hyperbolic ejection]\label{def:ejection}
+A pair $q, p$ defined for $t > 0$ is a \emph{hyperbolic ejection} with limiting configuration
+$L$ and outcome $b$ if it satisfies Newton's equations without collision for $t > 0$,
+$q_i(t) \to 0$ as $t \to 0^+$, the normalized configuration
+$q(t) / (\sum_i |q_i(t)|^2)^{1/2}$ tends to $L$ as $t \to 0^+$, and $p_i(t) \to b_i$ as
+$t \to +\infty$.
+\end{definition}
+
+Let $L_0$ denote the equilateral configuration of unit size with centre of mass at the origin
+and vertices $(-\tfrac12, \tfrac{1}{2\sqrt3})$, $(0, -\tfrac{1}{\sqrt3})$, $(\tfrac12, \tfrac{1}{2\sqrt3})$ in this order, and let $R_\psi$ denote the rotation of the plane by
+the angle $\psi$.
+
+\begin{definition}[Ejection leaf]\label{def:leaf}
+
+The \emph{ejection leaf} of $a$ is the set of $b$ in the energy sphere of $a$ that are outcomes
+of hyperbolic ejections with limiting configuration $L_0$.
+\end{definition}
+
+\begin{property}[Ejection coverage]\label{hyp:II}
+
+For every $b$ in the energy sphere of $a = (v_i e)$ whose three velocities are not parallel,
+there is $\psi$ such that $R_\psi b$, or $R_\psi$ applied to the mirror image of $b$ in the line
+$\mathbb{R} e$, belongs to the ejection leaf of $a$.
+\end{property}
+
+Rotation coverage concerns the connecting orbits on the collision manifold introduced
+in Section~\ref{ch:reduced}.
+
+\begin{property}[Rotation coverage]\label{hyp:IV}
+
+For every angle $\theta$ there are a point $x$ of the closure of the set of admissible rotations
+and an integer $n$ with $\theta = x + 2\pi n$ or $\theta = -x + 2\pi n$.
+\end{property}
+
+\begin{definition}[Accumulation in phase space]\label{def:accumulation}
+
+The velocities $a$ have the \emph{accumulation property} if there is an angle $\theta_0$ such
+that for every admissible rotation $\Delta$, every hyperbolic ejection $(q, p)$ with limiting
+configuration $R_{\theta_0 + \Delta} L_0$ and outcome in the energy sphere of $a$, every
+$t_0 > 0$ and every $\delta > 0$, there are a solution $(Q, P)$ with $P_i(t) \to a_i$ as
+$t \to -\infty$ and a time $s$ with $|Q(s) - q(t_0)| < \delta$ and $|P(s) - p(t_0)| < \delta$.
+\end{definition}
+
+\begin{lemma}[Continuity of outcomes]\label{lem:outgoing}
+
+Let $(q, p)$ be a hyperbolic ejection with pairwise distinct outgoing velocities $b$. For every
+$\varepsilon > 0$ there are $t_0 > 0$ and $\delta > 0$ such that every solution that passes
+within $\delta$ of $(q(t_0), p(t_0))$ has outgoing velocities within $\varepsilon$ of $b$.
+\end{lemma}
+\begin{proof}
+After the time $t_0$ the bodies of the ejection separate linearly. A solution that starts close
+to the ejection at time $t_0$ keeps this separation by a bootstrap argument, and the integral of
+its acceleration over $[t_0, \infty)$ is small.
+\end{proof}
+
+\begin{proposition}[Density from the three inputs]\label{prop:reduction}
+
+Suppose that Property~\ref{hyp:II} holds for all equal masses and all collinear $a$ with zero
+total momentum in which the second body has the middle velocity, that
+Property~\ref{hyp:IV} holds, and that for unit masses and $G = 1$ every such $a$ has the
+accumulation property. Then the density statement of Definition~\ref{def:density} holds.
+\end{proposition}
+\begin{proof}
+
+Accumulation and Lemma~\ref{lem:outgoing} show that the ejection leaf rotated by
+$\theta_0 + \Delta$ lies in the closure of the scattering image, for every admissible $\Delta$;
+since $-\Delta$ is admissible with $\Delta$ (Lemma~\ref{lem:neg}), the same holds for $\theta_0 - \Delta$, and the image is invariant under the reflection in the line $\mathbb{R} e$. Continuous dependence of rotations on $\Delta$ and rotation coverage imply that every rotation of the leaf and of
+its mirror image lies in the closure. By ejection coverage these exhaust the non-collinear
+points of the sphere, which are dense in it. A relabelling of the bodies reduces every ordering
+of the velocities to the one in which the second body is in the middle, and, since for equal masses the equations
+contain $G$ and $\mu$ only through the product $G\mu$, Lemma~\ref{lem:rescale} with
+$\lambda = G\mu$ reduces general $G$ and $\mu$ to $G = \mu = 1$ without changing the asymptotic
+velocities.
+\end{proof}
+
+\subsection{Main results}
+
+\begin{theorem}[Accumulation]\label{thm:accumulation}
+
+For three unit masses and $G = 1$, every collinear $a = (v_i e)$ with $\sum_i v_i = 0$ and
+$v_1 < v_2 < v_3$ or $v_3 < v_2 < v_1$ has the accumulation property.
+\end{theorem}
+\begin{proof}
+
+A rotation and a change of sign of $e$ reduce the statement to
+Theorem~\ref{thm:rev}, and a reversal of time turns that statement into this one.
+\end{proof}
+
+\begin{theorem}[Conditional density]\label{thm:main}
+
+Suppose Properties~\ref{hyp:II} (for all equal masses and all collinear beams with the second
+body in the middle) and \ref{hyp:IV} hold. Then for three equal masses, every $G > 0$ and every
+collinear $a$ with zero total momentum, the set of $b$ to which $a$ scatters is dense in the
+energy sphere of $a$.
+\end{theorem}
+\begin{proof}
+
+Theorem~\ref{thm:accumulation} supplies the accumulation property in Proposition~\ref{prop:reduction}.
+\end{proof}
+
+\section{An open set in the image of a collinear beam}\label{ch:open}
+
+In this section the number of bodies is any $n \ge 3$ and the masses $m_1, \dots, m_n > 0$ are
+arbitrary. Definitions~\ref{def:solution} to \ref{def:collinear} are used with $n$ bodies in
+place of three.
+
+\begin{theorem}[Open set in the image]\label{thm:open}
+
+Let $n \ge 3$, $G > 0$, $m_i > 0$, and let $a_i = v_i e$ with $e \neq 0$, $v_1, \dots, v_n$
+pairwise distinct and $\sum_i m_i a_i = 0$. There is an open set $U \subset (\mathbb{R}^2)^n$
+such that $U$ meets the energy sphere of $a$ and $a$ scatters to every point of $U$ that lies
+in the energy sphere of $a$.
+\end{theorem}
+
+For incoming velocities whose asymptotic configuration is not collinear, the conclusion is
+Theorem~5.5 of \cite{DMMY}. The collinear case is excluded there because the first-order
+variation of the outcome used in that proof loses rank: for a collinear beam the first-order
+deflection is transverse to the beam, and the longitudinal deflection appears only at second
+order. The proof below follows the same strategy (orbits that stay far apart at all times, and
+a perturbation argument at infinity) and adds the second-order term. After relabelling the
+bodies and normalizing $e$ we may assume $|e| = 1$ and $v_1 < \dots < v_n$; let $f$ be the unit
+vector orthogonal to $e$.
+
+\subsection{Weak coupling and existence}
+
+\begin{lemma}[Scaling]\label{lem:rescale}
+
+If $(q, p)$ is a solution for the gravitational constant $\lambda G$ with $\lambda > 0$, then
+$Q(t) = \lambda^{-1} q(\lambda t)$ is a solution for the constant $G$ with the same asymptotic
+velocities.
+\end{lemma}
+\begin{proof}
+Direct substitution: the acceleration is homogeneous of degree $-2$ in the positions.
+\end{proof}
+
+It therefore suffices to construct solutions for a small coupling $g$ in place of $G$.
+
+\begin{lemma}[Existence with prescribed incoming velocities]\label{lem:existence}
+
+Let $b$ be a configuration whose free lines $b_i + t a_i$ satisfy
+$|b_j - b_i + t (a_j - a_i)| \ge \kappa (R + |t|)$ for all $t$ and $i \neq j$. If $R$ is large
+in terms of the coupling, the masses and $\kappa$, there is a solution without collisions with
+$q(0) = b$, with velocities tending to $a$ as $t \to -\infty$, and with convergent velocities
+as $t \to +\infty$.
+\end{lemma}
+\begin{proof}
+A contraction on bounded continuous functions $\zeta$, for trajectories of the form
+$b + t a + (1 + |t|)\, \zeta(t)$. The separation of the free lines bounds the forces by a
+multiple of $(R + |t|)^{-2}$, which is integrable.
+\end{proof}
+
+\begin{lemma}[Conservation]\label{lem:conservation}
+
+For the solutions of Lemma~\ref{lem:existence} the outgoing velocities $c$ have total momentum
+$\sum_i m_i a_i$ and kinetic energy $\tfrac12 \sum_i m_i |a_i|^2$. If moreover the solution
+satisfies $|q_j(t) - q_i(t)| \ge \kappa (1 + |t|)$ for all $t$ and all $i \neq j$, then
+$|c_i - a_i| \le 2 G \sum_j m_j / \kappa^2$ for all $i$.
+\end{lemma}
+\begin{proof}
+Momentum is conserved exactly; the potential tends to $0$ at both ends because the separations
+grow linearly.
+\end{proof}
+
+\subsection{The outcome to second order}
+
+Let $g(x) = x / |x|^3$ be the pair kernel. For transverse positions $b_i = y_i f + x_i e$ the
+free-line impulse on body $k$ is
+\[ \sum_{l \neq k} G m_l \int_{\mathbb{R}} g\bigl(b_l - b_k + t (a_l - a_k)\bigr)\, dt
+   = G\, B_k(y)\, f, \qquad
+   B_k(y) = \sum_{l \neq k} \frac{2 m_l}{(y_l - y_k)\, |v_l - v_k|} ; \]
+it is purely transverse.
+
+\begin{lemma}[First-order and longitudinal remainders]\label{lem:remainders}
+
+For two solutions of Lemma~\ref{lem:existence} with offsets $b, b'$ and outgoing velocities
+$c, c'$: the difference $(c - a) - G B(y) f$ is Lipschitz in $b$ with a constant of order $G^2$,
+and the longitudinal components $(c_k - a_k) \cdot e$ minus their second-order model are
+Lipschitz in $b$ with a constant of order $G^3$.
+\end{lemma}
+\begin{proof}
+A priori estimates for one or two solutions, each obtained by comparing a derivative with an
+explicit antiderivative. The longitudinal statement uses the exact identity
+\[ \frac{d}{dt}\Bigl[(p_k - a_k) \cdot e
+   + G \sum_{j \neq k} \frac{m_j}{v_j - v_k} \frac{1}{|q_j - q_k|}\Bigr]
+   = -G \sum_{j \neq k} \frac{m_j}{v_j - v_k}\, g(q_j - q_k) \cdot
+     \bigl((p_j - a_j) - (p_k - a_k)\bigr), \]
+whose right side is a product of two first-order quantities, and second-difference estimates
+for $g$.
+\end{proof}
+
+\begin{lemma}[The model near the synchronous base point]\label{lem:model}
+
+Take the base point $y = v$, that is $b_i = v_i f$, at which the free lines are rotating
+dilations of the configuration $a$. The second-order model of the longitudinal deflection is a
+finite sum of correlation integrals of two pair lines with a relative time shift. Near the base
+point it is approximately linear in the longitudinal offsets $x$, with linear part
+$G^2 J_0 N x$, where $J_0 = \int_{\mathbb{R}} |g(f + s e)|^2\, ds > 0$ and $N$ is the
+$n \times n$ matrix, depending on $m$ and $v$, given by
+\[ (N\zeta)_k = -\sum_{j \neq k}\ \sum_{l \neq j, k} \frac{m_j m_l}{|v_j - v_k|^3}
+   \Bigl( s(v_l - v_j)\,(\varsigma_{jl} - \varsigma_{kj})
+        - s(v_l - v_k)\,(\varsigma_{kl} - \varsigma_{kj}) \Bigr), \]
+with $s(u) = u/|u|^3$ and the slopes
+$\varsigma_{ij} = \varsigma_{ji} = (\zeta_j - \zeta_i)/(v_j - v_i)$.
+\end{lemma}
+\begin{proof}
+The model is computed on the free lines. Each term involves the free lines of two pairs, and its
+dependence on $x$ is through the relative timing of the two closest approaches; differentiating
+at zero shift gives $J_0$ times an explicit coefficient.
+\end{proof}
+
+\begin{proposition}[The two linear parts]\label{prop:forms}
+
+Let $D$ be the derivative of $B$ at $y = v$,
+$(D\eta)_k = \sum_{l \neq k} 2 m_l (\eta_k - \eta_l) / ((v_l - v_k)^2 |v_l - v_k|)$. Then
+\[ 2 \sum_k m_k \eta_k (D\eta)_k
+   = \sum_{k \neq l} \frac{2 m_k m_l}{|v_l - v_k|^3}\, (\eta_l - \eta_k)^2 , \]
+a weighted graph Laplacian with positive weights, and
+\[ \sum_k m_k \zeta_k (N\zeta)_k = -\sum_{a < b < c} m_a m_b m_c\,
+   \kappa(v_b - v_a, v_c - v_b) \Bigl(\frac{\zeta_b - \zeta_a}{v_b - v_a}
+   - \frac{\zeta_c - \zeta_b}{v_c - v_b}\Bigr)^2, \]
+where $\kappa(u, w) = ((u + w)^4 - u^4 - w^4) / (u^2 w^2 (u + w)^4) > 0$ for $u, w > 0$.
+Consequently, for every body $i$ the principal submatrix of $D$ obtained by deleting row and
+column $i$ is invertible, and for every two bodies $i \neq i'$ the principal submatrix of $N$
+obtained by deleting rows and columns $i, i'$ is invertible.
+\end{proposition}
+\begin{proof}
+The first identity is a symmetrization. For the second, the terms of $N$ with a repeated pair
+do not depend on $x$; every other term involves three distinct bodies, and collecting the six
+ordered arrangements of a triple gives the displayed summand. The form on the right vanishes
+only if all the slopes $(\zeta_j - \zeta_i)/(v_j - v_i)$ agree, that is on the span of
+$(1, \dots, 1)$ and $(v_1, \dots, v_n)$; fixing two entries removes this span, and the first form
+vanishes only on the span of $(1, \dots, 1)$. For the submatrices, let $\eta$ vanish at $i$ and
+suppose $(D\eta)_k = 0$ for all $k \neq i$. In $\sum_k m_k \eta_k (D\eta)_k$ the term $k = i$
+vanishes because $\eta_i = 0$ and the others by assumption, so the form vanishes at $\eta$ and
+$\eta = 0$. Thus the square matrix with rows and columns indexed by $k \neq i$ is injective, hence
+invertible. The same argument applies to $N$ with two deleted indices. It uses that the deleted
+rows are those of the deleted columns.
+\end{proof}
+
+\subsection{The open set}
+
+\begin{lemma}[A chart of the sphere near the beam]\label{lem:spherechart}
+
+Fix bodies $i_0 \neq i_1$ and $i_2$. A point $c$ of the energy sphere of $a$ whose longitudinal
+components are close to $v$ is determined by its transverse components $c_k \cdot f$ for
+$k \neq i_2$ and its longitudinal components $c_k \cdot e$ for $k \neq i_0, i_1$.
+\end{lemma}
+\begin{proof}
+The missing transverse component follows from the momentum. The two missing longitudinal
+components satisfy one linear equation (momentum) and one quadratic equation (energy), and
+near $v$ the solution is unique because $v_{i_0} \neq v_{i_1}$.
+\end{proof}
+
+\begin{lemma}[The scaled outcome map is close to an invertible linear map]\label{lem:approx}
+
+Fix a weight $\omega \ge 1$. Write the transverse positions as $y = v + \eta$, with the entry of
+$\eta$ for one body set to $0$, and the longitudinal offsets as $x = \omega \zeta$, with the
+entries of $\zeta$ for two bodies set to $0$. The parameters are the remaining $2n - 3$ numbers
+$(\eta, \zeta)$, and $(\eta, \zeta) = 0$ is the synchronous base point of
+Lemma~\ref{lem:model}. Take as coordinates of the outcome the
+transverse deflections of all bodies but one divided by $g$ and the longitudinal deflections of
+all bodies but two divided by $\omega g^2$. The omitted outputs belong to the same bodies as the
+entries set to $0$: the body whose entry of $\eta$ is $0$ is the body $i_2$ of
+Lemma~\ref{lem:spherechart}, whose transverse deflection is omitted, and the two bodies whose
+entries of $\zeta$ are $0$ are the bodies $i_0, i_1$, whose longitudinal deflections are omitted.
+The block-diagonal map $A$ whose blocks are the corresponding principal submatrices of $D$
+and $J_0 N$ (Proposition~\ref{prop:forms}) is therefore a linear isomorphism, and it does
+not depend on $\omega$. If $\omega$ is chosen large, then the radius of a ball of parameters
+about $0$ small in terms of $\omega$, and finally $g$ small, the scaled outcome map differs
+from $A$ on that ball by a map whose Lipschitz constant is less than
+$\tfrac12 \|A^{-1}\|^{-1}$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:remainders} and Lemma~\ref{lem:model}. In the coordinates $(\eta, \zeta)$ the
+longitudinal block is still $J_0 N$, since the factor $\omega$ of $x = \omega\zeta$ cancels
+the factor $\omega^{-1}$ of the output. The second-order longitudinal deflection also depends
+on the transverse offsets, with a derivative of order one that $A$ does not contain; the
+weight divides this dependence by $\omega$, so it is controlled by a Lipschitz bound alone. The
+dependence of the transverse coordinates on $\zeta$ is $\omega$ times a remainder of order $g$
+(Lemma~\ref{lem:remainders}), and the nonlinearity of the model in $x$ is controlled on the
+ball once its radius is small in terms of $\omega$; both are small in the stated order of
+choices.
+\end{proof}
+
+\begin{remark}
+The weight cannot be omitted. For three unit masses with $v = (-1, 0, 1)$, zero longitudinal
+offsets and transverse positions $(-1, b - 1, 2b - 1)$ with $b$ near $1$, the motion is symmetric:
+the middle body stays at rest and each outer body moves on a Kepler hyperbola with attraction
+parameter $\mu = \tfrac54 g$. By the Rutherford formula the longitudinal deflection of the
+right body is $-2\mu^2/(\ell^2 + \mu^2)$, where $\ell$ is its angular momentum and $|\ell| \to b$ as
+$g \to 0$. Divided by $g^2$, its derivative in $b$ at $b = 1$ is
+$\tfrac{25}{4} - \tfrac{375}{16} g + O(g^2)$, while
+$A$ has no longitudinal component along this direction of parameters (of maximum norm $2$),
+which its transverse block maps to a vector of maximum norm $\tfrac52$.
+Without the weight the Lipschitz constant of the remainder, in the maximum norm, therefore has
+$\liminf_{g \downarrow 0}$ at least $\tfrac{25}{8}$, so for all sufficiently small $g > 0$ it
+exceeds $\tfrac58 \ge \tfrac12 \|A^{-1}\|^{-1}$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:open}]
+
+A map that differs from a linear isomorphism by a map of small Lipschitz constant is an open
+map onto a neighbourhood of the image of the centre of the ball. By Lemma~\ref{lem:approx} the
+scaled outcomes of the family fill a ball in the coordinates of Lemma~\ref{lem:spherechart}
+(after the invertible change of coordinates of Lemma~\ref{lem:approx}). By
+Lemma~\ref{lem:conservation} the outcomes have the momentum and the energy of $a$, and, since the
+solutions of the family keep their pair distances at least $\kappa (1 + |t|)$ for one fixed
+$\kappa > 0$, for small $g$ each outgoing velocity $c_i$ is within $\tfrac12 \min_{j \neq k} |v_j - v_k|$ of $a_i$, so the
+outgoing velocities are pairwise distinct (by the triangle inequality) and the outcomes lie in
+the energy sphere; conservation alone would not exclude two equal outgoing velocities. We take
+$U$ inside the set of $c$ with $|c_i - a_i| < \tfrac12 \min_{j \neq k} |v_j - v_k|$ for all $i$. By
+Lemma~\ref{lem:spherechart} the coordinates determine a point of the sphere; this gives an open
+set $U$ whose intersection with the sphere consists of outcomes. Lemma~\ref{lem:rescale}
+transfers the result from coupling $g$ to coupling $G$, and the relabelling of the bodies is
+undone at the end.
+\end{proof}
+
+\begin{remark}
+The outcomes in this open set are small deflections of $a$, produced by orbits whose pair
+distances grow linearly at all times. The formal statement records only that the open set
+meets the sphere. The proof uses no differentiability of the outcome map and no analytic dependence on
+parameters: every estimate is a comparison of a derivative with an explicit antiderivative,
+and improper integrals are replaced by primitives with prescribed limits.
+\end{remark}
+
+\section{The flow near triple collision}\label{ch:reduced}
+
+From here on the masses are $1$ and $G = 1$, and the centre of mass is at the origin with total
+momentum zero.
+
+\subsection{Reduced variables}
+
+Let $Z_1 = (q_3 - q_1)/\sqrt2$ and $Z_2 = \sqrt{2/3}\,\bigl(q_2 - \tfrac12 (q_1 + q_3)\bigr)$ in $\mathbb{C}$ be Jacobi coordinates of the configuration and $V_1, V_2$ the
+corresponding velocities, let $r$ be the size of the configuration (the square root of the
+moment of inertia), and put
+\[ \zeta = Z_2 / Z_1 = x + i y, \qquad \beta_1 = r^{3/2}\, V_1 / Z_1 = a + i b, \qquad
+   \beta_2 = r^{3/2}\, V_2 / Z_1 = c + i d . \]
+The six real numbers $(x, y, a, b, c, d)$ form the \emph{reduced state}. They are invariant
+under rotations of the plane and under the scaling symmetry. In the time $\tau$ with
+$dt = r^{3/2} d\tau$ they satisfy an autonomous system $w' = F(w)$ on the set of regular states
+(no binary collision), in which $r$ no longer appears. The physical motion is recovered from a
+solution of the reduced system and the value of $Z_1$ at one time through
+$Z_1' = \beta_1 Z_1$: the modulus of $Z_1$ changes by $\exp \int \operatorname{Re} \beta_1$ and
+its argument by $\int b \, d\tau$.
+
+\begin{definition}[Reduced state and field]\label{def:reduced}
+
+The \emph{reduced state} of a configuration with velocities is the point
+$(x, y, a, b, c, d)$ above, and $F$ is the vector field of the autonomous system on $\mathbb{R}^6$.
+\end{definition}
+
+\begin{lemma}[Reduction and reconstruction]\label{lem:reconstruct}
+
+Along a solution of Newton's equations the reduced state solves $w' = F(w)$ in the time $\tau$.
+Conversely a solution of $w' = F(w)$ on an open interval, regular at every time, together with a
+value $Z_1 \neq 0$ at one time, is the reduced orbit of a motion that satisfies Newton's
+equations without collision on the corresponding interval of physical time.
+\end{lemma}
+\begin{proof}
+A direct computation for the first statement. For the converse solve the linear equation
+$Z_1' = \beta_1 Z_1$, define $Z_2 = \zeta Z_1$ and the velocities from $\beta_1, \beta_2$, and
+recover physical time by integrating $r^{3/2}$.
+\end{proof}
+
+Two scalar quantities have exact evolution laws.
+
+\begin{lemma}[Energy quantity]\label{lem:G}
+
+There is an explicit function $\mathcal{G}$ of the reduced state with
+$\mathcal{G} = (1 + |\zeta|^2)\, r\, h$ on physical states of energy $h$, and along the reduced
+flow $\mathcal{G}' = \lambda(w)\, \mathcal{G}$ with $\lambda = 3 v - 2 a$, where
+$v = (a + x c + y d)/(1 + x^2 + y^2)$ is the scaled radial velocity. The set
+$\{\mathcal{G} = 0\}$ is the collision manifold.
+\end{lemma}
+\begin{proof}
+Differentiate, using $r' = v r$ and conservation of energy.
+\end{proof}
+
+\begin{lemma}[Angular momentum]\label{lem:ell}
+
+The scaled angular momentum $\ell = (b + x d - y c)/(1 + x^2 + y^2)$ satisfies
+$\ell' = -\tfrac12 v\, \ell$ along the reduced flow.
+\end{lemma}
+\begin{proof}
+The physical angular momentum is constant and equals $\ell$ times a power of $r$.
+\end{proof}
+
+\subsection{Rest points and connecting orbits}
+
+\begin{definition}[Rest points]\label{def:rest}
+
+The \emph{Euler ejection point} is $E^+ = (0, 0, v_E, 0, 0, 0)$ with $v_E = \sqrt{5\sqrt2}$:
+the second body is at the midpoint of the other two and the configuration expands. The
+\emph{Lagrange collision point} is $L^- = (0, -1, -\sqrt6, 0, 0, \sqrt6)$: an equilateral
+configuration that contracts.
+\end{definition}
+
+\begin{lemma}[Linearization]\label{lem:linear}
+
+Both points are hyperbolic rest points of $F$. At $E^+$ the unstable space has dimension $2$
+(eigenvalues $v_E$ and $\lambda_+ > v_E$) and the stable space dimension $4$: a pair
+$-v_E/4 \pm i \omega$ with $\omega^2 = 51\sqrt2/16$ (the \emph{bending} directions, transverse to
+the collinear motions), the eigenvalue $-v_E/2$ (angular momentum), and
+$\lambda_- < -v_E/2$ (collinear). At $L^-$ the unstable space has dimension $3$ (eigenvalues
+$\sqrt6/2$ and twice $(\sqrt6 + \sqrt{78})/4$) and the stable space dimension $3$. In explicit
+linear coordinates $(u, s)$ adapted to this splitting the nonlinear part of the field has
+Lipschitz constant at most $\ell$ on a ball of radius $\rho$, for every $\ell > 0$ and
+$\rho$ small.
+\end{lemma}
+\begin{proof}
+Explicit computation of the derivative of $F$ at the two points and of adapted bases; the
+bound on the nonlinear part follows from continuity of the derivative.
+\end{proof}
+
+\begin{definition}[Connecting orbit]\label{def:connecting}
+
+A solution $q$ of the reduced system, regular for all time, with $q(\tau) \to L^-$ as
+$\tau \to -\infty$ and $q(\tau) \to E^+$ as $\tau \to +\infty$, is a \emph{connecting orbit}.
+Its angle $\psi$, defined by $\psi' = b$, has limits at both ends, and the difference of the
+limits is the \emph{rotation} $\Delta$ of $q$.
+\end{definition}
+
+\begin{definition}[Admissible rotations]\label{def:admissible}
+
+A connecting orbit is \emph{transversal} if the solutions of its variational equation that tend
+to $0$ at both ends form a space spanned by two of them. It has \emph{slow approach} if there is
+no $C$ with $|q(\tau) - E^+| \le C e^{-\tau}$ for all $\tau \ge 0$. A rotation is
+\emph{admissible} if it is the rotation of a transversal connecting orbit with slow approach.
+\end{definition}
+
+\begin{remark}
+A connecting orbit lies in the collision manifold, of dimension $5$, which contains the
+unstable manifold of $L^-$ (dimension $3$) and the stable manifold of $E^+$ (dimension $4$).
+Their tangent spaces along the orbit share at least two dimensions; transversality says that
+they share exactly two. Since $1$ lies strictly between $v_E/4$ and $v_E/2$, slow approach says
+that the bending component of the orbit at $E^+$ does not vanish (Theorem~\ref{thm:slow}).
+\end{remark}
+
+\begin{lemma}[Symmetry of the admissible rotations]\label{lem:neg}
+
+If $\Delta$ is admissible then so is $-\Delta$.
+\end{lemma}
+\begin{proof}
+The reflection $(x, y, a, b, c, d) \mapsto (-x, y, a, -b, -c, d)$ preserves the reduced system
+and the two rest points, and reverses the sign of the angle.
+\end{proof}
+
+\section{Local theory at the rest points}\label{ch:local}
+
+The results of this section are stated for a rest point with a hyperbolic splitting
+$(u, s) \in X \times Y$ in which the linear part is block diagonal, expanding at rate at least
+$\alpha$ on $X$ and contracting at rate at least $\beta$ on $Y$, and the nonlinear part has
+Lipschitz constant $\ell$ on the ball of radius $\rho$, with $4\ell \le \alpha + \beta$,
+$2\ell < \alpha$ and $2 \ell < \beta$. By Lemma~\ref{lem:linear} this applies at $E^+$
+(with $\alpha = v_E$, $\beta = v_E/4$) and at $L^-$.
+
+\begin{theorem}[Invariant graphs]\label{thm:graphs}
+
+For every $L_0 > 0$ and every small $\rho$ there are Lipschitz maps $\Phi : X \to Y$ and
+$\Psi : Y \to X$ with constant at most $L_0$ such that the orbits that stay in the ball for all
+negative times are exactly those through points $(u, \Phi(u))$ (the local unstable manifold),
+and those that stay for all positive times are exactly those through $(\Psi(s), s)$ (the local
+stable manifold). Orbits on the unstable graph decay exponentially as $\tau \to -\infty$,
+orbits on the stable graph as $\tau \to +\infty$.
+\end{theorem}
+\begin{proof}
+Perron's method gives a contraction on the space of bounded curves. Cone estimates give
+uniqueness.
+\end{proof}
+
+\begin{theorem}[Differentiability of the graphs]\label{thm:graphdiff}
+
+The map $\Phi$ is differentiable at the base point of every orbit on the unstable graph. Its
+derivative $A_0$ is characterized by the variational equation: a solution $(w_u, w_s)$ along
+that orbit is bounded in the past if and only if $w_s(0) = A_0 w_u(0)$, and every value of
+$w_u(0)$ occurs. The same holds for $\Psi$ and solutions bounded in the future.
+\end{theorem}
+\begin{proof}
+Difference quotients of orbits on the graph are bounded in a cone; a compactness argument
+produces a bounded solution of the variational equation, and uniqueness of such solutions with
+given unstable part identifies the limit.
+\end{proof}
+
+\begin{theorem}[Passage: the boundary value problem]\label{thm:passage}
+
+For every $T \ge 0$, every admissible stable value $s_0$ and every admissible unstable value
+$u_1$ there is exactly one orbit that stays in the ball for $0 \le \tau \le T$ with
+$s(0) = s_0$ and $u(T) = u_1$. Its entrance value $U = u(0)$ and exit value $S = s(T)$ depend
+continuously on $(T, s_0, u_1)$ and are Lipschitz in $(s_0, u_1)$.
+\end{theorem}
+\begin{proof}
+A contraction for the pair of integral equations, the unstable one solved backward from $T$ and
+the stable one forward from $0$.
+\end{proof}
+
+\begin{lemma}[Closeness to the graphs]\label{lem:neargraph}
+
+In Theorem~\ref{thm:passage},
+$|S - \Phi(u_1)| \le 2\rho\, e^{-(\beta - 2\ell) T}$ and
+$|U - \Psi(s_0)| \le 2\rho\, e^{-(\alpha - 2\ell) T}$.
+\end{lemma}
+\begin{proof}
+Compare the passage with the orbit on the unstable graph that ends at $u_1$, and with the orbit
+on the stable graph that starts at $s_0$.
+\end{proof}
+
+\begin{lemma}[Integrals along a long passage]\label{lem:integrals}
+
+Let $f$ be Lipschitz on the ball with $f(0) = 0$. The integral of $f$ along a passage of
+duration $T$ differs from the sum of the integral of $f$ over $[0, \infty)$ along the stable
+graph orbit from $s_0$ and the integral over $(-\infty, 0]$ along the unstable graph orbit to
+$u_1$ by at most $C (1 + T) e^{-c T}$.
+\end{lemma}
+\begin{proof}
+Compare the passage with the stable orbit on the first half of the interval and with the
+unstable orbit on the second. Both improper integrals have exponentially small tails.
+\end{proof}
+
+\section{The beam near the Euler point}\label{ch:beam}
+
+Fix $a_i = \alpha_i e$ with $|e| = 1$, $\alpha_1 + \alpha_2 + \alpha_3 = 0$ and
+$\alpha_1 > \alpha_2 > \alpha_3$.
+
+\subsection{The family and its collinear member}
+
+\begin{theorem}[The collision orbit of the beam]\label{thm:collision}
+
+There is a collinear solution with velocities tending to $a$ in the past that ends in triple
+collision. In reversed time its reduced orbit tends to $E^+$ as the collision is approached,
+and it lies on the local unstable manifold of $E^+$.
+\end{theorem}
+\begin{proof}
+The gaps between neighbouring bodies satisfy a system that is cooperative in the first gap and
+the negative of the second. A solution with the
+prescribed gap velocities at infinity that starts from collision is obtained as a limit of
+Dirichlet problems between explicit lower and upper barriers. Monotonicity of the scaled
+radial velocity and a convexity argument give convergence of the reduced orbit to $E^+$.
+\end{proof}
+
+\begin{theorem}[The beam as a family]\label{thm:family}
+
+Let $b_0$ be the position of the collision orbit at a time far in the past and $\Theta$ a later
+time before the collision. For each position $b$ in a neighbourhood of $b_0$ there is a unique solution
+$(Q_b, P_b)$ on $(-\infty, \Theta]$ with $Q_b(0) = b$ and velocities tending to $a$ in the past.
+The state at time $\Theta$ is Lipschitz in $b$ and has a first order expansion in $b$ with a
+remainder quadratic in the displacement, uniformly in the base point; the linear term is given
+by the Jacobi fields whose velocities tend to $0$ in the past.
+\end{theorem}
+\begin{proof}
+A fixed point argument on the past half line, where the bodies separate linearly, followed by
+continuation over the compact interval $[0, \Theta]$ with Gronwall estimates for the first and
+second variation.
+\end{proof}
+
+\subsection{The longitudinal sign change}
+
+\begin{lemma}[Far offsets]\label{lem:far}
+
+The difference of the positions of two members of the family converges as $t \to -\infty$, to a
+limit within a small relative distance of the difference at time $0$, and the difference of
+their velocities is $O(t^{-2})$.
+\end{lemma}
+\begin{proof}
+A bootstrap: while the difference of positions is bounded the difference of accelerations is
+$O(|t|^{-3})$, which integrates twice.
+\end{proof}
+
+\begin{lemma}[Comparison]\label{lem:comparison}
+
+Let two collinear solutions have the same velocities at infinity. If in the far past the first
+gap of the second solution is larger and its second gap smaller, then this ordering of the
+gaps, and the same ordering of the gap velocities, persist for all times at which both
+solutions exist.
+\end{lemma}
+\begin{proof}
+The force on a gap increases with that gap and decreases with the other, so the system is
+cooperative in the first gap and the negative of the second. A
+first time at which the ordering fails leads to a contradiction with the sign of the second
+derivative of the differences.
+\end{proof}
+
+\begin{lemma}[Cone]\label{lem:cone}
+
+If two collinear states near $E^+$ are ordered as in Lemma~\ref{lem:comparison}, their
+difference in the adapted coordinates has nonnegative collinear stable coordinate $k$, and
+unstable part of norm at most a constant times $k$. Hence the second state lies on the
+positive side of any graph of small Lipschitz constant through the first.
+\end{lemma}
+\begin{proof}
+Explicit formulas for the reduced state of a collinear configuration in terms of the gaps and
+their velocities, and elementary inequalities.
+\end{proof}
+
+\begin{theorem}[Longitudinal sign change]\label{thm:sign}
+
+Let $d$ be the collinear offset that widens the first gap and narrows the second. For
+$\xi > 0$ small the reduced state at time $\Theta$ of the reversed member $b_0 + \xi d$ lies
+strictly above the unstable graph of $E^+$ in the collinear stable coordinate, and for $\xi < 0$
+strictly below.
+\end{theorem}
+\begin{proof}
+Collinear data give collinear solutions, by reflection and uniqueness. Lemma~\ref{lem:far}
+gives the ordering in the far past, Lemma~\ref{lem:comparison} carries it to the time
+$\Theta$, and Lemma~\ref{lem:cone} applies because the collision orbit is on the graph. The inequality is
+strict because the differences of the gaps stay above their positive limits, so the two reduced
+states are distinct.
+\end{proof}
+
+\subsection{Local coordinates on the beam}
+
+\begin{theorem}[Bending]\label{thm:bending}
+
+Along the collision orbit, a nonzero transverse Jacobi field of zero sum with velocity tending to $0$ in the past
+and with zero first variation of the angular momentum has, at every time, a nonzero component
+in the bending plane of $E^+$.
+\end{theorem}
+\begin{proof}
+The transverse variational equation has the infinitesimal rotation as a solution. Constancy of
+the Wronskian with it, together with the decay in the past, excludes a common zero of the two
+bending coordinates.
+\end{proof}
+
+\begin{lemma}[Non-degeneracy of the angular momentum]\label{lem:nondeg}
+
+The first variation of the angular momentum is not identically zero on the transverse offsets
+of zero sum.
+\end{lemma}
+\begin{proof}
+The transverse Jacobi fields of the family are bounded with velocities $O(t^{-2})$, so the
+symplectic form of any two of them vanishes: they span a Lagrangian plane. The first variation
+of the angular momentum of a field is its symplectic product with the infinitesimal rotation.
+If it vanished on the plane, the infinitesimal rotation would lie in the plane, so its velocity
+would tend to $0$ in the past; but its velocity tends to $a \neq 0$.
+\end{proof}
+
+\begin{theorem}[The chart of the beam]\label{thm:chart}
+
+There are transverse directions $n_x(\xi)$, depending continuously on $\xi$, and $n_y$, such
+that the reduced state $\mathfrak{B}(\xi, x, y)$ at time $\Theta$ of the reversed member
+$b_0 + \xi d + x\, n_x(\xi) + y\, n_y$ has the following properties for small $\xi, x, y$.
+\begin{enumerate}
+\item It is continuous, and for $x = y = 0$ the sign statement of Theorem~\ref{thm:sign}
+holds; the collinear stable coordinate relative to the unstable graph is Lipschitz in $(x, y)$.
+\item Its bending coordinate $z$ satisfies
+$|z - x Z_0| \le C (|\xi| |x| + |y| + x^2)$ with $Z_0 \neq 0$.
+\item Its scaled angular momentum satisfies $|\ell - y\, g(\xi)| \le C (x^2 + y^2)$ with $g$
+continuous and of constant sign, bounded away from $0$.
+\item Its energy quantity $\mathcal{G}$ is positive, and the energy of every member is
+$\tfrac12 \sum_i \alpha_i^2$.
+\item It is the reduced state at time $0$ of a solution of Newton's equations on an interval
+$(-\eta, \infty)$ whose velocities tend to $-a$ as $t \to +\infty$, and whose first Jacobi
+vector is within $C(|\xi| + |x| + |y|)$ of a positive multiple of $e$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The reduction map is twice continuously differentiable near a configuration without binary
+collision, so the expansion of Theorem~\ref{thm:family} passes to the reduced state. The
+direction $n_x(\xi)$ is chosen in the kernel of the first variation of the angular momentum at
+the collinear member $b_0 + \xi d$; this is possible, with $n_x$ continuous, by
+Lemma~\ref{lem:nondeg}. Then (3) holds with no term of first order in $x$, and (2) follows from
+Theorem~\ref{thm:bending}. The energy is the limit of the kinetic energy in the past.
+\end{proof}
+
+\begin{remark}\label{rem:angular}
+The dependence of the direction $n_x$ on $\xi$ is necessary. The angular momentum of a member
+of the family is determined by its offsets at $t = -\infty$, which depend nonlinearly on its
+position at time $0$. For a direction $n_x$ independent of $\xi$ the expansion (3) therefore
+contains a term of order $|\xi|\,|x|$. On the faces of the matching box of
+Section~\ref{ch:matching} such a term is of order $\xi_0 e^{-\nu\tau}$, which exceeds the
+window $e^{-\theta\tau}$ allowed for $y$.
+\end{remark}
+
+\section{The transit and the two passages}\label{ch:transit}
+
+Let $q$ be a transversal connecting orbit with slow approach, and fix boxes at $L^-$ and at
+$E^+$ as in Theorem~\ref{thm:graphs}, with graphs $\Phi_L, \Psi_L$ and $\Phi_E, \Psi_E$. Choose
+times $\tau_L \le \tau_E$ such that $q$ is in the box at $L^-$ before $\tau_L$ and in the box at
+$E^+$ after $\tau_E$. Write $(\kappa_0, \Phi_L(\kappa_0))$ for the coordinates of $q(\tau_L)$ at
+$L^-$ and $(\Psi_E(\sigma_0), \sigma_0)$ for those of $q(\tau_E)$ at $E^+$.
+
+\subsection{The transit map}
+
+\begin{theorem}[Rank of the transit]\label{thm:rank}
+
+Let $A_0$ be the derivative of $\Phi_L$ at $\kappa_0$ and $B_0$ the derivative of $\Psi_E$ at
+$\sigma_0$. For $\kappa$ in the unstable space at $L^-$ let $W_\kappa$ be the solution of the
+variational equation along $q$ whose value at $\tau_L$ has coordinates $(\kappa, A_0 \kappa)$,
+and let
+\[ \Lambda \kappa = (W_\kappa(\tau_E))_u - B_0\, (W_\kappa(\tau_E))_s \]
+in the coordinates at $E^+$. Then $\Lambda$ is linear, $\Lambda \kappa = 0$ if and only if
+$W_\kappa$ tends to $0$ at both ends, and the kernel of $\Lambda$ has dimension at most $2$. In
+particular there are a unit vector $e$ and a linear functional $\varphi$ of norm at most $1$
+with $\varphi(\Lambda e) \neq 0$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:graphdiff} the $W_\kappa$ are exactly the variations that decay in the
+past, and $\Lambda \kappa = 0$ says that $W_\kappa$ is tangent to the stable manifold at
+$\tau_E$, hence decays in the future. Transversality bounds the dimension of the space of such
+$\kappa$ by $2$, while the unstable space at $L^-$ has dimension $3$.
+\end{proof}
+
+\begin{lemma}[First order expansion of a flow]\label{lem:taylor}
+
+The field $F$ is twice continuously differentiable on the regular states. For solutions that
+start near $q(\tau_L)$ the state at time $\tau_E$ equals $q(\tau_E)$ plus the value of the
+variation with the same initial displacement, up to an error quadratic in the displacement;
+solutions with given initial value near $q(\tau_L)$ exist on $[\tau_L, \tau_E]$ and are unique.
+\end{lemma}
+\begin{proof}
+Gronwall's inequality for the difference and for the second order remainder, on a tube around
+the compact orbit segment where the derivative of $F$ is bounded and Lipschitz.
+\end{proof}
+
+\begin{theorem}[Transversality defect]\label{thm:defect}
+
+Let $\mathrm{Tr}(\kappa, s) = (u^T, s^T)$ be the coordinates at $E^+$ of the point reached at
+time $\tau_E$ from the point with coordinates $(\kappa, s)$ at $L^-$ at time $\tau_L$. There is
+$C$ such that for every $\varepsilon > 0$ and all small $\mu$,
+\[ \bigl| \varphi\bigl(u^T - \Psi_E(s^T)\bigr) - \mu\, \varphi(\Lambda e) \bigr|
+   \le \varepsilon |\mu| + C\, |s - \Phi_L(\kappa_0 + \mu e)| \qquad
+   \text{for } \kappa = \kappa_0 + \mu e . \]
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:taylor} for the flow, and differentiability of $\Phi_L$ at $\kappa_0$ and of
+$\Psi_E$ at $\sigma_0$. The remainders of the two graphs are only $o(|\mu|)$, which is why the
+error is $\varepsilon |\mu|$ and not quadratic.
+\end{proof}
+
+\subsection{The passage at the Euler point}
+
+\begin{theorem}[Bending through the passage]\label{thm:bendpass}
+
+For every $\varepsilon > 0$ and every small box at $E^+$: along a passage of duration $\tau$
+the complex bending coordinate $z$ satisfies
+\[ \bigl| z(\tau) - e^{-(\nu - i\omega)\tau} z(0) \bigr|
+   \le \varepsilon\, e^{-\nu \tau} \bigl( |z(0)| + |\ell(0)| \bigr), \qquad \nu = v_E / 4 . \]
+\end{theorem}
+\begin{proof}
+In the physical coordinates $(y, d)$ the bending equations are linear with a forcing whose
+coefficients vanish at $E^+$ and multiply only $y$, $d$ and $\ell$. The distance to $E^+$ along
+a passage is bounded by two exponentials, one decaying from each end, whose integral is
+bounded independently of $\tau$; Gronwall's inequality for the rescaled coordinate gives the
+estimate.
+\end{proof}
+
+\begin{lemma}[Angular momentum through the passage]\label{lem:ellsharp}
+
+Along a passage of duration $\tau$ in a box of radius $\rho$ at $E^+$,
+$|\ell(\tau)| = |\ell(0)|\, e^{-(v_E/2)\tau + \theta}$ with $|\theta| \le K \rho$.
+\end{lemma}
+\begin{proof}
+The exact law $\ell' = -\tfrac12 v \ell$, the value $v = v_E$ at $E^+$, and the bound on the
+integral of the distance to $E^+$ along a passage.
+\end{proof}
+
+\begin{lemma}[Energy through the passages and the transit]\label{lem:energy}
+
+Along a passage of duration $T$ with $\mathcal{G} > 0$:
+$|\log \mathcal{G}(T) - \log \mathcal{G}(0) - v_E T| \le H$ at $E^+$ and
+$|\log \mathcal{G}(T) - \log \mathcal{G}(0) + \sqrt6\, T| \le H$ at $L^-$, with $H$ independent
+of $T$. Along the transit $\mathcal{G}$ is multiplied by a factor that is bounded above and
+below and depends in a Lipschitz way on the initial point.
+\end{lemma}
+\begin{proof}
+The law $\mathcal{G}' = \lambda \mathcal{G}$ of Lemma~\ref{lem:G}, with $\lambda(E^+) = v_E$
+and $\lambda(L^-) = -\sqrt6$.
+\end{proof}
+
+\begin{lemma}[The energy as a coordinate]\label{lem:injective}
+
+The quantity $\mathcal{G}$ vanishes on the stable graph of $E^+$ and on the unstable graph of
+$L^-$. Near $q(\tau_E)$, with the stable coordinate fixed, the map
+$u \mapsto (\varphi(u), \mathcal{G}(u, s))$ on the unstable coordinates at $E^+$ is injective.
+\end{lemma}
+\begin{proof}
+A bounded solution of $\mathcal{G}' = \lambda \mathcal{G}$ with $\lambda$ bounded below by a
+positive constant vanishes, and so does one that is bounded in the past with $\lambda$ bounded
+above by a negative constant. The derivative of $\mathcal{G}$ at $E^+$ in the unstable directions
+is $v_E$ times the first unstable coordinate. The vectors $\Lambda \kappa$ are annihilated by
+the derivative of $\mathcal{G}$ at $q(\tau_E)$, because the variations $W_\kappa$ and the
+tangent vectors of the stable graph are tangent to $\{\mathcal{G} = 0\}$; since
+$\varphi(\Lambda e) \neq 0$ the two functionals are independent.
+\end{proof}
+
+\begin{theorem}[Slow approach and bending]\label{thm:slow}
+
+For a connecting orbit with slow approach the limit
+$Z_\infty = \lim_{\tau \to \infty} e^{(\nu - i\omega)\tau} z(q(\tau))$ exists and is not zero.
+Consequently, for every $\eta > 0$ and all large $\tau$,
+$z(q(\tau)) \neq 0$ and $|\ell(q(\tau))| \le \eta\, |z(q(\tau))|$.
+\end{theorem}
+\begin{proof}
+Existence of the limit follows from Theorem~\ref{thm:bendpass} applied on tails of the orbit,
+where $\varepsilon$ may be taken arbitrarily small. If the limit were zero, the same estimate
+would bound $|z|$ by $\varepsilon |\ell|$, hence by $C e^{-(v_E/2)\tau}$; the remaining stable
+coordinates then decay at a rate larger than $1$ as well, since $v_E/2 > 1$ and
+$-\lambda_- > 1$, contradicting slow approach.
+\end{proof}
+
+\section{Solution of the matching equations}\label{ch:matching}
+
+\subsection{An abstract matching theorem}
+
+\begin{theorem}[Poincar\'e-Miranda]\label{thm:pm}
+
+Let $F$ be a continuous map from a box $\prod_i [a_i, b_i] \subset \mathbb{R}^n$ to
+$\mathbb{R}^n$ such that $F_i \le 0$ on the face $x_i = a_i$ and $F_i \ge 0$ on the face
+$x_i = b_i$, for every $i$. Then $F$ has a zero in the box.
+\end{theorem}
+\begin{proof}
+It is equivalent to Brouwer's fixed point theorem \cite{Miranda, Kulpa}.
+\end{proof}
+
+\begin{theorem}[Six equations]\label{thm:scheme}
+
+Let continuous functions of the variables $(\xi, x, y, \tau, \mu, \sigma)$ 
+satisfy the estimates listed in Theorems~\ref{thm:chart}, \ref{thm:defect}, \ref{thm:bendpass}
+and Lemmas~\ref{lem:neargraph}, \ref{lem:ellsharp}, \ref{lem:energy} in abstract form, with a
+nonzero reference bending amplitude $z_*$ at the entrance, a nonzero coefficient $Z_0$, a decay
+rate $\rho$ of the angular momentum with $\nu < \rho \le 2\nu$, and the smallness condition
+$\varepsilon (M_z + M_\ell) \le |z_*|/40$ relating the error of the bending estimate to bounds
+for the bending and the angular momentum at the entrance. Then there is $N$ such that for
+every winding number $n \ge N$ the five equations (one of them complex)
+\[ \text{longitudinal}, \quad \text{bending}, \quad \text{angular momentum}, \quad
+   \text{energy}, \quad \text{transversality} \]
+have a common solution with $|\xi| \le \xi_1$ and $|\mu| \le \mu_1$ for prescribed
+$\xi_1, \mu_1 > 0$, with $x$ comparable to $e^{-\nu \tau}$, $|y| \le e^{-\theta \tau_n}$ for
+$\theta = (\nu + \rho)/2$, $\tau$ within a quarter period of $\tau_n = \tau_* + 2\pi n/\omega$
+and $\sigma$ within a bounded distance of $v_E \tau_n / \sqrt6$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:pm} on a box of normalized unknowns. The signs on the twelve faces come from
+the leading terms in the table of the introduction; each error term is dominated in the
+following order of choices: the box at $E^+$ (which fixes $\varepsilon$), then the windows for
+$\xi$ and $\mu$, then $N$. The amplitude and the phase of the bending equation are treated by
+writing $x = e^{-\nu\tau} r\, (9 + 7X_1)/8$ and $\tau = \tau_n + \arcsin(X_2/2)/\omega$. On the
+faces of $y$ the leading term has size $e^{-\theta\tau_n}$, which must dominate the angular
+momentum at the exit, of size $e^{-\rho\tau}$, and the quadratic remainder $x^2 \sim
+e^{-2\nu\tau}$, while $|y|$ itself must be negligible against the bending amplitude
+$e^{-\nu\tau}$; this is possible exactly because $\nu < \theta < \min(\rho, 2\nu)$.
+\end{proof}
+
+\subsection{The reduced shadowing orbit}
+
+\begin{theorem}[Reduced shadowing orbit]\label{thm:shadow}
+
+Let $q$ be a transversal connecting orbit with slow approach, let $s_L$ be an admissible stable
+value at $L^-$ such that $\mathcal{G} > 0$ at the point $(\Psi_L(s_L), s_L)$, and let
+$\mathfrak{B}$ be a chart with the properties (1) to (4) of Theorem~\ref{thm:chart}. For every
+large $n$ there are parameters $(\xi, x, y)$, times $\sigma, \tau \ge 0$, a number $\mu$ and a
+solution $Y$ of the reduced system on $[0, \sigma + (\tau_E - \tau_L) + \tau]$, regular at
+every time, such that
+\begin{enumerate}
+\item $Y(0)$ has stable coordinate $s_L$ at $L^-$ and unstable coordinate within
+$2\rho_L e^{-c\sigma}$ of $\Psi_L(s_L)$;
+\item $Y$ stays in the box at $L^-$ for the time $\sigma$, then follows $q$ from $\tau_L$ to
+$\tau_E$ within $C(|\mu| + e^{-c\sigma})$, then stays in the box at $E^+$ for the time $\tau$;
+\item $Y$ ends at the chart point $\mathfrak{B}(\xi, x, y)$;
+\item $\sigma, \tau \to \infty$ as $n \to \infty$, and $|\xi|$, $|\mu|$ are below prescribed
+bounds.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Take the entrance time $\tau_E$ so late that Theorem~\ref{thm:slow} gives $z_* \neq 0$ and
+$|\ell| \le |z_*|/2$ at $q(\tau_E)$. Define the six functions of Theorem~\ref{thm:scheme} from
+the passage at $L^-$ with data $(\sigma, s_L, \kappa_0 + \mu e)$, the transit, and the passage
+at $E^+$ with data $(\tau, s^T, u_{\mathfrak{B}})$, where $u_{\mathfrak{B}}$ is the unstable
+coordinate of the chart point. A solution of the equations gives three orbit segments. The
+energy and transversality equations imply, by Lemma~\ref{lem:injective}, that the entrance
+point of the passage at $E^+$ is the end point of the transit. The other three equations imply
+that the exit point of that passage is the chart point: the bending coordinate determines two
+stable coordinates, the longitudinal equation the third, and the angular momentum the fourth.
+Uniqueness of the flow identifies the segments at their common endpoints.
+\end{proof}
+
+\begin{remark}\label{rem:order}
+In Theorem~\ref{thm:shadow} the tolerances for $\xi$ and $\mu$ may be prescribed after the
+times $\tau_L, \tau_E$ and the constants of the transit have been fixed, since they enter only
+through the choice of the matching box. This order of choices is used in
+Section~\ref{ch:reconstruction}, where the tolerance for $\mu$ is determined by the rotation
+estimate.
+\end{remark}
+
+\section{Reconstruction of the physical orbit}\label{ch:reconstruction}
+
+\subsection{Rotation}
+
+\begin{lemma}[The unstable manifold of the Euler point is collinear]\label{lem:collinearWu}
+
+Along every orbit on the local unstable manifold of $E^+$ the coordinate $b$ vanishes.
+\end{lemma}
+\begin{proof}
+Complex conjugation of the reduced variables preserves the system, fixes $E^+$ and the
+unstable coordinates, and reverses the sign of the transverse stable coordinates. By
+uniqueness of the orbit on the unstable manifold with given unstable coordinate, that orbit is
+invariant under conjugation.
+\end{proof}
+
+\begin{theorem}[Rotation of the shadowing orbit]\label{thm:rotation}
+
+Let $I_S(s_L)$ be the integral of $b$ over $[0, \infty)$ along the orbit on the stable graph
+of $L^-$ that starts at $(\Psi_L(s_L), s_L)$. For every $\varepsilon > 0$ there are $\mu_1 > 0$
+and $N$ such that the orbits $Y$ of Theorem~\ref{thm:shadow} with $|\mu| \le \mu_1$ and
+$n \ge N$ satisfy
+\[ \Bigl| \int_0^{\sigma + (\tau_E - \tau_L) + \tau} b(Y(s))\, ds
+   - \bigl( I_S(s_L) + \Delta \bigr) \Bigr| < \varepsilon , \]
+where $\Delta$ is the rotation of $q$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:integrals} in each box: the passage at $L^-$ contributes $I_S(s_L)$ plus the
+past tail of $q$, up to $C|\mu|$ and exponentially small terms; the passage at $E^+$
+contributes the future tail of $q$, and nothing from the unstable side by
+Lemma~\ref{lem:collinearWu}. The transit contributes the integral over $[\tau_L, \tau_E]$ along
+$q$ up to the closeness of the two orbits. The three angular integrals along $q$ sum to $\Delta$.
+\end{proof}
+
+\subsection{Entrance and exit in physical coordinates}
+
+\begin{theorem}[Entrance data from an ejection]\label{thm:entrance}
+
+Let $(q, p)$ be a hyperbolic ejection with limiting configuration $R_\theta L_0$ and pairwise
+distinct outcome $b$ with $\sum_i b_i = 0$. Its energy is $\tfrac12 \sum_i |b_i|^2$. For every
+$t_1 > 0$ there is $t_* \in (0, t_1]$ such that the reduced state of $(q(t_*), -p(t_*))$ is a
+point $(\Psi_L(s_L), s_L)$ of the stable graph of $L^-$, with $s_L$ admissible and
+$\mathcal{G} > 0$ there, and the direction of the first Jacobi vector of $q(t_*)$ is
+$e^{i\theta} e^{-i I_S(s_L)}$ times that of $L_0$.
+\end{theorem}
+\begin{proof}
+The reversed reduced orbit of the ejection tends to $L^-$: the scaled radial velocity is
+monotone, the orbit accumulates on rest points of the collision manifold with the given
+limiting shape, and the limiting configuration selects $L^-$. An orbit that remains in the box
+for all positive times is on the stable graph. The direction of the first Jacobi vector at the
+collision is that of the limiting configuration, and it changes by the integral of $b$. The
+energy is the limit of the kinetic energy as $t \to \infty$.
+\end{proof}
+
+\begin{lemma}[From reduced closeness to physical closeness]\label{lem:physical}
+
+A motion with the same energy as the ejection whose reduced state and whose direction of the
+first Jacobi vector at some time are close to those of $(q(t_*), -p(t_*))$ is close to
+$(q(t_*), -p(t_*))$ at that time. A global solution that passes close to $(q(t_*), -p(t_*))$
+passes close to $(q(t_0), -p(t_0))$ for any prescribed $t_0 \ge t_*$.
+\end{lemma}
+\begin{proof}
+The modulus of the first Jacobi vector is a continuous function of the reduced state and the
+energy, by the identity $\mathcal{G} = (1 + |\zeta|^2)\, r h$; the physical state is a
+continuous function of the reduced state and the first Jacobi vector. The second statement is
+continuous dependence on initial conditions along the collision-free segment of the ejection
+between $t_*$ and $t_0$.
+\end{proof}
+
+\begin{lemma}[Gluing]\label{lem:gluing}
+
+A reduced orbit on an open interval that ends at the reduced state of a solution defined for
+all later times extends that solution backward to the corresponding earlier time, with first
+Jacobi vector given by the integral of $\beta_1$ along the orbit. A motion defined for all
+times after $s$ whose state at $s$ is close enough to $(q(t), -p(t))$, for a hyperbolic
+ejection $(q, p)$ with distinct outcome and $t > 0$, extends to a solution for all time.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:reconstruct} and uniqueness for Newton's equations. For the second statement, a
+state close to a state of a hyperbolic ejection has a collision-free future with nearby
+outgoing velocities; apply this to the time reversal.
+\end{proof}
+
+\subsection{Proof of the accumulation theorem}
+
+\begin{theorem}[Accumulation, reversed and normalized]\label{thm:rev}
+
+Let $a_i = \alpha_i e$ with $e = (1, 0)$, $\sum_i \alpha_i = 0$ and
+$\alpha_1 > \alpha_2 > \alpha_3$. For every admissible rotation $\Delta$, every hyperbolic
+ejection $(q, p)$ with limiting configuration $R_\Delta L_0$ and outcome in the energy sphere
+of $a$, every $t_0 > 0$ and $\delta > 0$, there are a solution $(Q, P)$ with $P_i(t) \to -a_i$
+as $t \to +\infty$ and a time $s$ with $|Q(s) - q(t_0)| < \delta$ and
+$|P(s) + p(t_0)| < \delta$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:neg} there is a transversal connecting orbit with slow approach and rotation
+$-\Delta$. Theorem~\ref{thm:entrance} gives $t_* \le t_0$ and $s_L$, and
+Theorem~\ref{thm:chart} gives the chart and, for each chart point, a solution $(Q_b, P_b)$ on
+$(-\eta, \infty)$ with velocities tending to $-a$. Let $Y$ be the orbit of
+Theorem~\ref{thm:shadow} for a large $n$. By Lemma~\ref{lem:gluing} the solution $(Q_b, P_b)$
+of the chart point at which $Y$ ends extends backward along $Y$. At the reduced time $0$ the
+extended motion has reduced state exponentially close to that of $(q(t_*), -p(t_*))$; its
+energy is $\tfrac12 \sum \alpha_i^2$, which equals the energy of the ejection because the
+outcome lies in the energy sphere of $a$; and the direction of its first Jacobi vector is that
+of $(Q_b, P_b)$ at time $0$, which is close to $1$, times
+$\exp(-i \int b(Y))$, which by Theorem~\ref{thm:rotation} is close to
+$e^{-i(I_S(s_L) - \Delta)}$. This is the direction $e^{i\Delta} e^{-i I_S(s_L)}$ of the
+ejection at $t_*$. Lemma~\ref{lem:physical} gives closeness to $(q(t_*), -p(t_*))$,
+Lemma~\ref{lem:gluing} extends the motion to all time, and Lemma~\ref{lem:physical} moves the
+point of closeness to $t_0$.
+\end{proof}
+
+\begin{remark}\label{rem:theta0}
+The angle $\theta_0$ of Definition~\ref{def:accumulation} is $0$ in this normalization, and it
+does not depend on $\Delta$. The sign follows from the fact that the orbit that is shadowed has rotation
+$-\Delta$; Lemma~\ref{lem:neg} is what makes both signs available.
+\end{remark}
+
+\section{Shape clustering at total collision}\label{ch:clustering}
+
+The classical theorem on total collision says that near a total collision the normalized
+configuration approaches the set of central configurations. For three bodies it goes back to
+Sundman, and it was extended and reproved by Wintner and by Siegel; see \cite{SiegelMoser}. We
+need it for the hyperbolic ejections produced by the theorem of Maderna and Venturelli
+(Section~\ref{ch:limits}), and we prove the case we use. The route differs from the classical
+ones: there are no limit sets, no invariance principle, no regularization of binary collisions
+and no asymptotic expansion of the moment of inertia. The argument takes place along the given
+orbit, in the reduced variables of Section~\ref{ch:reduced}, at finite reduced time, where all
+denominators are positive.
+
+\begin{theorem}[Shape clustering]\label{thm:clustering}
+
+Let three bodies of unit mass, with $G = 1$, move without collision for $t > 0$, with total
+momentum and centre of mass zero, with $q_i(t) \to 0$ as $t \to 0^+$, and with velocities that
+converge to pairwise distinct limits $b_i$ as $t \to +\infty$. Then, as $t \to 0^+$, the shape
+$\zeta(t) = Z_2(t)/Z_1(t)$ approaches the set of shapes of central configurations.
+\end{theorem}
+
+The hypothesis on the limits $b_i$ is used only to know that the energy is nonnegative. The
+classical theorem holds without it; we need only the case stated.
+
+\subsection{Notation and identities}
+
+Write $N = 1 + |\zeta|^2$, and let $P(\zeta)$ and $M(\zeta)$ be the squared normalized distances
+of the two pairs that contain the second body; the third pair collides only as
+$|\zeta| \to \infty$. A reduced state is \emph{regular} if $P > 0$ and $M > 0$. Let
+$\widetilde U(\zeta) = \sqrt N\, (b_0 + P^{-1/2} + M^{-1/2})$ with a constant $b_0 > 0$; it is
+the potential multiplied by the size, a function of the shape alone. With $v$, $\ell$ and
+$\mathcal G$ as in Section~\ref{ch:reduced}, let
+\[ T_\perp = \frac{\ell^2}{2} + \frac{|\zeta'|^2}{2 N^2} \ge 0 \]
+be the tangential kinetic energy (rotation and change of shape), where $\zeta'$ is the
+derivative along the reduced field.
+
+\begin{lemma}[Identities and bounds]\label{lem:clusterids}
+
+On regular states:
+\begin{enumerate}
+\item $v' = \mathcal G / N + T_\perp$ along the reduced flow, and $(\mathcal G/N)' = v\, \mathcal G/N$;
+\item $\widetilde U = T_\perp - \mathcal G/N + v^2/2$, and $a^2 + b^2 + c^2 + d^2 = 2\mathcal G + 2 N \widetilde U$;
+\item $(N')^2 \le 8 N^3 T_\perp$, and $(P')^2 \le C P N^2 T_\perp$, $(M')^2 \le C M N^2 T_\perp$ with an explicit constant $C$;
+\item $\widetilde U \ge b_0 \sqrt N$, $\widetilde U \ge P^{-1/2}$ and $\widetilde U \ge M^{-1/2}$;
+\item $\zeta'' = N^{3/2} H(\zeta) + (\tfrac32 v - 2\beta_1)\, \zeta'$, where $H$, the shape force, is an explicit continuous function of the regular shapes.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Algebraic identities in the reduced variables, and the Cauchy-Schwarz inequality for (3).
+\end{proof}
+
+\begin{lemma}[Zeros of the shape force]\label{lem:shapeforce}
+
+If $\zeta$ is a regular shape with $H(\zeta) = 0$, then $\zeta$ is the shape of a central
+configuration. For three equal masses these shapes are $0$ and $\pm\sqrt3$ (Euler) and $\pm i$
+(Lagrange).
+\end{lemma}
+\begin{proof}
+The torque identity makes the force on the first Jacobi vector real, so the configuration with
+$Z_1 = 1$, $Z_2 = \zeta$ has acceleration proportional to its position: it is central. The
+equal-mass central configurations are classified by solving the resulting polynomial equations.
+\end{proof}
+
+\subsection{Three lemmas on a half-line}
+
+All functions below are defined on a half-line $(-\infty, \tau_1]$ and differentiable there.
+
+\begin{lemma}[Band lemma]\label{lem:band}
+
+Let $B$ be bounded below with $B' \ge 0$, let $a < b$ and $C > 0$, and let $f$ satisfy:
+$f(\tau) \ge a$ implies $B'(\tau) \ge 1$, and $a \le f(\tau) \le b$ implies
+$|f'(\tau)| \le C B'(\tau)$. Then $f < b$ on some half-line $(-\infty, \sigma]$.
+\end{lemma}
+\begin{proof}
+$B$ is monotone and bounded below, so it converges as $\tau \to -\infty$. If $f \ge a$ on a whole
+half-line then $B' \ge 1$ there and $B$ is unbounded below; so $f < a$ at arbitrarily negative
+times. Choose $\sigma$ with $B(\sigma) - \lim_{-\infty} B < (b - a)/C$. If $f(\tau) \ge b$ for
+some $\tau \le \sigma$, take an earlier time with $f < a$, the first time $u_2$ after it with
+$f \ge b$, and the last time $u_1$ before $u_2$ with $f \le a$. On $[u_1, u_2]$ the function
+$C B - f$ is nondecreasing, so $b - a \le C (B(u_2) - B(u_1)) < b - a$.
+\end{proof}
+
+\begin{lemma}[Budget lemma]\label{lem:budget}
+
+If $\varphi \ge 0$ is uniformly continuous, $\varphi \le B'$, and $B$ is nondecreasing and
+convergent as $\tau \to -\infty$, then $\varphi(\tau) \to 0$ as $\tau \to -\infty$.
+\end{lemma}
+\begin{proof}
+Otherwise $\varphi \ge \varepsilon$ on infinitely many disjoint intervals of a fixed length, and
+$B$ increases by a fixed amount on each of them.
+\end{proof}
+
+\begin{lemma}[Barbalat]\label{lem:barbalat}
+
+If $Q(\tau) \to 0$ as $\tau \to -\infty$ and $Q'$ is uniformly continuous, then
+$Q'(\tau) \to 0$.
+\end{lemma}
+\begin{proof}
+If $|Q'| \ge 2\varepsilon$ at some $\tau$, its sign is constant and its absolute value exceeds $\varepsilon$ on an
+interval of fixed length, on which $Q$ changes by a fixed amount.
+\end{proof}
+
+\subsection{The reduced theorem}
+
+\begin{theorem}[Reduced clustering]\label{thm:reducedclustering}
+
+Let $w$ be a solution of the reduced system on $(-\infty, \tau_1]$, regular there, and let $B$
+be a function bounded below with $B' \ge T_\perp(w)$, such that $|v(w)| \le V$ and
+$|\mathcal G / N (w)| \le g$ on the half-line. Then the distance from $\zeta(w(\tau))$ to the
+set of central shapes tends to $0$ as $\tau \to -\infty$.
+\end{theorem}
+\begin{proof}
+\emph{No approach to a binary collision.} Put $K_0 = 1 + g + V^2/2$. By
+Lemma~\ref{lem:clusterids}(2) and (4), $T_\perp \ge 1$ wherever $N \ge n_1 = (K_0/b_0)^2$ or
+$P \le \delta_1 = K_0^{-2}$ or $M \le \delta_1$. Apply Lemma~\ref{lem:band} to $f = N$ with
+$a = n_1$, $b = n_1 + 1$: on the band, Lemma~\ref{lem:clusterids}(3) and $T_\perp \ge 1$ give
+$|N'| \le C T_\perp \le C B'$. Hence $N < n_1 + 1$ on a half-line. On that half-line apply
+Lemma~\ref{lem:band} to $f = -P$ with $a = -\delta_1$, $b = -\delta_1/2$, and likewise to
+$-M$.
+
+\emph{Compactness.} On a half-line the state lies in the compact set of regular states
+\[ K = \bigl\{ w :\ N \le n_2,\ P \ge \delta_2,\ M \ge \delta_2,\
+   a^2 + b^2 + c^2 + d^2 \le B_\beta \bigr\}, \]
+with explicit $n_2, \delta_2, B_\beta$, the last bound from Lemma~\ref{lem:clusterids}(2). The
+field is bounded there, so the orbit is Lipschitz, and every function continuous on the compact
+set is uniformly continuous along it.
+
+\emph{Tangential energy.} $T_\perp \le B'$ and $B$ converges, so $T_\perp \to 0$ by
+Lemma~\ref{lem:budget}; hence $\zeta' \to 0$ and $\ell \to 0$.
+
+\emph{Shape force.} The components of $\zeta'$ tend to $0$ and their derivatives are
+uniformly continuous along the orbit, so these derivatives tend to $0$ by
+Lemma~\ref{lem:barbalat}. By Lemma~\ref{lem:clusterids}(5), with $v$, $a$, $b$ bounded,
+$H(\zeta) \to 0$.
+
+\emph{Conclusion.} $|H|^2$ is continuous on the compact set of shapes allowed above, and its
+zeros there are central shapes by Lemma~\ref{lem:shapeforce}. A continuous function on a compact
+set that is positive away from its zero set is bounded below away from any neighbourhood of
+it, so $|H(\zeta)|^2 \to 0$ forces the distance to the central shapes to tend to $0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clustering}]
+
+Along the motion, the reduced time $\tau$ with $dt = r^{3/2} d\tau$ maps $(0, 1]$ onto
+$(-\infty, 0]$, and the reduced orbit is regular there (Lemma~\ref{lem:reconstruct}). Since the
+limits $b_i$ are pairwise distinct the energy $h$ is positive, so $\mathcal G \ge 0$, and the
+scaled radial velocity satisfies $v \ge 0$. Take $B = v$: then
+$B' = \mathcal G/N + T_\perp \ge T_\perp$ by Lemma~\ref{lem:clusterids}(1), $B \ge 0$, $v$ is
+nondecreasing so $0 \le v \le v(0)$, and $\mathcal G/N$ is nonnegative and nondecreasing so it
+is bounded by its value at $\tau = 0$. Theorem~\ref{thm:reducedclustering} applies, and the
+reduced time tends to $-\infty$ as $t \to 0^+$.
+\end{proof}
+
+\begin{remark}
+The band lemma replaces the step at which classical proofs pass from the finiteness of
+$\int T_\perp\, d\tau$ to a pointwise bound. Integrability alone does not exclude close binary
+encounters: an encounter at normalized distance $\varepsilon$ lasts a reduced time of order
+$\varepsilon^{3/2}$ with $T_\perp$ of order $1/\varepsilon$, so it costs only about
+$\varepsilon^{1/2}$ of the budget, and infinitely many ever closer encounters would be
+compatible with a finite budget. In the band lemma every excursion must cross a band in which
+the derivative of the gauge is controlled by the budget, and each crossing costs a fixed amount.
+\end{remark}
+
+\section{Ejection coverage, rotation coverage, and the proof of Theorem~\ref{thmB}}
+\label{ch:limits}
+
+\subsection{Ejection coverage from the theorem of Maderna and Venturelli}
+
+Theorem~1.1 of \cite{MadernaVenturelli} states that for the Newtonian $N$-body problem in a
+Euclidean space of dimension at least two, for every initial configuration $x_0$ (collisions
+allowed), every collision-free configuration $a$ of unit size and every energy $h > 0$, there is
+a motion $x$ on $[0, \infty)$ with $x(0) = x_0$, without collisions for $t > 0$, and with
+$x(t) = \sqrt{2h}\, t\, a + o(t)$ as $t \to +\infty$. The choice $x_0 = 0$ gives ejections from
+total collision with prescribed outgoing asymptotic direction and energy.
+
+\begin{proposition}\label{prop:coverage}
+Theorem~1.1 of \cite{MadernaVenturelli} implies ejection coverage
+(Property~\ref{hyp:II}) for every positive gravitational constant and common mass.
+\end{proposition}
+
+\begin{proof}
+Let $b$ be a non-collinear outcome on the energy sphere. Theorem~1.1 of \cite{MadernaVenturelli},
+with a total collision as initial configuration, gives a motion that starts at a total collision,
+has no collision for $t > 0$, and satisfies $q(t) = t\, b + o(t)$; the separations then grow
+linearly, so the velocities converge to $b$. By Theorem~\ref{thm:clustering} the shape approaches
+a finite set, and since it varies continuously it converges to one of its points. The reduced
+state then converges to the corresponding rest point of the blown-up flow, along its unstable
+manifold, on which the orbit decays exponentially; hence the angular velocity is integrable and
+the configuration converges, rotation included, to a central configuration. (For planar total collisions approaching an isolated central configuration modulo rotation,
+finite spin follows from the theorem of Moeckel and Montgomery \cite{MoeckelMontgomerySpin}; for three bodies near a hyperbolic rest point it follows
+directly from the exponential decay.) If the limit is an Euler configuration, the unstable
+manifold of the Euler ejection point lies in the set of collinear motions (the argument of
+Lemma~\ref{lem:collinearWu}, applied to all transverse coordinates), so the motion and its
+outcome are collinear, a contradiction. Hence the limit is a Lagrange configuration of one of
+the two orientations, that is, a rotation of $L_0$ or of its mirror image in the line of the
+beam. Scaling gives the result for every positive gravitational constant and common mass.
+\end{proof}
+
+The formal statement follows the AnnalsChallenge transcription of
+\cite[Theorem~1.1]{MadernaVenturelli}, adapted to the version of Mathlib used here
+\cite{AnnalsChallenge}. It retains the position asymptotics. The proof above derives velocity
+convergence from those asymptotics and Newton's equation. The same formal statement is a problem
+of the LeanEval benchmark \cite{LeanEval} with a complete Lean proof \cite{LeanEvalMV}. That proof
+is included unchanged, with the same versions of Lean and Mathlib, and the transcription follows
+from it by unfolding definitions. It was written independently of this paper; we have built it
+and checked its axioms. Section~\ref{ch:full} also uses the minimizing property of the motion,
+from an adapted copy of one module of that proof (Appendix~\ref{app:formal}). For the
+closure assertion in
+Theorem~\ref{thmB}, density of the rotated and reflected ejection outcomes would already suffice.
+
+\subsection{Rotation coverage from the computation}
+
+Property~\ref{hyp:IV} asks that the rotations of admissible connecting orbits cover the circle
+up to sign and multiples of $2\pi$. By Lemma~\ref{lem:neg} the set of admissible rotations is
+symmetric, so it suffices that its closure contain, up to multiples of $2\pi$, ranges that cover
+an interval meeting a multiple of $2\pi$ and an odd multiple of $\pi$.
+
+Table~\ref{tab:ranges} gives the six rotation ranges for the equal-mass collision manifold.
+The certificate uses ten one-parameter families and counts $1{,}278$ parameter intervals
+across the six ranges. The reflected ranges complete the angular covering by
+Lemma~\ref{lem:neg}. Each connecting orbit is represented by a finite sequence of segments
+from the local unstable manifold of $L^-$ to the local stable manifold of $E^+$. Near binary
+encounters the integration uses Levi-Civita coordinates. A Krawczyk test encloses the shooting
+nodes, establishes uniqueness within their boxes and supplies the nonsingularity estimate for
+transversality.
+
+\begin{table}[ht]
+\small
+\caption{Angular coverage by the six chains. The ranges $[A_c, B_c]$ in radians are the exact
+constants of the formalization (the computed ranges moved inward by $10^{-6}$); the degrees are
+rounded and only indicative. Interval counts refer to the indicated ranges.}
+\label{tab:ranges}
+\begin{tabular}{cllr}
+Range & $[A_c, B_c]$ (radians) & (degrees, approx.) & Intervals \\ \hline
+0 & $[-1.854824,\ 0.020421]$ & $[-106.27,\ 1.17]$ & 129 \\
+1 & $[-2.506884,\ -1.848147]$ & $[-143.63,\ -105.89]$ & 177 \\
+2 & $[-2.745226,\ -2.498754]$ & $[-157.29,\ -143.17]$ & 173 \\
+3 & $[-2.910137,\ -2.734750]$ & $[-166.74,\ -156.69]$ & 198 \\
+4 & $[-3.118962,\ -2.896741]$ & $[-178.70,\ -165.97]$ & 436 \\
+5 & $[3.116630,\ 3.170835]$ & $[178.57,\ 181.68]$ & 165 \\
+\end{tabular}
+\end{table}
+
+\begin{hypothesis}[The computed chains]\label{hyp:computed}
+For each of the six ranges $[A_c, B_c]$ of Table~\ref{tab:ranges} there is a chain of parameter intervals of connecting orbits with the data and the properties
+(C1) to (C5) of Appendix~\ref{app:computation}: on each interval, interval enclosures of the
+orbits from the local unstable manifold of $L^-$ to the local stable manifold of $E^+$ that are
+unique in their boxes, transversal and slowly approaching $E^+$; joins between consecutive
+intervals; and enclosures of the rotations that sweep $[A_c, B_c]$. Its formal statement is the
+Lean structure \texttt{ShootChain}, together with two computed sign conditions at the rest points
+(\texttt{DGcubeL}, \texttt{DGcubeE}).
+\end{hypothesis}
+
+The properties (C1) to (C5) and the two sign conditions are verified for every interval of the six chains by a rigorous
+interval computation, as described in Appendix~\ref{app:computation}.
+
+\begin{proposition}\label{prop:computed}
+Hypothesis~\ref{hyp:computed} implies rotation coverage (Property~\ref{hyp:IV}).
+\end{proposition}
+
+\begin{proof}
+For each interval the formalization proves the remaining analytic inputs of the certificate
+theorem: the bounds on the frames, a Lipschitz bound for the field on the compact set of
+(C2), and the continuity of the node vector in the parameter, which follows from uniqueness in
+(C3) by a closed-graph argument. The certificate theorem, with the explicit local theory at
+both rest points (radii and Lipschitz constants for $\rho \le 10^{-6}$ in the rational frames),
+gives for each parameter an admissible connecting orbit whose rotation equals the computed angle
+up to the tail bound. The rotation depends continuously on the parameter along the chain, the
+joins identify the orbits of consecutive intervals by uniqueness of solutions, and the window
+condition fixes the multiple of $2\pi$; so every point of $[A_c, B_c]$ is, up to a fixed multiple
+of $2\pi$, a limit of admissible rotations. The six ranges and their negatives cover the circle
+modulo $2\pi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmB}]
+Propositions~\ref{prop:coverage} and~\ref{prop:computed} supply the two coverage hypotheses of Theorem~\ref{thm:main}. Applying that theorem gives the assertion.
+\end{proof}
+
+\section{The full energy sphere for three equal masses}\label{ch:full}
+
+This section describes the proof that Hypothesis~\ref{hyp:computed} implies
+Theorem~\ref{thmD}. Throughout, $G = 1$ and the masses are $1$. The density argument shows that
+the outcome of a Lagrange ejection at an admissible rotation is a limit of outcomes of the beam.
+To attain an outcome we prescribe it in the matching equations. This is possible at an ejection
+at which the outcome depends on the ejection with invertible derivative
+(Proposition~\ref{prop:matching}), and every outcome has such an ejection
+(Propositions~\ref{prop:good} and~\ref{prop:regular}).
+
+\subsection{Good ejections}
+
+\begin{definition}\label{def:good}
+A hyperbolic ejection is \emph{good} if its centre of mass is at the origin, its angular
+momentum is zero and its configuration is not collinear at any time $t > 0$.
+\end{definition}
+
+\begin{proposition}[Existence]\label{prop:good}
+Every triple $b$ of pairwise distinct velocities with $\sum_i b_i = 0$, parallel triples
+included, is the outcome of a good ejection whose limiting configuration is a rotation of $L_0$
+or of the mirror image of $L_0$.
+\end{proposition}
+
+\begin{proof}
+The proof of Theorem~1.1 of \cite{MadernaVenturelli} gives more than the statement: the motion
+from $x_0 = 0$ with asymptotic velocities $b$ minimizes the action of the Lagrangian plus the
+energy constant on every interval $[0, T]$ among curves with the same endpoints and any
+duration. The formal proof \cite{LeanEvalMV} constructs the motion as such a minimizer, and the
+formalization retains this property. Let $x$ be this motion.
+
+\emph{Zero angular momentum.} The angular momentum $c$ is constant. Rotate $x(t)$ by the angle
+$\varepsilon\theta(t)$, where $\theta = 1$ near the collision and $\theta = 0$ after a fixed
+time. The rotated curve has the same endpoints, the potential is unchanged and the kinetic
+energy changes by $\varepsilon\dot\theta c + O(\varepsilon^2)$. Minimality gives
+$0 \le -\varepsilon c + O(\varepsilon^2)$ for both signs of $\varepsilon$, so $c = 0$.
+
+\emph{No isolated collinear instant.} If the configuration lies on a line $\ell$ at a time
+$t_0 > 0$, reflect the arc on $[0, t_0]$ in $\ell$. The reflection fixes the total collision and
+the configuration at $t_0$ and preserves the action, so the spliced curve is again a minimizer
+and is therefore differentiable at $t_0$. Hence the velocities at $t_0$ lie on $\ell$, and by
+uniqueness of solutions the whole motion lies on $\ell$.
+
+\emph{The motion does not lie on a line.} If it did, its limiting shape would be an Euler
+configuration by Theorem~\ref{thm:clustering}. Let $w = (1, -2, 1)$, with $-2$ on the middle
+body, and let $n$ be a unit normal to the line. For $\beta$ with compact support in $(0, 1)$ the
+competitor $x + \varepsilon\beta(t)\,(w_i n)_i$ has action at most that of $x$ plus
+$3\varepsilon^2 \int (\dot\beta^2 - k(t)\beta^2)\,dt + O(\varepsilon^4)$, where
+$k = \sum_{i<j} (w_i - w_j)^2 / (6\,|x_i - x_j|^3)$. The collision asymptotics at the Euler
+configuration give $\liminf_{t \to 0^+} t^2 k(t) \ge 8/15$. Since $8/15$ exceeds the Hardy constant
+$1/4$, some $\beta$ supported near $0$ makes the integral negative, which contradicts
+minimality.
+
+\emph{The limiting shape.} The motion is therefore never collinear for $t > 0$. As in the proof
+of Proposition~\ref{prop:coverage}, its configuration converges to a central configuration, and
+an Euler limit would force a collinear motion. The limit is a rotation of $L_0$ or of its mirror
+image. This step does not use the outcome $b$, which may be collinear.
+\end{proof}
+
+\subsection{Regular ejections}
+
+By Sections~\ref{ch:local} and~\ref{ch:reconstruction}, in reversed time the ejections with limiting configuration a rotation
+of $L_0$ enter a box at the Lagrange rest point $L^-$ along its stable graph. Normalize the
+first Jacobi vector to have length $1$ at the entrance. The ejections are then parametrized by
+the stable coordinate $s \in \mathbb{R}^3$ of the entrance point and the angle $\chi$ of the
+first Jacobi vector. We call them the \emph{members} of the family and write
+$\operatorname{Out}(s, \chi)$ for the outcome. The parameters and the centred velocity triples
+both form spaces of dimension four.
+
+\begin{definition}\label{def:regular}
+A member $(s, \chi)$ is \emph{regular} if $\operatorname{Out}$ is differentiable at $(s, \chi)$
+with injective derivative.
+\end{definition}
+
+\begin{lemma}[Small members]\label{lem:small}
+Let $(q, p)$ be a hyperbolic ejection with limiting configuration a rotation of $L_0$ and
+pairwise distinct outgoing velocities $b$ with $\sum_i b_i = 0$. For every $\varepsilon > 0$
+there is $\mu > 0$ such that the similar ejection
+$t \mapsto (\mu^2 q(\mu^{-3} t),\ \mu^{-1} p(\mu^{-3} t))$ is a member with $|s| < \varepsilon$.
+Its outcome is $\mu^{-1} b$.
+\end{lemma}
+
+\begin{proof}
+Follow the reduced orbit for a longer time before the entrance. The stable coordinate decays
+exponentially along the stable graph, and the similarity restores the normalization of the
+first Jacobi vector.
+\end{proof}
+
+\begin{proposition}[Kernel]\label{prop:kernel}
+Let $(q, p)$ be a good ejection for positive masses, with pairwise distinct outgoing
+velocities. Let $J$ be a solution of the linearized Newton equation along $q$ with centre of
+mass at the origin, $|J(t)| \le C t^{2/3}$ near $t = 0$ and $\dot J(t) \to 0$ as
+$t \to \infty$. Then $J = 0$.
+\end{proposition}
+
+\begin{proof}
+In mass-orthonormal Jacobi coordinates the configuration is a real $2 \times 2$ matrix $X$, and
+each pair displacement is $Xc$ for a constant vector $c$. With weights $k_c > 0$,
+\[
+  \ddot X = XA, \qquad A = -\sum_c k_c\, \frac{c\,c^{\mathsf T}}{|Xc|^3}.
+\]
+Here $U(X) = \sum_c k_c / |Xc|$, so that $\ddot X = \nabla U(X)$.
+The matrix $X$ is invertible because the configuration is not collinear, and zero angular
+momentum states that $S = X^{-1}\dot X$ is symmetric. It satisfies the Riccati equation
+$\dot S + S^2 = A$. For every matrix function $H$ with compact support in $(0, \infty)$ this
+gives the factorization of the index form
+\[
+  \int \bigl( |\dot H|^2 + D^2U(X)[H, H] \bigr)\,dt
+  = \int \Bigl( |\dot H - HS|^2 + 3 \sum_c k_c\, \frac{((Xc)\cdot(Hc))^2}{|Xc|^5} \Bigr)\,dt .
+\]
+For $H = \eta J$ with a cutoff $\eta$, the Jacobi equation gives that the left side equals
+$\int \dot\eta^2 |J|^2\,dt$. Since the outgoing velocities are distinct, $D^2U(X) = O(t^{-3})$,
+and the hypotheses give $|J(t)| = O(1 + \log t)$ at infinity. For $\eta$ rising on
+$[\varepsilon, 2\varepsilon]$ and falling on $[T, 2T]$ the integral is
+$O(\varepsilon^{1/3}) + O((1 + \log T)^2 / T)$. Both nonnegative terms on the right therefore
+vanish identically: $\dot J = JS$ and $(Xc) \cdot (Jc) = 0$ for the three pairs. The first
+equation gives $J = KX$ with $K$ constant. By the second, the quadratic form of $K$ vanishes on
+the three sides of a nondegenerate triangle, so $K$ is skew. Finally $\dot J \to 0$ gives
+$KB = 0$ for the limiting velocity matrix $B \neq 0$, and a nonzero skew $2 \times 2$ matrix has
+trivial kernel. Hence $K = 0$.
+\end{proof}
+
+\begin{proposition}[Good ejections are regular]\label{prop:regular}
+A member $(s, \chi)$ with $|s|$ small that is a good ejection with pairwise distinct outgoing
+velocities is regular.
+\end{proposition}
+
+\begin{proof}
+The outcome map is differentiable at the member: the flow is differentiable in the entrance
+state, and the outgoing velocities are differentiable in the state at a positive time. Let $v$
+be in the kernel of the derivative. Measure time from the collision for every member. The
+difference quotients of the members in the direction $v$ converge to a solution $J$ of the
+linearized equation, equal to the variation of the entrance state transported by the linearized
+flow, minus the multiple of the velocity field that accounts for the change of the entrance
+time. The time from collision to a point of the reduced orbit is comparable to the $3/2$ power
+of the size, with relative derivative bounded in the parameters, which gives
+$|J(t)| \le C t^{2/3}$. The derivative of the outcome in the direction $v$ is the limit of
+$\dot J$, so $\dot J \to 0$. By Proposition~\ref{prop:kernel}, $J = 0$. The variation of the
+entrance state is then a multiple of the velocity field. The entrance states of the family form
+a section transverse to the flow, on which the parameters are coordinates, so $v = 0$.
+\end{proof}
+
+\subsection{Matching at a regular ejection}
+
+\begin{proposition}[A regular member is attained]\label{prop:matching}
+Assume Hypothesis~\ref{hyp:computed}. There is a box at $L^-$ such that for every collinear
+$a = (v_i e)$ with $\sum_i v_i = 0$ and $v_2$ strictly between $v_1$ and $v_3$, every regular
+member strictly inside the box whose outcome lies in the energy sphere of $a$ has an outcome to which $a$ scatters.
+\end{proposition}
+
+\begin{proof}
+The matching equations of Section~\ref{ch:matching} are solved with three parameters: two
+coordinates $z$ on an affine slice of stable coordinates through the regular member, and the
+position $\theta$ on a chain of connecting orbits.
+
+\emph{Uniform shadowing.} For parameters in a compact set and every large winding number, a
+zero of the six matching equations is a collision-free solution of the beam. Its outcome lies in
+the energy sphere of $a$ and is continuous on the closed set of zeros. It is close, after
+multiplication by a positive number, to the outcome of the member with stable coordinate
+$s(z)$ and an angle $\chi(z, \theta)$ that differs from $\iota - \Delta(\theta)$ by a quantity
+that is small with the box at $L^-$, where $\Delta(\theta)$ is the rotation along the connecting
+orbit and $\iota$ is fixed by the beam; for the reflected chains the sign of $\Delta$ is
+reversed. The estimates of
+Sections~\ref{ch:transit} to~\ref{ch:reconstruction} hold uniformly in the parameters: the local
+graphs are continuously differentiable, the transversality data and the entrance amplitude of
+the slow approach admit continuous choices along a chain with uniform bounds, and a property that
+holds locally with some constants holds on a compact set with one choice of constants.
+
+\emph{The slice.} Because the derivative of $\operatorname{Out}$ at the regular member is
+injective between spaces of dimension four, it is onto the centred triples. The shape of a
+triple, a complex ratio of two of its differences, has surjective derivative and is invariant
+under rotation, while the derivative of $\operatorname{Out}$ in $\chi$ is the infinitesimal
+rotation. Hence there is an affine slice $z \mapsto s(z)$ along which the shape of the outcome
+equals the shape of the target plus $z$ to first order.
+
+\emph{The rotation window.} By Hypothesis~\ref{hyp:computed} and the mirror symmetry, the
+rotations along the six chains and their negatives cover the circle with a margin: along each
+chain the rotation is continuous and its range contains $[A_c, B_c]$ (proof of
+Proposition~\ref{prop:computed}), and the ranges of Table~\ref{tab:ranges} overlap. The
+orientation of the target therefore lies strictly inside the range of $\chi$ along one chain.
+
+\emph{Conclusion.} Consider the box in nine variables formed by the six matching unknowns, the
+two slice coordinates and $\theta$. On the faces of the first six the residuals have the signs
+of Section~\ref{ch:matching}. On the closed set of zeros of the six residuals, the shape and the
+orientation of the outcome differ from those of the member with parameters $(s(z), \chi)$ by less
+than a quarter of the width of the box in the last three variables, by the uniform estimates.
+This difference extends continuously to the whole box with the same bound (Tietze). With the
+extension, the last three components lie on the prescribed sides of the target on the
+corresponding faces, by the two preceding steps. The Poincar\'e-Miranda theorem
+\cite{Miranda,Kulpa} gives a point at
+which the six residuals vanish and the outcome has the shape and the orientation of the target.
+Both lie in the energy sphere of $a$, so they are equal. The argument uses the derivative of
+$\operatorname{Out}$ at one point only.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thmD}}
+
+Scaling and a relabelling of the bodies reduce the statement to $G = 1$, unit masses and beams
+with $v_2$ in the middle, as in Proposition~\ref{prop:reduction}. Let $b$ lie in the energy
+sphere of $a$. Proposition~\ref{prop:good} gives a good ejection with outcome $b$ whose limiting
+configuration is a rotation of $L_0$ or of its mirror image. In the second case apply the
+reflection in the line of the beam, which fixes $a$, preserves the scattering relation and maps
+good ejections to good ejections. By Lemma~\ref{lem:small} a similar copy of the ejection is a
+member with $|s|$ small and outcome $\mu^{-1} b$. It is good, hence regular by
+Proposition~\ref{prop:regular}. Its outcome lies in the energy sphere of the beam $\mu^{-1} a$,
+so $\mu^{-1} a$ scatters to $\mu^{-1} b$ by Proposition~\ref{prop:matching}. The scaling
+symmetry gives that $a$ scatters to $b$.
+
+\section{Scope}\label{sec:scope}
+
+The interior theorem applies to every centred collinear beam of $n\geq 3$ planar bodies with
+positive masses. The density and shadowing arguments use the rest points, spectra and central
+configurations of the equal-mass three-body problem. For collinear beams of three equal masses
+Theorem~\ref{thmD} gives
+the whole energy sphere. The points of the sphere at which two outgoing velocities coincide lie
+outside the energy sphere and are not treated. Whether analogous conclusions hold for other
+beams or mass ratios remains open.
+
+\appendix
+
+\section{Formal counterparts}\label{app:formal}
+
+The formalization is the Lean project \texttt{CollinearScattering} in the directory
+\texttt{lean} of the repository
+\url{https://github.com/bentley-14/collinear-beam-density}. It builds with the toolchain recorded
+in \texttt{lean-toolchain} by \texttt{lake build}. The file \texttt{Axioms.lean} prints the axioms
+used by the main theorems, and \texttt{AuditAll.lean} replays every declaration of the project in
+the kernel.
+
+The main results are
+\nolinkurl{CollinearScattering.collinearOpenImage} (Theorem~\ref{thmA}),
+\nolinkurl{CollinearScattering.FinalCertificate.collinearDensityEqualMasses_of_shoot}
+(Theorem~\ref{thmB}; it is proved from \texttt{collinearDensityEqualMasses\_of\_final} and \texttt{HndFinal.hnd\_of\_shoot}),
+\nolinkurl{CollinearScattering.AccumulationFinal.beamAccumulation_unit} (Theorem~\ref{thmC}), and
+\nolinkurl{CollinearScattering.FullImage.collinearFullImageEqualMasses} (Theorem~\ref{thmD});
+Theorem~\ref{thm:main} is
+\nolinkurl{CollinearScattering.AccumulationFinal.collinearDensityEqualMasses_of_two_inputs}. The
+formal statement of Theorem~1.1 of \cite{MadernaVenturelli} is
+\nolinkurl{CollinearScattering.MVBridge.MVTheorem11}, proved as
+\nolinkurl{CollinearScattering.MVBridge.mvTheorem11} from \texttt{theorem\_1\_1} of
+\cite{LeanEvalMV}, and Hypothesis~\ref{hyp:computed} is
+\nolinkurl{CollinearScattering.FinalCertificate.ShootChain}, with
+\nolinkurl{CollinearScattering.EndRowsManifold.DGcubeL} and
+\nolinkurl{CollinearScattering.EndRowsManifold.DGcubeE}, for the six ranges
+\nolinkurl{CollinearScattering.CircleCover.chainLo},
+\nolinkurl{CollinearScattering.CircleCover.chainHi}. For Section~\ref{ch:full},
+Proposition~\ref{prop:good} is \nolinkurl{CollinearScattering.FullImage.goodEjection} (the
+minimizing motion is \nolinkurl{CollinearScattering.RayBridge.exists_minimizing_ray}, from
+\texttt{MinimizingHyperbolicRay.lean}, which is adapted from \cite{LeanEvalMV}),
+Proposition~\ref{prop:kernel} is \nolinkurl{CollinearScattering.FullImage.physicalKernel} (from
+\nolinkurl{CollinearScattering.MatrixKernelProof.matrixKernel}),
+Proposition~\ref{prop:regular} is \nolinkurl{CollinearScattering.FullImage.regular_of} with
+\nolinkurl{CollinearScattering.TangentKernel.tangent}, Lemma~\ref{lem:small} is
+\nolinkurl{CollinearScattering.SmallMember.smallMember},
+Proposition~\ref{prop:matching} is \nolinkurl{CollinearScattering.FullImage.matching_of_phys}
+with \nolinkurl{CollinearScattering.ShadowPhys.phys}, and the assembly is
+\nolinkurl{CollinearScattering.FullImage.fullImage_of}. Proposition~\ref{prop:coverage} is
+\nolinkurl{CollinearScattering.DensityFromMV.ejectionCoverage_of_MV}; the step that excludes
+Euler limits is
+\nolinkurl{CollinearScattering.EulerExclusion.euler_ejection_not_nonCollinear}.
+Proposition~\ref{prop:computed} is the composition of
+\nolinkurl{CollinearScattering.FinalCertificate.FinalChain.toComputed},
+\nolinkurl{CollinearScattering.ComputedCertificate.ComputedChain.toExplicit},
+\nolinkurl{CollinearScattering.EndToEnd.hchain_of_explicit} and
+\nolinkurl{CollinearScattering.CircleCover.rotationCoverageMod_of_six_ranges}, assembled in
+\nolinkurl{CollinearScattering.DensityFromMV.collinearDensityEqualMasses_of_MV_and_certificates};
+the certificate theorem with the explicit local theory is
+\nolinkurl{CollinearScattering.CertificateExplicit.admissible_of_certificate_explicit}. The table
+lists the declarations corresponding to the statements of Sections~\ref{ch:statement}
+to \ref{ch:clustering}.
+
+{\small
+\begin{longtable}{@{}p{0.2\textwidth}p{0.76\textwidth}@{}}
+Statement & Lean declaration(s) \\ \hline \endhead
+\ref{def:solution} & \nolinkurl{CollinearScattering.IsSolution} \\
+\ref{def:scatters} & \nolinkurl{CollinearScattering.Scatters} \\
+\ref{def:sphere} & \nolinkurl{CollinearScattering.EnergySphere} \\
+\ref{def:collinear} & \nolinkurl{CollinearScattering.Collinear} \\
+\ref{def:density} & \nolinkurl{CollinearScattering.CollinearDensityEqualMasses} \\
+\ref{def:ejection} & \nolinkurl{CollinearScattering.IsEjection} \\
+\ref{def:leaf} & \nolinkurl{CollinearScattering.EjectionLeaf} \\
+\ref{hyp:II} & \nolinkurl{CollinearScattering.EjectionCoverage} \\
+\ref{hyp:IV} & \nolinkurl{CollinearScattering.RotationCoverageMod} \\
+\ref{def:accumulation} & \nolinkurl{CollinearScattering.BeamAccumulation} \\
+\ref{lem:outgoing} & \nolinkurl{CollinearScattering.outgoingContinuity} \\
+\ref{prop:reduction} & \nolinkurl{CollinearScattering.collinearDensityEqualMasses_of_unit_accumulation} \\
+\ref{thm:accumulation} & \nolinkurl{CollinearScattering.AccumulationFinal.beamAccumulation_unit} \\
+\ref{thm:main} & \nolinkurl{CollinearScattering.AccumulationFinal.collinearDensityEqualMasses_of_two_inputs} \\
+\ref{thm:open} & \nolinkurl{CollinearScattering.collinearOpenImage} \newline \nolinkurl{CollinearScattering.open_image_ordered} \\
+\ref{lem:rescale} & \nolinkurl{CollinearScattering.IsSolution.rescale} \newline \nolinkurl{CollinearScattering.Scatters.rescale} \\
+\ref{lem:existence} & \nolinkurl{CollinearScattering.exists_scattering_solution} \\
+\ref{lem:conservation} & \nolinkurl{CollinearScattering.momentum_conserved} \newline \nolinkurl{CollinearScattering.energy_conserved} \newline \nolinkurl{CollinearScattering.Sol.near} \\
+\ref{lem:remainders} & \nolinkurl{CollinearScattering.solutions_diff} \newline \nolinkurl{CollinearScattering.first_order_remainder} \newline \nolinkurl{CollinearScattering.longitudinal_remainder} \\
+\ref{lem:model} & \nolinkurl{CollinearScattering.total_accel_free} \newline \nolinkurl{CollinearScattering.total_model} \\
+\ref{prop:forms} & \nolinkurl{CollinearScattering.Dlin_form} \newline \nolinkurl{CollinearScattering.Nlin_form} \\
+\ref{lem:spherechart} & \nolinkurl{CollinearScattering.sphere_injective} \\
+\ref{lem:approx} & \nolinkurl{CollinearScattering.approx_core} \newline \nolinkurl{CollinearScattering.exists_Aequiv} \\
+\ref{def:reduced} & \nolinkurl{CollinearScattering.Reduced.State} \newline \nolinkurl{CollinearScattering.Reduced.fieldVec} \newline \nolinkurl{CollinearScattering.Reduced.toState} \\
+\ref{lem:reconstruct} & \nolinkurl{CollinearScattering.exists_newton_of_reduced} \\
+\ref{lem:G} & \nolinkurl{CollinearScattering.EnergyCoordinate.hasDerivAt_Gvec_along} \newline \nolinkurl{CollinearScattering.Reduced.toState_G} \\
+\ref{lem:ell} & \nolinkurl{CollinearScattering.Reduced.EllSharp.hasDerivAt_ell_forward} \\
+\ref{def:rest} & \nolinkurl{CollinearScattering.Reduced.Eplus} \newline \nolinkurl{CollinearScattering.Reduced.Lminus} \\
+\ref{lem:linear} & \nolinkurl{CollinearScattering.Reduced.EulerFrame.exists_restData_Eplus} \newline \nolinkurl{CollinearScattering.Reduced.LagrangeFrame.exists_restData_Lminus} \newline \nolinkurl{CollinearScattering.RadiusEplus.restData_Eplus_explicit} \newline \nolinkurl{CollinearScattering.RadiusLminus.restData_Lminus_explicit} \\
+\ref{def:connecting} & \nolinkurl{CollinearScattering.Reduced.IsConnecting} \\
+\ref{def:admissible} & \nolinkurl{CollinearScattering.Reduced.Transversal} \newline \nolinkurl{CollinearScattering.Reduced.SlowApproach} \newline \nolinkurl{CollinearScattering.Reduced.AdmissibleRotations} \\
+\ref{lem:neg} & \nolinkurl{CollinearScattering.Reduced.neg_mem_AdmissibleRotations} \\
+\ref{thm:graphs} & \nolinkurl{CollinearScattering.ConnectingData.setup_Eplus} \newline \nolinkurl{CollinearScattering.ConnectingData.setup_Lminus} \\
+\ref{thm:graphdiff} & \nolinkurl{CollinearScattering.unstable_manifold_hasFDerivAt} \newline \nolinkurl{CollinearScattering.stable_manifold_hasFDerivAt} \\
+\ref{thm:passage} & \nolinkurl{CollinearScattering.PassageBVP.exists_passage} \newline \nolinkurl{CollinearScattering.PassageBVP.passage_spec} \\
+\ref{lem:neargraph} & \nolinkurl{CollinearScattering.PassageData.passS_near_graph} \newline \nolinkurl{CollinearScattering.PassageData.passU_near_graph} \\
+\ref{lem:integrals} & \nolinkurl{CollinearScattering.PassageRotation.integral_passage_split_exp} \\
+\ref{thm:collision} & \nolinkurl{CollinearScattering.GapCollisionOrbit.exists_collision_orbit} \newline \nolinkurl{CollinearScattering.EjectionOrbitReduced.exists_ejection_reduced} \newline \nolinkurl{CollinearScattering.EjectionOrbitReduced.ejection_backwardOrbit} \\
+\ref{thm:family} & \nolinkurl{CollinearScattering.exists_beam_family} \newline \nolinkurl{CollinearScattering.BeamSide.exists_base_family} \\
+\ref{lem:far} & \nolinkurl{CollinearScattering.FarOffset.far_limit} \newline \nolinkurl{CollinearScattering.FarOffset.gap_limits_pos} \\
+\ref{lem:comparison} & \nolinkurl{CollinearScattering.GapComparison.gap_comparison} \\
+\ref{lem:cone} & \nolinkurl{CollinearScattering.CollinearSign.cone} \newline \nolinkurl{CollinearScattering.CollinearSign.above_graph} \\
+\ref{thm:sign} & \nolinkurl{CollinearScattering.LongitudinalSign.sign_of_offset_family} \\
+\ref{thm:bending} & \nolinkurl{CollinearScattering.reduced_bending_frame_ne_zero} \\
+\ref{lem:nondeg} & \nolinkurl{CollinearScattering.BeamChart.nondegenerate} \\
+\ref{thm:chart} & \nolinkurl{CollinearScattering.BeamChart.adapted_chart'} \newline \nolinkurl{CollinearScattering.BeamSide.exists_beam_chart} \\
+\ref{thm:rank} & \nolinkurl{CollinearScattering.TransitRank.transit_rank} \newline \nolinkurl{CollinearScattering.ConnectingData.transit_rank_connecting_cone} \\
+\ref{lem:taylor} & \nolinkurl{CollinearScattering.FlowTaylor.reduced_flow_taylor} \newline \nolinkurl{CollinearScattering.FlowTaylor.contDiffAt_two_fieldVec} \\
+\ref{thm:defect} & \nolinkurl{CollinearScattering.TransitDefect.transit_defect_of_rank} \\
+\ref{thm:bendpass} & \nolinkurl{CollinearScattering.Reduced.EulerBendingNative.passage_bending_Eplus_ball} \newline \nolinkurl{CollinearScattering.PassageData.bend_exit_E} \\
+\ref{lem:ellsharp} & \nolinkurl{CollinearScattering.Reduced.EllSharp.ell_decay_Eplus_sharp} \\
+\ref{lem:energy} & \nolinkurl{CollinearScattering.EnergyCoordinate.passage_log_G_Eplus} \newline \nolinkurl{CollinearScattering.EnergyCoordinate.passage_log_G_Lminus} \newline \nolinkurl{CollinearScattering.TransitDefect.transit_energy} \\
+\ref{lem:injective} & \nolinkurl{CollinearScattering.EnergyCoordinate.rank_injective} \newline \nolinkurl{CollinearScattering.EnergyCoordinate.G_zero_stable_graph_Eplus} \\
+\ref{thm:slow} & \nolinkurl{CollinearScattering.SlowBending.slow_connecting_bending} \\
+\ref{thm:pm} & \nolinkurl{CollinearScattering.Brouwer.poincare_miranda_box} \\
+\ref{thm:scheme} & \nolinkurl{CollinearScattering.MatchingScheme.Scheme} \newline \nolinkurl{CollinearScattering.MatchingScheme.Scheme.exists_solution} \\
+\ref{thm:shadow} & \nolinkurl{CollinearScattering.ReducedShadow.exists_reduced_shadow'} \\
+\ref{lem:collinearWu} & \nolinkurl{CollinearScattering.RotationLimit.euler_backward_b_zero} \\
+\ref{thm:rotation} & \nolinkurl{CollinearScattering.RotationLimit.rotation_limit} \\
+\ref{thm:entrance} & \nolinkurl{CollinearScattering.LagrangeSide.entrance_angle_rot} \newline \nolinkurl{CollinearScattering.IsEjection.energy_eq} \\
+\ref{lem:physical} & \nolinkurl{CollinearScattering.LagrangeSide.ejection_physical_close} \newline \nolinkurl{CollinearScattering.LagrangeSide.beamRev_of_near} \\
+\ref{lem:gluing} & \nolinkurl{CollinearScattering.GlobalGluing.exists_extension_of_reduced} \newline \nolinkurl{CollinearScattering.GlobalGluing.backward_completion} \\
+\ref{thm:rev} & \nolinkurl{CollinearScattering.AccumulationFinal.accumulationRev_decreasing} \\
+\ref{thm:clustering} & \nolinkurl{CollinearScattering.Clustering.classicalShapeClusteringDistinct} \newline \nolinkurl{CollinearScattering.DensityFromMV.reducedClusteringStatement} \\
+\ref{lem:clusterids} & \nolinkurl{CollinearScattering.Clustering.Ut_eq} \newline \nolinkurl{CollinearScattering.Clustering.betaSq_eq} \newline \nolinkurl{CollinearScattering.Clustering.Tperp_eq} \newline \nolinkurl{CollinearScattering.Clustering.fxdot_eq} \newline \nolinkurl{CollinearScattering.Clustering.N_deriv_sq_le} \newline \nolinkurl{CollinearScattering.Clustering.P_deriv_sq_le} \newline \nolinkurl{CollinearScattering.Clustering.one_le_Tperp_of_N} \newline \nolinkurl{CollinearScattering.Clustering.one_le_Tperp_of_P} \\
+\ref{lem:shapeforce} & \nolinkurl{CollinearScattering.Clustering.zeta_mem_CC_of_H} \newline \nolinkurl{CollinearScattering.CentralConfigs.central_classification} \\
+\ref{lem:band} & \nolinkurl{CollinearScattering.Clustering.eventually_lt_of_band} \newline \nolinkurl{CollinearScattering.Clustering.exists_tendsto_atBot_of_monotoneOn} \\
+\ref{lem:budget} & \nolinkurl{CollinearScattering.Clustering.tendsto_zero_of_le_deriv} \\
+\ref{lem:barbalat} & \nolinkurl{CollinearScattering.Clustering.tendsto_deriv_zero} \\
+\ref{thm:reducedclustering} & \nolinkurl{CollinearScattering.Clustering.reduced_clustering} \newline \nolinkurl{CollinearScattering.Clustering.isCompact_Kset} \\
+\end{longtable}
+}
+
+\subsection{The top-level statements}
+
+The following is the Lean text of the definitions and of the four main theorems, copied from
+the files \texttt{Statement.lean}, \texttt{DensityTarget.lean}, \texttt{ShadowingSplit.lean},
+\texttt{Final.lean}, \texttt{HndChain.lean}, \texttt{AccumulationFinal.lean},
+\texttt{FullImageSpine.lean} and \texttt{FullImageEqualMasses.lean} with comments
+removed and the proofs omitted; \texttt{Pt} is the Euclidean plane. Whether the formal results
+say what the paper says depends only on these lines and on the definitions they mention.
+In the second and fourth theorems the three arguments are the formal
+Hypothesis~\ref{hyp:computed}.
+
+{\footnotesize
+\begin{verbatim}
+noncomputable def accel (G : ℝ) (m : Fin n → ℝ) (q : Fin n → Pt) (i : Fin n) : Pt :=
+  G • ∑ j, if j = i then 0 else (m j / ‖q j - q i‖ ^ 3) • (q j - q i)
+
+structure IsSolution (G : ℝ) (m : Fin n → ℝ) (q p : ℝ → Fin n → Pt) : Prop where
+  collisionFree : ∀ t i j, i ≠ j → q t i ≠ q t j
+  velocity : ∀ t i, HasDerivAt (fun s => q s i) (p t i) t
+  newton : ∀ t i, HasDerivAt (fun s => p s i) (accel G m (q t) i) t
+
+def Scatters (G : ℝ) (m : Fin n → ℝ) (a b : Fin n → Pt) : Prop :=
+  ∃ q p : ℝ → Fin n → Pt, IsSolution G m q p ∧
+    (∀ i, Tendsto (fun t => p t i) atBot (𝓝 (a i))) ∧
+    (∀ i, Tendsto (fun t => p t i) atTop (𝓝 (b i)))
+
+def EnergySphere (m : Fin n → ℝ) (a : Fin n → Pt) : Set (Fin n → Pt) :=
+  {b | ∑ i, m i • b i = 0 ∧ ∑ i, m i * ‖b i‖ ^ 2 = ∑ i, m i * ‖a i‖ ^ 2 ∧
+       ∀ i j, i ≠ j → b i ≠ b j}
+
+def Collinear (a : Fin n → Pt) : Prop :=
+  ∃ (e : Pt) (v : Fin n → ℝ), e ≠ 0 ∧ Function.Injective v ∧ ∀ i, a i = v i • e
+
+def CollinearOpenImage (n : ℕ) : Prop :=
+  3 ≤ n → ∀ (G : ℝ) (m : Fin n → ℝ) (a : Fin n → Pt),
+    0 < G → (∀ i, 0 < m i) → ∑ i, m i • a i = 0 → Collinear a →
+    ∃ U : Set (Fin n → Pt), IsOpen U ∧ (U ∩ EnergySphere m a).Nonempty ∧
+      U ∩ EnergySphere m a ⊆ {b | Scatters G m a b}
+
+def CollinearDensityEqualMasses : Prop :=
+  ∀ (G μ : ℝ), 0 < G → 0 < μ → ∀ (a : Fin 3 → Pt),
+    ∑ i, (fun _ : Fin 3 => μ) i • a i = 0 → Collinear a →
+    EnergySphere (fun _ => μ) a ⊆ closure {b | Scatters G (fun _ => μ) a b}
+
+def BeamAccumulation (G : ℝ) (m : Fin 3 → ℝ) (a : Fin 3 → Pt) : Prop :=
+  ∃ θ₀ : ℝ, ∀ Δ ∈ Reduced.AdmissibleRotations, ∀ (q p : ℝ → Fin 3 → Pt) (b : Fin 3 → Pt),
+    IsEjection G m q p (fun i => rot (θ₀ + Δ) (lagrange0 i)) b → b ∈ EnergySphere m a →
+    ∀ t₀ > 0, ∀ δ > 0, ∃ (Q P : ℝ → Fin 3 → Pt) (s : ℝ), IsSolution G m Q P ∧
+      (∀ i, Tendsto (fun t => P t i) atBot (𝓝 (a i))) ∧
+      ‖Q s - q t₀‖ < δ ∧ ‖P s - p t₀‖ < δ
+
+theorem collinearOpenImage (n : ℕ) : CollinearOpenImage n
+
+theorem FinalCertificate.collinearDensityEqualMasses_of_shoot
+    (hdGL : EndRowsManifold.DGcubeL) (hdGE : EndRowsManifold.DGcubeE)
+    (hcomp : ∀ c : Fin 6, ShootChain (CircleCover.chainLo c) (CircleCover.chainHi c)) :
+    CollinearDensityEqualMasses
+
+theorem AccumulationFinal.beamAccumulation_unit (e : Pt) (v : Fin 3 → ℝ) (he : e ≠ 0)
+    (hv : Function.Injective v) (hs : ∑ i, v i = 0) (hm : MiddleIsSecond v) :
+    BeamAccumulation 1 (fun _ => 1) (fun i => v i • e)
+
+def CollinearFullImageEqualMasses : Prop :=
+  ∀ (G μ : ℝ), 0 < G → 0 < μ → ∀ (a : Fin 3 → Pt),
+    ∑ i, (fun _ : Fin 3 => μ) i • a i = 0 → Collinear a →
+    EnergySphere (fun _ => μ) a ⊆ {b | Scatters G (fun _ => μ) a b}
+
+theorem FullImage.collinearFullImageEqualMasses
+    (hDL : EndRowsManifold.DGcubeL) (hDE : EndRowsManifold.DGcubeE)
+    (hch : ∀ c : Fin 6,
+      FinalCertificate.ShootChain (CircleCover.chainLo c) (CircleCover.chainHi c)) :
+    CollinearFullImageEqualMasses
+\end{verbatim}
+}
+
+\section{Computational details}\label{app:computation}
+
+\subsection{The data and the properties}
+
+For each range $[A_c, B_c]$ of Table~\ref{tab:ranges} the computation produces a chain of
+parameter intervals. Hypothesis~\ref{hyp:computed} asserts that the chain has the following data
+and properties.
+\begin{enumerate}
+\item[(C1)] For each interval: radii $\rho_1, \rho_2 \le 10^{-6}$ of balls at $L^-$ and $E^+$ in
+fixed rational frames, and slopes of the local manifolds in the ranges for which the local
+theorem is proved; a layout of nodes and segments; node values depending on the parameter; and
+boxes, given by a centre, a first and a second order term in the parameter and a radius, that
+contain the nodes.
+\item[(C2)] For every parameter of the interval: the segments are solutions of the reduced field
+(or of its Levi-Civita form) without collisions; the first node lies on the local unstable
+manifold of $L^-$ and the last on the local stable manifold of $E^+$, with the end conditions of
+the local theorem; the orbit approaches $E^+$ slowly (two cone inequalities at the last node); the homogeneous shooting system in the nodal
+variations (\texttt{HndDefs.ShootHyp}) has only the zero solution (transversality); and every piece lies in an
+explicit compact set of regular states.
+\item[(C3)] The boxes are free of collisions, the flow from every point of the box of the first
+node of a segment exists for the duration of the segment inside a compact subset of the domain,
+and the node vector is the unique zero of the shooting system in the boxes.
+\item[(C4)] Consecutive intervals are joined: the node vector of one interval at some parameter
+of its range (an end of the range, or the parameter $0$ for the four joins between paired
+families) lies in the boxes of the next and solves its shooting system.
+\item[(C5)] The rotation of each orbit lies within a printed enclosure, up to an explicit tail
+bound; consecutive enclosures span less than $2\pi$; and the enclosures at the two ends of the
+chain bracket $[A_c, B_c]$: at one end the upper bound of the enclosure is at most $A_c$, and at
+the other the lower bound is at least $B_c$.
+\end{enumerate}
+
+\subsection{The verification}
+
+Interval arithmetic with outward rounding supplies the bounds in (C1) to (C5). Validated Taylor
+integration encloses each segment of the reduced flow, using the Levi-Civita field on
+regularized segments. The inclusion and nonsingularity tests for the Krawczyk operator give
+the node enclosures and uniqueness. The latter test also bounds the linearized shooting
+operator. Evaluations on the end balls establish the endpoint inequalities and the
+slow-approach condition. Branch checks and explicit bounds for both tails convert the
+integrated angular increments into enclosures of the total rotation.
+
+Slow approach is a statement about infinite time, and it is obtained from two inequalities at the
+last node. That node lies on the local stable manifold of $E^+$. In the frame of the local
+theory its stable coordinate has a slow component $p$ and a remaining component $r$, and the
+computation certifies $p \neq 0$ and $|r| \le |p|$. On the local stable manifold an orbit that
+starts in this cone cannot converge to $E^+$ at the rate $e^{-\tau}$
+(\nolinkurl{CollinearScattering.Cone.not_fast_of_slow_cone}, used in the certificate
+theorem); compare Theorem~\ref{thm:slow}.
+
+\subsection{The components of the computation}
+
+The Lean kernel checks the implication from Hypothesis~\ref{hyp:computed} to the statements of
+Theorems~\ref{thmB} and~\ref{thmD}. The verification of Hypothesis~\ref{hyp:computed} rests on the following
+components.
+\begin{enumerate}
+\item \emph{Floating point arithmetic.} That addition, subtraction, multiplication, division
+and square root of IEEE double precision numbers are correctly rounded on the hardware used,
+and that the compiler (Numba, through LLVM) preserves this.
+\item \emph{The interval code.} The interval arithmetic was written for this work in Python,
+in the manner of validated integrators such as CAPD \cite{CAPD}: every operation
+on endpoints is followed by an outward step to the neighbouring floating point number. The
+validated Taylor integrator, its form for the Levi-Civita field, and the Krawczyk test are
+built on it.
+\item \emph{The correspondence with the formal objects.} That the vector fields, charts, end
+rows and derivative rows of the program are those of the formal definitions. The algebraic
+part of this is checked by exact symbolic computation, outside Lean.
+\item \emph{The reading of the output.} The numerical data are not imported into Lean. The
+formal hypothesis asserts that data with the certified properties exist, and the correspondence
+of the previous item identifies the program's output as such data.
+\end{enumerate}
+The computation is reproducible from its inputs: the repository contains the inputs, the
+stored outputs with checksums, and a script that reruns the steps and compares the results.
+
+The Krawczyk test is passed with some margin: the contraction ratio (the largest componentwise
+quotient of the computed bound by the radius, which must be below $1$) is at most $0.99989$
+over all $1{,}278$ intervals at the published settings (Taylor order $16$, the parameter
+interval cut into $64$ parts). Since this is close to $1$ for a few intervals, the $41$
+intervals with ratio above $0.98$ were tested again on the same stored data with the parameter
+interval cut into $128$ parts: all pass, with largest ratio $0.978$
+(\texttt{margin\_recheck.py}). Either pass certifies the same statement.
+
+The verification is carried out in the fixed rational frames at $L^-$ and $E^+$ that appear in
+the formal statement, and with the constants of the formal local theory, for all intervals of
+the six chains.
+The end conditions that relate the computed end rows to the formal local manifolds (the
+derivative of the energy coordinate is nonzero and the growth rate of the energy has the right
+sign) hold in these frames on the balls used by the formalization, for every interval and every
+radius up to $10^{-6}$.
+The joins of (C4) used by the six chains, $1{,}268$ between consecutive intervals within the
+ten families and four between the paired families, are checked in exact rational arithmetic with
+the boxes that are quadratic in the parameter and with the enclosures of the rational frames, and
+all pass. Each range is traversed in one linear order, and along one of the two stored families
+of a paired range this order is the reverse of the stored one. There the join in the order of
+the chain follows from the checked one: by uniqueness in (C3) the node vectors of the two
+intervals at the corresponding parameters coincide, and each lies in its own boxes.
+The end rows of the program use the slope bounds of (C1); these lie in the range of the local
+theorem, so the local manifolds are graphs with these slopes, and they agree with the formal
+parametrizations on the base points used.
+The flow from every point of the full box of the first node of each segment (C3), and not only
+from the points of the parameterized family, is certified by a separate validated replay of all
+$407{,}682$ pairs of an interval and a segment, starting from the full boxes
+(\texttt{full\_box\_replay.py}); all pass.
+The end enclosures bracket the ranges of Table~\ref{tab:ranges} in exact arithmetic, with a
+margin of at least $5 \cdot 10^{-7}$.
+The compact set of regular states of (C2) is a set of the form $K$ of the proof of
+Theorem~\ref{thm:reducedclustering}, given by explicit bounds $N \le n$, $P \ge \delta$,
+$M \ge \delta$ and a bound on the sum of squares of the remaining reduced coordinates; the
+computation verifies that every piece of every interval lies in it,
+by interval evaluation on the step enclosures of the integration.
+On three intervals of range~0, where freedom from collisions on the regularized segments is
+obtained from a finer replay of the enclosure, the boxes of the formal statement are the exact
+ranges of the quadratic boxes over the parameter interval; these contain the nodes and lie
+inside the hulls on which the checks of (C3) are made, so those checks carry over to them. Range~0 uses the first $129$ intervals of
+its chain, on which freedom from collisions is certified.
+
+The verification code is in the directory \texttt{numerics} of the repository cited in
+Appendix~\ref{app:formal}.
+
+\subsection{Correspondence with the formal hypothesis}
+
+\begin{sloppypar}
+The formal hypothesis of Theorems~\ref{thmB} and~\ref{thmD} consists of the Lean structure \texttt{ShootChain}
+for each of the six ranges (one structure \texttt{ShootInterval} per interval, with the joins and
+the rotation enclosures) and two sign conditions, \texttt{DGcubeL} and \texttt{DGcubeE}: on the
+cube of half-width $10^{-6}$ about each rest point in the rational frame, the derivative of the
+energy in the energy direction of the frame is positive. The program certifies both signs (the
+derivatives are at least $6.928$ at $L^-$ and $2.659$ at $E^+$). The fields of
+\texttt{ShootInterval} (those of \texttt{FinalCore} in \texttt{HndCore.lean}, and \texttt{ShootHyp}) are listed with their sources in the header of
+\texttt{FinalCertificate.lean}. They are computed claims and layout data: the radii and slopes,
+the node enclosures and their uniqueness, the existence of the solution pieces inside their
+enclosures, freedom from collisions, the end rows, slow approach, the shooting statement \texttt{ShootHyp} (transversality), the compact set
+of (C2), the branch checks of the angle, the joins, and the rotation enclosures with their tail
+bounds. The identifications of the program's objects with the
+formal ones are theorems of the formalization: the end rows of the program place the end nodes on
+the formal local manifolds, the formal solution piece on a regular segment is the chart image of
+the regularized solution, and the joins follow from the computed checks.
+\end{sloppypar}
+
+Each computed field is a statement about the formal objects. That the program's interval
+computation certifies it rests on the program evaluating these same objects, which is checked by
+exact symbolic computation against the formal definitions: the vector field and the regularized
+vector field, together with the Taylor coefficients the program encloses and their derivatives
+(the linearized equations); the chart maps and their inverses; the energy functions and the
+phase function; the angle integrands; and the frames, rest points and constants entering the end
+rows. On each segment that enters Levi-Civita coordinates the program's inverse chart selects the
+square root with $\operatorname{Re}(\xi \bar g) > 0$ for a stored reference value $g$; this sign
+is checked on all $1{,}278$ entering nodes, with $\operatorname{Re}(\xi \bar g)/|g|^2 \ge 0.9958$.
+
+\emph{Transversality.} Transversality of the formal orbit (the field \texttt{hnd} of \texttt{FinalInterval}) states that the linearized equation along the formal
+orbit, in the time of the reduced field, has no nonzero solution $w$ with $d\mathcal{G}(w) = 0$ that
+satisfies the cone conditions at both ends and two linear conditions $\Lambda_1 w = \Lambda_2 w = 0$.
+The program shows that its shooting matrix, built from the flows over fixed regularized
+durations, is nonsingular. The computed hypothesis is this finite statement, \texttt{HndDefs.ShootHyp}: for every parameter of the interval and every pair of end rows with entries bounded by the cone slopes, the homogeneous shooting system in the nodal variations has only the zero solution. The link to \texttt{hnd} is proved in Lean as \texttt{HndFinal.hnd\_of\_shoot}, and the argument below is its mathematical content. On a Levi-Civita segment of regularized duration $T$ the duration in
+the time of the reduced field is $D(y) = \int_0^T \theta(y(s))\, ds$ with $\theta$ the density of the time change, which depends on the initial
+point; on the other segments it is fixed. Given $w$, let $t_i$ be the time of node $i$, put
+$c_0 = 0$, and let $\delta X_i$ be the chart image at node $i$ of $w(t_i) + c_i f(x_i)$, where $f$
+is the reduced field, with $c_{i+1} = c_i + dD_i(\delta X_i)$ on Levi-Civita segments and
+$c_{i+1} = c_i$ otherwise. On the energy level the regularized flow over the duration $T$ is the
+reduced flow over the duration $D$; differentiating this identity in directions tangent to the
+level, to which $w$ and $f$ belong, and using $D\Phi^D f = f \circ \Phi^D$, shows that the
+$\delta X_i$ satisfy the segment rows. The energy rows hold because $d\mathcal{G}(w) = 0$ and $d\mathcal{G}(f) = 0$.
+At $L^-$, where $c_0 = 0$, a vector with $\|s\| \le L_1 \|u\|$ satisfies $s = A u$ with
+$|A_{jk}| \le L_1$, and the program's end rows enclose all such matrices, since its slope bound is
+at least $L_1$; at $E^+$ the cone condition is assumed for every multiple of $f$, in particular for
+$c_N f$. The phase and family rows are $\Lambda_1, \Lambda_2$, defined as these rows applied to
+$\delta X_{\mathrm{mid}}$, which is linear in $w$. The exact Jacobian lies in the program's
+enclosure, all of whose matrices are nonsingular, so $\delta X = 0$; hence $w(0) = \delta X_0 = 0$
+and $w = 0$ by uniqueness of solutions of the linearized equation. The transport of a variation across a regularized segment with the clock correction is
+\texttt{HndLCSegment.lcTransport}, which differentiates the chart identity off the energy level along a variation. For this item the computation supplies the interval enclosure of the Jacobian, which contains these exact rows, as for the other computed fields.
+
+These fields imply the remaining hypotheses of the certificate theorem, namely
+the frame constants, the Lipschitz bound on the compact set, the continuity of the node vector
+in the parameter, and the equality of the orbits of consecutive intervals at each join.
+
+\section*{Use of AI tools}
+
+This work was carried out with substantial contributions from AI systems, which in accordance
+with the policies of arXiv and of most journals are credited here rather than listed as authors.
+Claude Fable 5.2 (Anthropic) wrote most of the Lean formalization. Claude Opus 5.5 (Anthropic)
+wrote the proof of the shape clustering theorem, the explicit local estimates at the rest points,
+the connection between the interval computation and the formal statement, and the verification
+code in its final form, and coordinated independent reviews of the statements. Claude Mythos 5.2
+(Anthropic) contributed to earlier stages of the formalization. Astra 6.2 (OpenAI) developed parts of the
+mathematical argument and the numerical analysis in parallel, and proposed the argument of
+Section~\ref{ch:full}, which Claude Fable 5.2 and Claude Opus 5.5 formalized. All AI systems also contributed to
+drafts of this text. The formal proofs are checked by the Lean kernel. The author directed the
+work and takes full responsibility for the content of the paper, the formalization and the
+computation.
+
+\begin{thebibliography}{99}
+
+\bibitem{DMMY} N. Duignan, R. Moeckel, R. Montgomery and G. Yu, Chazy-type asymptotics and
+hyperbolic scattering for the $n$-body problem, \emph{Archive for Rational Mechanics and
+Analysis} \textbf{238} (2020), 255-297. doi:10.1007/s00205-020-01542-2.
+
+\bibitem{MontgomeryFour} R. Montgomery, \emph{Four Open Questions for the $N$-Body Problem},
+Cambridge University Press, Cambridge, 2025. Chapter~4, Does a scattered beam have a dense
+image?, 196-214. doi:10.1017/9781009200608.
+
+\bibitem{MadernaVenturelli} E. Maderna and A. Venturelli, Viscosity solutions and hyperbolic
+motions: a new PDE method for the $N$-body problem, \emph{Annals of Mathematics} \textbf{192}
+(2020), no.~2, 499-550. doi:10.4007/annals.2020.192.2.5.
+
+\bibitem{MadernaVenturelliBusemann} E. Maderna and A. Venturelli, Uniqueness of hyperbolic
+Busemann functions in the Newtonian $N$-body problem, \emph{Calculus of Variations and Partial
+Differential Equations} \textbf{65} (2026), no.~2, Paper No.~51. doi:10.1007/s00526-025-03225-w.
+arXiv:2410.23164.
+
+\bibitem{MoeckelIsosceles} R. Moeckel, Scattering in the positive energy isosceles three-body
+problem, arXiv:2602.17506 (2026).
+
+\bibitem{LieYu} J. Lie and G. Yu, Hyperbolic scattering in the planar $n$-body problem with
+homogeneous strong force potentials, arXiv:2611.02781 (2026).
+
+\bibitem{Moeckel1983} R. Moeckel, Orbits near triple collision in the three-body problem,
+\emph{Indiana University Mathematics Journal} \textbf{32} (1983), no.~2, 221-240.
+doi:10.1512/iumj.1983.32.32020.
+
+\bibitem{Moeckel1989} R. Moeckel, Chaotic dynamics near triple collision, \emph{Archive for
+Rational Mechanics and Analysis} \textbf{107} (1989), no.~1, 37-69. doi:10.1007/BF00251426.
+
+\bibitem{Moeckel2007} R. Moeckel, Symbolic dynamics in the planar three-body problem,
+\emph{Regular and Chaotic Dynamics} \textbf{12} (2007), no.~5, 449-475.
+doi:10.1134/S1560354707050012.
+
+\bibitem{Devaney} R. L. Devaney, Triple collision in the planar isosceles three body problem,
+\emph{Inventiones Mathematicae} \textbf{60} (1980), no.~3, 249-267. doi:10.1007/BF01390017.
+
+\bibitem{SimoMartinez} C. Sim\'o and R. Mart\'{\i}nez, Qualitative study of the planar isosceles
+three-body problem, \emph{Celestial Mechanics} \textbf{41} (1987), 179-251.
+doi:10.1007/BF01238762.
+
+\bibitem{MoeckelMontgomerySpin} R. Moeckel and R. Montgomery, No infinite spin for planar total
+collision, \emph{Journal of the American Mathematical Society} \textbf{38} (2025), no.~1,
+225-241. doi:10.1090/jams/1044.
+
+\bibitem{McGehee} R. McGehee, Triple collision in the collinear three-body problem,
+\emph{Inventiones Mathematicae} \textbf{27} (1974), 191-227. doi:10.1007/BF01390175.
+
+\bibitem{Miranda} C. Miranda, Un'osservazione su un teorema di Brouwer, \emph{Bollettino
+dell'Unione Matematica Italiana} (2) \textbf{3} (1940), 5-7.
+
+\bibitem{Kulpa} W. Kulpa, The Poincar\'e-Miranda theorem, \emph{American Mathematical Monthly}
+\textbf{104} (1997), no.~6, 545-550. doi:10.2307/2975081.
+
+\bibitem{Lean4} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language,
+in \emph{Automated Deduction, CADE 28}, Lecture Notes in Computer Science 12699, Springer,
+2021, 625-635. doi:10.1007/978-3-030-79876-5\_37.
+
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of
+the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)},
+367-381. doi:10.1145/3372885.3373824.
+
+\bibitem{AnnalsChallenge} T. Browning, K. Hristova, D. Ledvinka, J. Springer, H. L. Su, J. McKoen
+and K. Buzzard, A dataset of formalised theorem statements from the Annals of Mathematics,
+arXiv:2610.18301 (2026).
+
+\bibitem{LeanEval} LeanEval, a collection of formal statements of research
+theorems, \url{https://github.com/leanprover/lean-eval}, problem
+\texttt{annals\_viscosity\_solutions}, commit 6109e87 (Apache-2.0).
+
+\bibitem{LeanEvalMV} The leaneval-deepseek contributors, Lean proof of the LeanEval problem
+\texttt{annals\_viscosity\_solutions} (Theorem~1.1 of Maderna and Venturelli),
+\url{https://github.com/SkidanovAlex/leaneval-deepseek}, commit 896822d (Apache-2.0).
+
+\bibitem{Tucker} W. Tucker, A rigorous ODE solver and Smale's 14th problem, \emph{Foundations
+of Computational Mathematics} \textbf{2} (2002), 53-117. doi:10.1007/s002080010018.
+
+\bibitem{KapelaZgliczynski} T. Kapela and P. Zgliczy\'nski, The existence of simple
+choreographies for the $N$-body problem: a computer-assisted proof, \emph{Nonlinearity}
+\textbf{16} (2003), 1899-1918. doi:10.1088/0951-7715/16/6/302.
+
+\bibitem{CAPD} T. Kapela, M. Mrozek, D. Wilczak and P. Zgliczy\'nski, CAPD::DynSys: a flexible
+C++ toolbox for rigorous numerical analysis of dynamical systems, \emph{Communications in
+Nonlinear Science and Numerical Simulation} \textbf{101} (2021), 105578.
+doi:10.1016/j.cnsns.2020.105578.
+
+\bibitem{SiegelMoser} C. L. Siegel and J. K. Moser, \emph{Lectures on Celestial Mechanics},
+Springer, 1971.
+
+\end{thebibliography}
+
+\end{document}

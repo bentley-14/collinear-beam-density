@@ -1,0 +1,10 @@
+power -1.50: value 4e-19, gradient 3e-13, first derivative 2e-12, mixed 2e-11, half second derivative 2e-11
+power -1.00: value 3e-18, gradient 9e-13, first derivative 8e-12, mixed 1e-10, half second derivative 3e-10
+power -0.75: value 0e+00, gradient 1e-12, first derivative 1e-11, mixed 3e-10, half second derivative 6e-11
+power -0.50: value 3e-17, gradient 2e-12, first derivative 2e-11, mixed 6e-10, half second derivative 1e-09
+power  0.50: value 9e-16, gradient 7e-12, first derivative 1e-10, mixed 5e-08, half second derivative 5e-08
+power  0.75: value 4e-15, gradient 2e-11, first derivative 2e-09, mixed 1e-07, half second derivative 1e-07
+power  1.50: value 6e-14, gradient 7e-09, first derivative 3e-07, mixed 5e-06, half second derivative 4e-06
+1 step(s) of the reduced field (code 0): value 2e-16, Jacobian 6e-17, first derivative 7e-10, mixed 6e-09, half second derivative 2e-08; widths up to 9e-11
+2 step(s) of the reduced field (code 0): value 4e-16, Jacobian 2e-16, first derivative 1e-09, mixed 1e-08, half second derivative 3e-08; widths up to 1e-10
+(the errors are those of the finite differences, about 1e-8 for first and 1e-6 for second differences)

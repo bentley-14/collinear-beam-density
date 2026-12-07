@@ -1,7 +1,7 @@
 /-
 The scaled outcome map of the family approximates the block-diagonal linear map.
 -/
-import CollinearScattering.Assembly2
+import CollinearScattering.OutcomeLinearMap
 
 open Filter Topology Set
 

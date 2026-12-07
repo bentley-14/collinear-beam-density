@@ -4,7 +4,7 @@ passage of two bodies, which rotates their relative velocity and keeps their cen
 velocity), and the statement `TwoPassageClosure` that every outcome of two successive pair
 turns is a limit of real scattering outcomes.
 -/
-import CollinearScattering.Final
+import CollinearScattering.OpenImage
 import CollinearScattering.SpeedBands
 
 open Filter Topology Set

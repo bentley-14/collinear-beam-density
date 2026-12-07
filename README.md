@@ -39,7 +39,7 @@ properties. Both use the same three hypotheses.
 ## Layout
 
     paper/        the paper (PDF and LaTeX source)
-    lean/         the Lean project (about 103,700 lines, Lean v4.33.0, Mathlib 6f1ef4e5)
+    lean/         the Lean project (about 104,000 lines, Lean v4.33.0, Mathlib 6f1ef4e5)
     numerics/     the interval computation, its stored outputs and the reproduction script
 
 ## The statement
@@ -93,7 +93,7 @@ the paper.
 
     cd lean
     lake exe cache get      # downloads the Mathlib build
-    lake build              # about 9,400 jobs
+    lake build              # 9,378 jobs
     lake env lean Axioms.lean
     lake env lean AuditAll.lean
 

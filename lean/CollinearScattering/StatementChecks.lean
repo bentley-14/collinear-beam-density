@@ -19,7 +19,7 @@ Each theorem is short and states one property of the definitions:
   total momentum is not in the closure of the scattering image (so the density conclusion is not
   the trivial statement that the closure is everything).
 -/
-import CollinearScattering.Final
+import CollinearScattering.OpenImage
 import CollinearScattering.Conservation
 import CollinearScattering.Symmetry
 import CollinearScattering.InputReductions
@@ -30,7 +30,7 @@ open Filter Topology Set
 
 namespace CollinearScattering
 
-namespace StatementSanity
+namespace StatementChecks
 
 variable {n : ℕ}
 
@@ -264,6 +264,6 @@ theorem not_mem_energySphere_of_eq {m : Fin n → ℝ} {a b : Fin n → Pt} {i j
     (hij : i ≠ j) (h : b i = b j) : b ∉ EnergySphere m a :=
   fun hb => hb.2.2 i j hij h
 
-end StatementSanity
+end StatementChecks
 
 end CollinearScattering

@@ -2,7 +2,7 @@
 Stage 3 of the two-passage construction: the flight between the two passages, on
 `[tA, tA + (T - S2)]`, and the state at its end.
 -/
-import CollinearScattering.Stage2
+import CollinearScattering.TwoPassageFirst
 
 open Filter Topology Set
 

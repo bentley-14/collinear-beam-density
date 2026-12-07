@@ -2,7 +2,7 @@
 Linear algebra for the assembly: the block-diagonal linear map built from `Dlin` and `Nlin`,
 with identity on the pinned slots, is injective, hence a continuous linear equivalence.
 -/
-import CollinearScattering.Assembly1
+import CollinearScattering.OutcomeScaling
 
 open Filter Topology Set
 

@@ -1,7 +1,7 @@
 /-
 The open-image theorem for a parallel beam with unit direction and strictly increasing speeds.
 -/
-import CollinearScattering.Assembly3
+import CollinearScattering.OutcomeApproximation
 import CollinearScattering.Symmetry
 import CollinearScattering.Rescale
 

@@ -2,7 +2,7 @@
 The target theorem `CollinearOpenImage n`, for every `n`: relabel the bodies so that the speeds
 increase, normalize the beam direction, and apply `open_image_ordered`.
 -/
-import CollinearScattering.Assembly4
+import CollinearScattering.OpenImageOrdered
 
 open Filter Topology Set
 

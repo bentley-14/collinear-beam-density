@@ -48,13 +48,13 @@ The layout numbers (`N lc T g kb dR mid vhat sval dvec`) and the family boxes (`
 input files `runs/<chain>.npz`. The correspondence between the program's objects and the Lean objects is described
 in the header of `FinalCertificate.lean` and in paper Appendix B; its algebraic parts are checked in section 7.
 
-Two points of the correspondence use a short argument beyond the program's tests. (1) The joins of `ShootChain`
+Two points of the correspondence use a short argument beyond the program's tests; each rests on a Lean theorem. (1) The joins of `ShootChain`
 run along one linear order of each range. In ranges 1 to 4 the two stored chains leave a common first interval in
 opposite directions, so along one arm the order of `ShootChain` is the reverse of the stored one. The program checks
 that the node vector of interval k, at a parameter σ, lies in the boxes of interval k+1 and solves its system at the
 parameter σ'. By uniqueness (`huniq`) it is the node vector of interval k+1 at σ'. Hence the node vector of interval
 k+1 at σ' lies in the boxes of interval k (`hin`) and solves its system at σ, which is the join in the reverse
-direction. (2) The end rows of the program use the bound |Φ(u)| <= L |u| with the slope L of the run, and the Lean
+direction (proved in Lean: `FinalInterval.exists_reducedJoin_reverse`, `JoinReverse.lean`). (2) The end rows of the program use the bound |Φ(u)| <= L |u| with the slope L of the run, and the Lean
 rows `hrow₁ hrow₂` are equalities with the graphs `PhiL`, `PsiE`. The slopes L lie in the range for which the local
 theorem holds (`compare_ends.py`, item 6), so the local manifold is a graph of slope L, and it agrees with `PhiL`,
 `PsiE` on the admissible base points (`graphL_unique`, `graphE_unique`).

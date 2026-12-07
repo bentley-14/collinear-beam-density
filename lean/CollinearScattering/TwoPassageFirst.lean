@@ -2,7 +2,7 @@
 Stage 2 of the two-passage construction: the first binary passage, on the window `[0, tA]`,
 and the state at its end.
 -/
-import CollinearScattering.Stage1
+import CollinearScattering.TwoPassageInitial
 import CollinearScattering.WeakThree
 
 open Filter Topology Set

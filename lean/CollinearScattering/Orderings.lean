@@ -1,5 +1,5 @@
 import CollinearScattering.InputReductions
-import CollinearScattering.Final
+import CollinearScattering.OpenImage
 
 /-!
 # Every ordering of the beam, for three equal masses

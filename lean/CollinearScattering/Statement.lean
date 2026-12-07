@@ -3,7 +3,7 @@ The target theorem, stated in Lean with no reference to any paper's coordinates.
 
 Nothing in this file is proved. It contains definitions and one `Prop`. The point is to fix,
 in a form the Lean kernel can read, exactly what "the image of the scattering relation
-contains an open set" means. The proof is `collinearOpenImage` in `Final.lean`.
+contains an open set" means. The proof is `collinearOpenImage` in `OpenImage.lean`.
 -/
 import Mathlib
 
@@ -42,7 +42,7 @@ def EnergySphere (m : Fin n → ℝ) (a : Fin n → Pt) : Set (Fin n → Pt) :=
 def Collinear (a : Fin n → Pt) : Prop :=
   ∃ (e : Pt) (v : Fin n → ℝ), e ≠ 0 ∧ Function.Injective v ∧ ∀ i, a i = v i • e
 
-/-- **Target (proved in `Final.lean` as `collinearOpenImage`).** For `n ≥ 3` bodies in the plane with positive masses and collinear,
+/-- **Target (proved in `OpenImage.lean` as `collinearOpenImage`).** For `n ≥ 3` bodies in the plane with positive masses and collinear,
 centred, pairwise distinct incoming velocities `a`, the set of outgoing velocities reachable
 from `a` contains a nonempty relatively open subset of the energy sphere. -/
 def CollinearOpenImage (n : ℕ) : Prop :=

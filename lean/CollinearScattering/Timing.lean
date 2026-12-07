@@ -12,8 +12,8 @@ This file contains the algebra:
 
 The analytic part of the argument is in other files: the family of scattering solutions in
 `Family.lean`, the linearization `Nlin` and its relation to the timing form in `TimingLink.lean`,
-the estimates in `Assembly1.lean` to `Assembly3.lean`, and the open-image theorem in
-`Assembly4.lean` and `Final.lean`.
+the estimates in `OutcomeScaling.lean` to `OutcomeApproximation.lean`, and the open-image theorem in
+`OpenImageOrdered.lean` and `OpenImage.lean`.
 -/
 import Mathlib
 

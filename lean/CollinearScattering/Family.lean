@@ -2,7 +2,7 @@
 The family of scattering solutions over a region of offsets near the base point, and the
 expansions of their outcomes with Lipschitz remainders.
 -/
-import CollinearScattering.Endgame1
+import CollinearScattering.ImpulseAndSphere
 import CollinearScattering.Existence
 
 open Filter Topology Set

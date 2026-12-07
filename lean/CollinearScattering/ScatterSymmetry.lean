@@ -1,6 +1,6 @@
 import CollinearScattering.RayNotOnLineAux
 import CollinearScattering.BeamRescale
-import CollinearScattering.Final
+import CollinearScattering.OpenImage
 import CollinearScattering.InputReductions
 import CollinearScattering.Rescale
 import CollinearScattering.EjectionFamily

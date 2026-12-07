@@ -2,7 +2,7 @@
 Stage 4 of the two-passage construction: the angular momentum of the second pair at the start
 of its passage as a function of the transverse offset, and the second passage itself.
 -/
-import CollinearScattering.Stage3
+import CollinearScattering.TwoPassageFlight
 
 open Filter Topology Set
 

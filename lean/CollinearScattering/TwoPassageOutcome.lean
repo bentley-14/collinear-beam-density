@@ -2,7 +2,7 @@
 Stage 5 of the two-passage construction: after the second passage all three bodies separate
 linearly, the velocities converge, and the limit is close to the two-turn outcome.
 -/
-import CollinearScattering.Stage4
+import CollinearScattering.TwoPassageSecond
 
 open Filter Topology Set
 

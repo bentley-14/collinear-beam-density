@@ -293,7 +293,7 @@ used here. Monotonicity of the reduced radial velocity bounds the accumulated sh
 energy. A crossing estimate excludes approach to a binary configuration. On the resulting
 compact set, a Barbalat-type argument yields decay of the shape force.
 
-\subsection{Formal verification}
+\subsection{Formal verification}\label{ch:formalverification}
 
 The Lean~4 development \cite{Lean4} uses Mathlib \cite{Mathlib} to prove
 Theorems~\ref{thmA} and~\ref{thmC}, shape clustering, and the implications in
@@ -303,7 +303,13 @@ the LeanEval benchmark \cite{LeanEval, LeanEvalMV} (Apache-2.0, directory
 \texttt{lean/vendor/leaneval\_mv}). The kernel checks these deductions using propositional extensionality,
 classical choice and soundness of quotients. Appendix~\ref{app:formal} identifies the
 corresponding formal declarations. Appendix~\ref{app:computation} gives the interval
-inequalities and their correspondence with the hypotheses of the certificate theorem.
+inequalities and their correspondence with the hypotheses of the certificate theorem. By the
+\emph{certificate theorem} we mean the formal statement
+\nolinkurl{CollinearScattering.CertificateExplicit.admissible_of_certificate_explicit}: finitely
+many solution pieces of the reduced flow that join the local unstable manifold of $L^-$ to the
+local stable manifold of $E^+$, with a cone inequality at the last node and a linearized boundary
+value problem that has only the zero solution, form a transversal connecting orbit with slow
+approach.
 
 \subsection{Organization}
 
@@ -393,7 +399,8 @@ $\mathbb{R} e$, belongs to the ejection leaf of $a$.
 \end{property}
 
 Rotation coverage concerns the connecting orbits on the collision manifold introduced
-in Section~\ref{ch:reduced}.
+in Section~\ref{ch:reduced}; their admissible rotations are defined in
+Definition~\ref{def:admissible}.
 
 \begin{property}[Rotation coverage]\label{hyp:IV}
 
@@ -532,18 +539,26 @@ grow linearly.
 
 \subsection{The outcome to second order}
 
-Let $g(x) = x / |x|^3$ be the pair kernel. For transverse positions $b_i = y_i f + x_i e$ the
+Let $\gamma(x) = x / |x|^3$ be the pair kernel. For transverse positions $b_i = y_i f + x_i e$ the
 free-line impulse on body $k$ is
-\[ \sum_{l \neq k} G m_l \int_{\mathbb{R}} g\bigl(b_l - b_k + t (a_l - a_k)\bigr)\, dt
+\[ \sum_{l \neq k} G m_l \int_{\mathbb{R}} \gamma\bigl(b_l - b_k + t (a_l - a_k)\bigr)\, dt
    = G\, B_k(y)\, f, \qquad
    B_k(y) = \sum_{l \neq k} \frac{2 m_l}{(y_l - y_k)\, |v_l - v_k|} ; \]
-it is purely transverse.
+it is purely transverse. Let
+$V_k(t) = G \sum_{l \neq k} m_l \int_{-\infty}^{t} \gamma\bigl(b_l - b_k + s (a_l - a_k)\bigr)\, ds$
+be the velocity change of body $k$ accumulated along the free lines up to the time $t$. The
+\emph{second-order model} of the longitudinal deflection of body $k$ is
+\[ \Lambda_k(b) = -G \sum_{j \neq k} \frac{m_j}{v_j - v_k} \int_{\mathbb{R}}
+   \gamma\bigl(b_j - b_k + t (a_j - a_k)\bigr) \cdot \bigl(V_j(t) - V_k(t)\bigr)\, dt , \]
+that is, the integral over $\mathbb{R}$ of the right side of the identity in the proof of
+Lemma~\ref{lem:remainders} with $q$ replaced by the free lines and $p - a$ by $V$
+(\nolinkurl{CollinearScattering.LamK}).
 
 \begin{lemma}[First-order and longitudinal remainders]\label{lem:remainders}
 
 For two solutions of Lemma~\ref{lem:existence} with offsets $b, b'$ and outgoing velocities
 $c, c'$: the difference $(c - a) - G B(y) f$ is Lipschitz in $b$ with a constant of order $G^2$,
-and the longitudinal components $(c_k - a_k) \cdot e$ minus their second-order model are
+and the longitudinal components $(c_k - a_k) \cdot e$ minus their second-order model $\Lambda_k(b)$ are
 Lipschitz in $b$ with a constant of order $G^3$.
 \end{lemma}
 \begin{proof}
@@ -551,19 +566,19 @@ A priori estimates for one or two solutions, each obtained by comparing a deriva
 explicit antiderivative. The longitudinal statement uses the exact identity
 \[ \frac{d}{dt}\Bigl[(p_k - a_k) \cdot e
    + G \sum_{j \neq k} \frac{m_j}{v_j - v_k} \frac{1}{|q_j - q_k|}\Bigr]
-   = -G \sum_{j \neq k} \frac{m_j}{v_j - v_k}\, g(q_j - q_k) \cdot
+   = -G \sum_{j \neq k} \frac{m_j}{v_j - v_k}\, \gamma(q_j - q_k) \cdot
      \bigl((p_j - a_j) - (p_k - a_k)\bigr), \]
 whose right side is a product of two first-order quantities, and second-difference estimates
-for $g$.
+for $\gamma$.
 \end{proof}
 
 \begin{lemma}[The model near the synchronous base point]\label{lem:model}
 
 Take the base point $y = v$, that is $b_i = v_i f$, at which the free lines are rotating
-dilations of the configuration $a$. The second-order model of the longitudinal deflection is a
+dilations of the configuration $a$. The second-order model $\Lambda_k$ of the longitudinal deflection is a
 finite sum of correlation integrals of two pair lines with a relative time shift. Near the base
 point it is approximately linear in the longitudinal offsets $x$, with linear part
-$G^2 J_0 N x$, where $J_0 = \int_{\mathbb{R}} |g(f + s e)|^2\, ds > 0$ and $N$ is the
+$G^2 J_0 N x$, where $J_0 = \int_{\mathbb{R}} |\gamma(f + s e)|^2\, ds > 0$ and $N$ is the
 $n \times n$ matrix, depending on $m$ and $v$, given by
 \[ (N\zeta)_k = -\sum_{j \neq k}\ \sum_{l \neq j, k} \frac{m_j m_l}{|v_j - v_k|^3}
    \Bigl( s(v_l - v_j)\,(\varsigma_{jl} - \varsigma_{kj})
@@ -584,10 +599,11 @@ $(D\eta)_k = \sum_{l \neq k} 2 m_l (\eta_k - \eta_l) / ((v_l - v_k)^2 |v_l - v_k
 \[ 2 \sum_k m_k \eta_k (D\eta)_k
    = \sum_{k \neq l} \frac{2 m_k m_l}{|v_l - v_k|^3}\, (\eta_l - \eta_k)^2 , \]
 a weighted graph Laplacian with positive weights, and
-\[ \sum_k m_k \zeta_k (N\zeta)_k = -\sum_{a < b < c} m_a m_b m_c\,
-   \kappa(v_b - v_a, v_c - v_b) \Bigl(\frac{\zeta_b - \zeta_a}{v_b - v_a}
-   - \frac{\zeta_c - \zeta_b}{v_c - v_b}\Bigr)^2, \]
-where $\kappa(u, w) = ((u + w)^4 - u^4 - w^4) / (u^2 w^2 (u + w)^4) > 0$ for $u, w > 0$.
+\[ \sum_k m_k \zeta_k (N\zeta)_k = -\sum_{i < j < l} m_i m_j m_l\,
+   \kappa(v_j - v_i, v_l - v_j) \Bigl(\frac{\zeta_j - \zeta_i}{v_j - v_i}
+   - \frac{\zeta_l - \zeta_j}{v_l - v_j}\Bigr)^2, \]
+where $\kappa(u, w) = ((u + w)^4 - u^4 - w^4) / (u^2 w^2 (u + w)^4) > 0$ for $u, w > 0$; this
+function of two arguments is not the separation constant $\kappa$ of Lemma~\ref{lem:existence}.
 Consequently, for every body $i$ the principal submatrix of $D$ obtained by deleting row and
 column $i$ is invertible, and for every two bodies $i \neq i'$ the principal submatrix of $N$
 obtained by deleting rows and columns $i, i'$ is invertible.
@@ -653,11 +669,11 @@ choices.
 
 \begin{remark}
 The weight cannot be omitted. For three unit masses with $v = (-1, 0, 1)$, zero longitudinal
-offsets and transverse positions $(-1, b - 1, 2b - 1)$ with $b$ near $1$, the motion is symmetric:
+offsets and transverse positions $(-1, \beta - 1, 2\beta - 1)$ with a real number $\beta$ near $1$, the motion is symmetric:
 the middle body stays at rest and each outer body moves on a Kepler hyperbola with attraction
 parameter $\mu = \tfrac54 g$. By the Rutherford formula the longitudinal deflection of the
-right body is $-2\mu^2/(\ell^2 + \mu^2)$, where $\ell$ is its angular momentum and $|\ell| \to b$ as
-$g \to 0$. Divided by $g^2$, its derivative in $b$ at $b = 1$ is
+right body is $-2\mu^2/(\ell^2 + \mu^2)$, where $\ell$ is its angular momentum and $|\ell| \to \beta$ as
+$g \to 0$. Divided by $g^2$, its derivative in $\beta$ at $\beta = 1$ is
 $\tfrac{25}{4} - \tfrac{375}{16} g + O(g^2)$, while
 $A$ has no longitudinal component along this direction of parameters (of maximum norm $2$),
 which its transverse block maps to a vector of maximum norm $\tfrac52$.
@@ -699,7 +715,7 @@ momentum zero.
 
 \subsection{Reduced variables}
 
-Let $Z_1 = (q_3 - q_1)/\sqrt2$ and $Z_2 = \sqrt{2/3}\,\bigl(q_2 - \tfrac12 (q_1 + q_3)\bigr)$ in $\mathbb{C}$ be Jacobi coordinates of the configuration and $V_1, V_2$ the
+Let $Z_1 = (q_3 - q_1)/\sqrt2$ and $Z_2 = \sqrt{2/3}\,\bigl(q_2 - \tfrac12 (q_1 + q_3)\bigr)$ in $\mathbb{C}$ be Jacobi coordinates of the configuration (the first and second Jacobi vectors) and $V_1, V_2$ the
 corresponding velocities, let $r$ be the size of the configuration (the square root of the
 moment of inertia), and put
 \[ \zeta = Z_2 / Z_1 = x + i y, \qquad \beta_1 = r^{3/2}\, V_1 / Z_1 = a + i b, \qquad
@@ -710,7 +726,9 @@ $dt = r^{3/2} d\tau$ they satisfy an autonomous system $w' = F(w)$ on the set of
 (no binary collision), in which $r$ no longer appears. The physical motion is recovered from a
 solution of the reduced system and the value of $Z_1$ at one time through
 $Z_1' = \beta_1 Z_1$: the modulus of $Z_1$ changes by $\exp \int \operatorname{Re} \beta_1$ and
-its argument by $\int b \, d\tau$.
+its argument by $\int b \, d\tau$. The letters $x, y, a, b, c, d$ denote these coordinates only
+where a reduced state is in view; the incoming velocities $a = (a_i)$ and the outcomes
+$b = (b_i)$ keep their meaning.
 
 \begin{definition}[Reduced state and field]\label{def:reduced}
 
@@ -821,12 +839,14 @@ $(u, s) \in X \times Y$ in which the linear part is block diagonal, expanding at
 $\alpha$ on $X$ and contracting at rate at least $\beta$ on $Y$, and the nonlinear part has
 Lipschitz constant $\ell$ on the ball of radius $\rho$, with $4\ell \le \alpha + \beta$,
 $2\ell < \alpha$ and $2 \ell < \beta$. By Lemma~\ref{lem:linear} this applies at $E^+$
-(with $\alpha = v_E$, $\beta = v_E/4$) and at $L^-$.
+(with $\alpha = v_E$, $\beta = v_E/4$) and at $L^-$. In this section, as in
+Lemma~\ref{lem:linear}, $\ell$ is this Lipschitz constant, not the scaled angular momentum of
+Lemma~\ref{lem:ell}.
 
 \begin{theorem}[Invariant graphs]\label{thm:graphs}
 
-For every $L_0 > 0$ and every small $\rho$ there are Lipschitz maps $\Phi : X \to Y$ and
-$\Psi : Y \to X$ with constant at most $L_0$ such that the orbits that stay in the ball for all
+For every $L_* > 0$ and every small $\rho$ there are Lipschitz maps $\Phi : X \to Y$ and
+$\Psi : Y \to X$ with constant at most $L_*$ such that the orbits that stay in the ball for all
 negative times are exactly those through points $(u, \Phi(u))$ (the local unstable manifold),
 and those that stay for all positive times are exactly those through $(\Psi(s), s)$ (the local
 stable manifold). Orbits on the unstable graph decay exponentially as $\tau \to -\infty$,
@@ -849,6 +869,10 @@ Difference quotients of orbits on the graph are bounded in a cone; a compactness
 produces a bounded solution of the variational equation, and uniqueness of such solutions with
 given unstable part identifies the limit.
 \end{proof}
+
+A stable value $s_0 \in Y$ is \emph{admissible} if $|s_0| + \ell\rho/\beta \le \rho$, and an
+unstable value $u_1 \in X$ is \emph{admissible} if $|u_1| + \ell\rho/\alpha \le \rho$, with the
+constants $\alpha, \beta, \ell, \rho$ of the rest point in question.
 
 \begin{theorem}[Passage: the boundary value problem]\label{thm:passage}
 
@@ -888,7 +912,12 @@ unstable orbit on the second. Both improper integrals have exponentially small t
 \section{The beam near the Euler point}\label{ch:beam}
 
 Fix $a_i = \alpha_i e$ with $|e| = 1$, $\alpha_1 + \alpha_2 + \alpha_3 = 0$ and
-$\alpha_1 > \alpha_2 > \alpha_3$.
+$\alpha_1 > \alpha_2 > \alpha_3$. In Sections~\ref{ch:beam} to~\ref{ch:reconstruction} the letters
+$b$, $b_0$ in $(Q_b, P_b)$ denote positions of members of the beam, $d$ denotes the collinear
+offset of Theorem~\ref{thm:sign}, and $x$, $y$ denote the transverse offsets of
+Theorem~\ref{thm:chart}. For a state near $E^+$, the \emph{bending coordinate} $z$ is the complex
+coordinate of its stable part along the bending directions of Lemma~\ref{lem:linear}, and the
+\emph{collinear stable coordinate} is the coordinate along the eigendirection of $\lambda_-$.
 
 \subsection{The family and its collinear member}
 
@@ -920,6 +949,10 @@ A fixed point argument on the past half line, where the bodies separate linearly
 continuation over the compact interval $[0, \Theta]$ with Gronwall estimates for the first and
 second variation.
 \end{proof}
+
+The \emph{reversed member} at a position $b$ is the time reversal of the member $(Q_b, P_b)$,
+with positions $Q_b(t)$ and velocities $-P_b(t)$; its reduced state at time $\Theta$ is the
+reduced state of $(Q_b(\Theta), -P_b(\Theta))$.
 
 \subsection{The longitudinal sign change}
 
@@ -1033,10 +1066,13 @@ Theorem~\ref{thm:bending}. The energy is the limit of the kinetic energy in the 
 \begin{remark}\label{rem:angular}
 The dependence of the direction $n_x$ on $\xi$ is necessary. The angular momentum of a member
 of the family is determined by its offsets at $t = -\infty$, which depend nonlinearly on its
-position at time $0$. For a direction $n_x$ independent of $\xi$ the expansion (3) therefore
+position at time $0$. For a direction $n_x$ independent of $\xi$ the expansion (3) of
+Theorem~\ref{thm:chart} therefore
 contains a term of order $|\xi|\,|x|$. On the faces of the matching box of
-Section~\ref{ch:matching} such a term is of order $\xi_0 e^{-\nu\tau}$, which exceeds the
-window $e^{-\theta\tau}$ allowed for $y$.
+Section~\ref{ch:matching} such a term is of order $\xi_0 e^{-\nu\tau}$, where $\xi_0$ is the
+half-width of the window for $\xi$, $\tau$ is the duration of the passage at $E^+$ and
+$\nu = v_E/4$ is the bending rate; this exceeds the
+window $e^{-\theta\tau}$ allowed for $y$, with the exponent $\theta$ of Theorem~\ref{thm:scheme}.
 \end{remark}
 
 \section{The transit and the two passages}\label{ch:transit}
@@ -1058,7 +1094,8 @@ and let
 \[ \Lambda \kappa = (W_\kappa(\tau_E))_u - B_0\, (W_\kappa(\tau_E))_s \]
 in the coordinates at $E^+$. Then $\Lambda$ is linear, $\Lambda \kappa = 0$ if and only if
 $W_\kappa$ tends to $0$ at both ends, and the kernel of $\Lambda$ has dimension at most $2$. In
-particular there are a unit vector $e$ and a linear functional $\varphi$ of norm at most $1$
+particular there are a unit vector $e$ in the unstable space at $L^-$ (not the direction of the
+beam) and a linear functional $\varphi$ of norm at most $1$
 with $\varphi(\Lambda e) \neq 0$.
 \end{theorem}
 \begin{proof}
@@ -1105,7 +1142,7 @@ the complex bending coordinate $z$ satisfies
    \le \varepsilon\, e^{-\nu \tau} \bigl( |z(0)| + |\ell(0)| \bigr), \qquad \nu = v_E / 4 . \]
 \end{theorem}
 \begin{proof}
-In the physical coordinates $(y, d)$ the bending equations are linear with a forcing whose
+In the reduced coordinates $(y, d)$ of Definition~\ref{def:reduced} the bending equations are linear with a forcing whose
 coefficients vanish at $E^+$ and multiply only $y$, $d$ and $\ell$. The distance to $E^+$ along
 a passage is bounded by two exponentials, one decaying from each end, whose integral is
 bounded independently of $\tau$; Gronwall's inequality for the rescaled coordinate gives the
@@ -1115,7 +1152,7 @@ estimate.
 \begin{lemma}[Angular momentum through the passage]\label{lem:ellsharp}
 
 Along a passage of duration $\tau$ in a box of radius $\rho$ at $E^+$,
-$|\ell(\tau)| = |\ell(0)|\, e^{-(v_E/2)\tau + \theta}$ with $|\theta| \le K \rho$.
+$|\ell(\tau)| = |\ell(0)|\, e^{-(v_E/2)\tau + \vartheta}$ with $|\vartheta| \le K \rho$.
 \end{lemma}
 \begin{proof}
 The exact law $\ell' = -\tfrac12 v \ell$, the value $v = v_E$ at $E^+$, and the bound on the
@@ -1186,7 +1223,7 @@ Let continuous functions of the variables $(\xi, x, y, \tau, \mu, \sigma)$
 satisfy the estimates listed in Theorems~\ref{thm:chart}, \ref{thm:defect}, \ref{thm:bendpass}
 and Lemmas~\ref{lem:neargraph}, \ref{lem:ellsharp}, \ref{lem:energy} in abstract form, with a
 nonzero reference bending amplitude $z_*$ at the entrance, a nonzero coefficient $Z_0$, a decay
-rate $\rho$ of the angular momentum with $\nu < \rho \le 2\nu$, and the smallness condition
+rate $\rho$ of the angular momentum (a rate, not the radius of a box) with $\nu < \rho \le 2\nu$, and the smallness condition
 $\varepsilon (M_z + M_\ell) \le |z_*|/40$ relating the error of the bending estimate to bounds
 for the bending and the angular momentum at the entrance. Then there is $N$ such that for
 every winding number $n \ge N$ the five equations (one of them complex)
@@ -1194,7 +1231,8 @@ every winding number $n \ge N$ the five equations (one of them complex)
    \text{energy}, \quad \text{transversality} \]
 have a common solution with $|\xi| \le \xi_1$ and $|\mu| \le \mu_1$ for prescribed
 $\xi_1, \mu_1 > 0$, with $x$ comparable to $e^{-\nu \tau}$, $|y| \le e^{-\theta \tau_n}$ for
-$\theta = (\nu + \rho)/2$, $\tau$ within a quarter period of $\tau_n = \tau_* + 2\pi n/\omega$
+$\theta = (\nu + \rho)/2$, $\tau$ within a quarter period of $\tau_n = \tau_* + 2\pi n/\omega$,
+where $\tau_* = -\arg(z_*/Z_0)/\omega$,
 and $\sigma$ within a bounded distance of $v_E \tau_n / \sqrt6$.
 \end{theorem}
 \begin{proof}
@@ -1202,7 +1240,8 @@ Theorem~\ref{thm:pm} on a box of normalized unknowns. The signs on the twelve fa
 the leading terms in the table of the introduction; each error term is dominated in the
 following order of choices: the box at $E^+$ (which fixes $\varepsilon$), then the windows for
 $\xi$ and $\mu$, then $N$. The amplitude and the phase of the bending equation are treated by
-writing $x = e^{-\nu\tau} r\, (9 + 7X_1)/8$ and $\tau = \tau_n + \arcsin(X_2/2)/\omega$. On the
+writing $x = e^{-\nu\tau} r\, (9 + 7X_1)/8$ and $\tau = \tau_n + \arcsin(X_2/2)/\omega$, with the
+constant $r = |z_*|/|Z_0|$ and normalized unknowns $X_1, X_2 \in [-1, 1]$. On the
 faces of $y$ the leading term has size $e^{-\theta\tau_n}$, which must dominate the angular
 momentum at the exit, of size $e^{-\rho\tau}$, and the quadratic remainder $x^2 \sim
 e^{-2\nu\tau}$, while $|y|$ itself must be negligible against the bending amplitude
@@ -1256,7 +1295,7 @@ estimate.
 
 \begin{lemma}[The unstable manifold of the Euler point is collinear]\label{lem:collinearWu}
 
-Along every orbit on the local unstable manifold of $E^+$ the coordinate $b$ vanishes.
+Along every orbit on the local unstable manifold of $E^+$ the reduced coordinate $b$ vanishes.
 \end{lemma}
 \begin{proof}
 Complex conjugation of the reduced variables preserves the system, fixes $E^+$ and the
@@ -1267,7 +1306,7 @@ invariant under conjugation.
 
 \begin{theorem}[Rotation of the shadowing orbit]\label{thm:rotation}
 
-Let $I_S(s_L)$ be the integral of $b$ over $[0, \infty)$ along the orbit on the stable graph
+Let $I_S(s_L)$ be the integral of the reduced coordinate $b$ over $[0, \infty)$ along the orbit on the stable graph
 of $L^-$ that starts at $(\Psi_L(s_L), s_L)$. For every $\varepsilon > 0$ there are $\mu_1 > 0$
 and $N$ such that the orbits $Y$ of Theorem~\ref{thm:shadow} with $|\mu| \le \mu_1$ and
 $n \ge N$ satisfy
@@ -1284,6 +1323,9 @@ $q$ up to the closeness of the two orbits. The three angular integrals along $q$
 \end{proof}
 
 \subsection{Entrance and exit in physical coordinates}
+
+In the rest of this section $(q, p)$ denotes a hyperbolic ejection in physical coordinates, not
+the connecting orbit $q$ of Section~\ref{ch:transit}.
 
 \begin{theorem}[Entrance data from an ejection]\label{thm:entrance}
 
@@ -1431,7 +1473,9 @@ equal-mass central configurations are classified by solving the resulting polyno
 
 \subsection{Three lemmas on a half-line}
 
-All functions below are defined on a half-line $(-\infty, \tau_1]$ and differentiable there.
+All functions below are defined on a half-line $(-\infty, \tau_1]$ and differentiable there. In
+Lemma~\ref{lem:band} the letters $a < b$ denote real thresholds and $B$ a function; they are not
+reduced coordinates.
 
 \begin{lemma}[Band lemma]\label{lem:band}
 
@@ -1627,15 +1671,15 @@ Hypothesis~\ref{hyp:computed} implies rotation coverage (Property~\ref{hyp:IV}).
 \end{proposition}
 
 \begin{proof}
-For each interval the formalization proves the remaining analytic inputs of the certificate
-theorem: the bounds on the frames, a Lipschitz bound for the field on the compact set of
+For each interval the formalization proves the analytic statements needed to pass from the
+certificate theorem (Section~\ref{ch:formalverification} and Appendix~\ref{app:formal}) to a chain: the bounds on the frames, a Lipschitz bound for the field on the compact set of
 (C2), and the continuity of the node vector in the parameter, which follows from uniqueness in
 (C3) by a closed-graph argument. The certificate theorem, with the explicit local theory at
 both rest points (radii and Lipschitz constants for $\rho \le 10^{-6}$ in the rational frames),
 gives for each parameter an admissible connecting orbit whose rotation equals the computed angle
-up to the tail bound. The rotation depends continuously on the parameter along the chain, the
+up to the tail bound of (C5). The rotation depends continuously on the parameter along the chain, the
 joins identify the orbits of consecutive intervals by uniqueness of solutions, and the window
-condition fixes the multiple of $2\pi$; so every point of $[A_c, B_c]$ is, up to a fixed multiple
+condition of (C5), that consecutive enclosures span less than $2\pi$, fixes the multiple of $2\pi$; so every point of $[A_c, B_c]$ is, up to a fixed multiple
 of $2\pi$, a limit of admissible rotations. The six ranges and their negatives cover the circle
 modulo $2\pi$.
 \end{proof}
@@ -1994,7 +2038,7 @@ Statement & Lean declaration(s) \\ \hline \endhead
 
 The following is the Lean text of the definitions and of the four main theorems, copied from
 the files \texttt{Statement.lean}, \texttt{DensityTarget.lean}, \texttt{ShadowingSplit.lean},
-\texttt{Final.lean}, \texttt{HndChain.lean}, \texttt{AccumulationFinal.lean},
+\texttt{OpenImage.lean}, \texttt{HndChain.lean}, \texttt{AccumulationFinal.lean},
 \texttt{FullImageSpine.lean} and \texttt{FullImageEqualMasses.lean} with comments
 removed and the proofs omitted; \texttt{Pt} is the Euclidean plane. Whether the formal results
 say what the paper says depends only on these lines and on the definitions they mention.
@@ -2074,8 +2118,8 @@ parameter intervals. Hypothesis~\ref{hyp:computed} asserts that the chain has th
 and properties.
 \begin{enumerate}
 \item[(C1)] For each interval: radii $\rho_1, \rho_2 \le 10^{-6}$ of balls at $L^-$ and $E^+$ in
-fixed rational frames, and slopes of the local manifolds in the ranges for which the local
-theorem is proved; a layout of nodes and segments; node values depending on the parameter; and
+fixed rational frames, and slopes $L_1$, $L_2$ of the local manifolds at $L^-$ and $E^+$ in the ranges for which the local
+theorem (Theorem~\ref{thm:graphs}, in the explicit form of the formalization) is proved; a layout of nodes and segments; node values depending on the parameter; and
 boxes, given by a centre, a first and a second order term in the parameter and a radius, that
 contain the nodes.
 \item[(C2)] For every parameter of the interval: the segments are solutions of the reduced field
@@ -2159,10 +2203,11 @@ the boxes that are quadratic in the parameter and with the enclosures of the rat
 all pass. Each range is traversed in one linear order, and along one of the two stored families
 of a paired range this order is the reverse of the stored one. There the join in the order of
 the chain follows from the checked one: by uniqueness in (C3) the node vectors of the two
-intervals at the corresponding parameters coincide, and each lies in its own boxes.
+intervals at the corresponding parameters coincide, and each lies in its own boxes
+(\nolinkurl{FinalInterval.exists_reducedJoin_reverse}, a theorem of the formalization).
 The end rows of the program use the slope bounds of (C1); these lie in the range of the local
 theorem, so the local manifolds are graphs with these slopes, and they agree with the formal
-parametrizations on the base points used.
+parametrizations on the base points used (\texttt{graphL\_unique}, \texttt{graphE\_unique}).
 The flow from every point of the full box of the first node of each segment (C3), and not only
 from the points of the parameterized family, is certified by a separate validated replay of all
 $407{,}682$ pairs of an interval and a segment, starting from the full boxes
@@ -2210,7 +2255,7 @@ vector field, together with the Taylor coefficients the program encloses and the
 (the linearized equations); the chart maps and their inverses; the energy functions and the
 phase function; the angle integrands; and the frames, rest points and constants entering the end
 rows. On each segment that enters Levi-Civita coordinates the program's inverse chart selects the
-square root with $\operatorname{Re}(\xi \bar g) > 0$ for a stored reference value $g$; this sign
+square root $\xi$ with $\operatorname{Re}(\xi \bar g) > 0$ for a stored reference value $g$; this sign
 is checked on all $1{,}278$ entering nodes, with $\operatorname{Re}(\xi \bar g)/|g|^2 \ge 0.9958$.
 
 \emph{Transversality.} Transversality of the formal orbit (the field \texttt{hnd} of \texttt{FinalInterval}) states that the linearized equation along the formal
@@ -2224,19 +2269,19 @@ $c_0 = 0$, and let $\delta X_i$ be the chart image at node $i$ of $w(t_i) + c_i 
 is the reduced field, with $c_{i+1} = c_i + dD_i(\delta X_i)$ on Levi-Civita segments and
 $c_{i+1} = c_i$ otherwise. On the energy level the regularized flow over the duration $T$ is the
 reduced flow over the duration $D$; differentiating this identity in directions tangent to the
-level, to which $w$ and $f$ belong, and using $D\Phi^D f = f \circ \Phi^D$, shows that the
+level, to which $w$ and $f$ belong, and using $D\Phi^D f = f \circ \Phi^D$ for the reduced flow $\Phi^D$ over the time $D$, shows that the
 $\delta X_i$ satisfy the segment rows. The energy rows hold because $d\mathcal{G}(w) = 0$ and $d\mathcal{G}(f) = 0$.
-At $L^-$, where $c_0 = 0$, a vector with $\|s\| \le L_1 \|u\|$ satisfies $s = A u$ with
+At $L^-$, where $c_0 = 0$, a vector with $\|s\| \le L_1 \|u\|$, for the slope $L_1$ of (C1), satisfies $s = A u$ with
 $|A_{jk}| \le L_1$, and the program's end rows enclose all such matrices, since its slope bound is
 at least $L_1$; at $E^+$ the cone condition is assumed for every multiple of $f$, in particular for
-$c_N f$. The phase and family rows are $\Lambda_1, \Lambda_2$, defined as these rows applied to
+$c_N f$, where $N$ is the index of the last node. The phase and family rows are $\Lambda_1, \Lambda_2$, defined as these rows applied to
 $\delta X_{\mathrm{mid}}$, which is linear in $w$. The exact Jacobian lies in the program's
 enclosure, all of whose matrices are nonsingular, so $\delta X = 0$; hence $w(0) = \delta X_0 = 0$
 and $w = 0$ by uniqueness of solutions of the linearized equation. The transport of a variation across a regularized segment with the clock correction is
 \texttt{HndLCSegment.lcTransport}, which differentiates the chart identity off the energy level along a variation. For this item the computation supplies the interval enclosure of the Jacobian, which contains these exact rows, as for the other computed fields.
 
-These fields imply the remaining hypotheses of the certificate theorem, namely
-the frame constants, the Lipschitz bound on the compact set, the continuity of the node vector
+From these fields the formalization proves what the passage from the certificate theorem to a
+chain requires, namely the frame constants, the Lipschitz bound on the compact set, the continuity of the node vector
 in the parameter, and the equality of the orbits of consecutive intervals at each join.
 
 \section*{Use of AI tools}

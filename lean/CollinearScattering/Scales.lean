@@ -4,7 +4,7 @@ Scales of the two-passage construction as powers of one large number `N`:
 This file has the elementary tools for monomial inequalities and the first two stages
 "for all large `N`".
 -/
-import CollinearScattering.Stage5
+import CollinearScattering.TwoPassageOutcome
 
 open Filter Topology Set
 

@@ -285,5 +285,8 @@ open CollinearScattering
 #print axioms CollinearScattering.HndLCSegment.lcTransport
 #print axioms CollinearScattering.FinalCertificate.collinearDensityEqualMasses_of_shoot
 
+-- A reduced join read in the reverse direction
+#print axioms CollinearScattering.FinalCertificate.FinalInterval.exists_reducedJoin_reverse
+
 -- The full energy sphere for three equal masses, from the same computed hypotheses
 #print axioms CollinearScattering.FullImage.collinearFullImageEqualMasses

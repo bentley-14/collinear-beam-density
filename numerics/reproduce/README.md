@@ -59,7 +59,8 @@ rows `hrow₁ hrow₂` are equalities with the graphs `PhiL`, `PsiE`. The slopes
 theorem holds (`compare_ends.py`, item 6), so the local manifold is a graph of slope L, and it agrees with `PhiL`,
 `PsiE` on the admissible base points (`graphL_unique`, `graphE_unique`).
 
-The six ranges come from ten chains: `a_plus` (intervals 1 to 129 of 132; range 0), the pairs `a_minus`+`a_bridge`,
+The six ranges come from ten chains: `a_plus` (129 intervals; range 0, which overlaps range 1 by 0.0066; the stored
+family has three further intervals that the chain does not use), the pairs `a_minus`+`a_bridge`,
 `f0_up`+`f0_dn`, `f1_up`+`f1_dn`, `f2_up`+`f2_dn` (ranges 1 to 4; the two chains of a pair leave the same first
 interval in opposite directions and are joined by `combine_chains.py`), and `f3u` (range 5). 1278 = the sum of the ten
 chain lengths as used (the four shared first intervals counted twice).
@@ -140,9 +141,11 @@ count). With `--quick` the join records differ from the stored ones in the field
 output directory holds no RATIONAL_FRAMES enclosures. The smoke test compares the line of interval 1 with
 `runs/a_bridge.rat_verify.out`.
 
-The 41 intervals whose contraction ratio in step 1 exceeds 0.98 have a second certificate at a finer subdivision:
-`margin_recheck.py`, stored in `runs/margin_recheck_m128.{out,json}` ("ALL PASS: 41 of 41 pass at m = 128; largest
-ratio 0.9778323352"). It is not part of `reproduce.sh`.
+Every interval passes the Krawczyk test with contraction ratio at most 0.98. For 1237 intervals this is the ratio of
+step 1 (m = 64). For the other 41 the certificate is the test at a finer subdivision, `margin_recheck.py`, stored in
+`runs/margin_recheck_m128.{out,json}` ("ALL PASS: 41 of 41 pass at m = 128; largest ratio 0.9778323352"); in step 1
+these 41 pass with ratios between 0.98 and 0.99989. A pass at either setting certifies the same statement.
+`margin_recheck.py` is not part of `reproduce.sh`.
 
 ## 5. Runtime and hardware
 

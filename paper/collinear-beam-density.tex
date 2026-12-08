@@ -2,11 +2,21 @@
 
 \usepackage[margin=1.15in]{geometry}
 \usepackage{amssymb, mathtools}
+\usepackage{array}
 \usepackage{longtable}
 \usepackage{newunicodechar}
 \newunicodechar{Δ}{\ensuremath{\Delta}}
 \newunicodechar{δ}{\ensuremath{\delta}}
 \newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{γ}{\ensuremath{\gamma}}
+\newunicodechar{₁}{\ensuremath{{}_1}}
+\newunicodechar{₂}{\ensuremath{{}_2}}
+\newunicodechar{⁻}{\ensuremath{{}^{-}}}
+\newunicodechar{¹}{\ensuremath{{}^{1}}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{ψ}{\ensuremath{\psi}}
+\newunicodechar{∨}{\ensuremath{\vee}}
 \newunicodechar{μ}{\ensuremath{\mu}}
 \newunicodechar{‖}{\ensuremath{\|}}
 \newunicodechar{•}{\ensuremath{\bullet}}
@@ -178,8 +188,8 @@ Theorem~\ref{thmB} and has the same two parts. The implication from
 Hypothesis~\ref{hyp:computed} to the statement is checked by the Lean kernel, and the formal
 theorem is exactly this implication. Hypothesis~\ref{hyp:computed} is verified by the same
 interval computation; Theorem~\ref{thmD} uses no further computed input. Section~\ref{ch:full}
-gives the proof of the implication in outline, and the complete argument is the formal one
-(Appendix~\ref{app:formal}).
+gives the proof of the implication, and Appendix~\ref{app:formal} names the formal counterpart
+of each step.
 
 Theorem~\ref{thm:accumulation} gives the shadowing statement of Theorem~\ref{thmC}. Continuity of the outgoing
 velocity at a hyperbolic ejection then places the corresponding rotated outcome in the closure
@@ -1639,7 +1649,9 @@ transversality.
 \begin{table}[ht]
 \small
 \caption{Angular coverage by the six chains. The ranges $[A_c, B_c]$ in radians are the exact
-constants of the formalization (the computed ranges moved inward by $10^{-6}$); the degrees are
+constants of the formalization: six-decimal numbers obtained from the computed end bounds by
+moving them inward by $10^{-6}$ and rounding, which leaves a margin of at least $5 \cdot 10^{-7}$
+inside the computed ranges; the degrees are
 rounded and only indicative. Interval counts refer to the indicated ranges.}
 \label{tab:ranges}
 \begin{tabular}{cllr}
@@ -1690,13 +1702,13 @@ Propositions~\ref{prop:coverage} and~\ref{prop:computed} supply the two coverage
 
 \section{The full energy sphere for three equal masses}\label{ch:full}
 
-This section describes the proof that Hypothesis~\ref{hyp:computed} implies
-Theorem~\ref{thmD}. Throughout, $G = 1$ and the masses are $1$. The density argument shows that
-the outcome of a Lagrange ejection at an admissible rotation is a limit of outcomes of the beam.
-To attain an outcome we prescribe it in the matching equations. This is possible at an ejection
-at which the outcome depends on the ejection with invertible derivative
-(Proposition~\ref{prop:matching}), and every outcome has such an ejection
-(Propositions~\ref{prop:good} and~\ref{prop:regular}).
+This section proves that Hypothesis~\ref{hyp:computed} implies Theorem~\ref{thmD}. Throughout,
+$G = 1$ and the masses are $1$. The density argument shows that the outcome of a Lagrange
+ejection at an admissible rotation is a limit of outcomes of the beam. To attain an outcome we
+prescribe it in the matching equations. This is possible at an ejection at which the outcome
+depends on the ejection with invertible derivative (Proposition~\ref{prop:matching}), and every
+outcome has such an ejection (Propositions~\ref{prop:good} and~\ref{prop:regular}). The formal
+counterpart of each statement is named in Appendix~\ref{app:formal}.
 
 \subsection{Good ejections}
 
@@ -1713,53 +1725,91 @@ or of the mirror image of $L_0$.
 
 \begin{proof}
 The proof of Theorem~1.1 of \cite{MadernaVenturelli} gives more than the statement: the motion
-from $x_0 = 0$ with asymptotic velocities $b$ minimizes the action of the Lagrangian plus the
-energy constant on every interval $[0, T]$ among curves with the same endpoints and any
-duration. The formal proof \cite{LeanEvalMV} constructs the motion as such a minimizer, and the
-formalization retains this property. Let $x$ be this motion.
+from $x_0 = 0$ with asymptotic velocities $b$ minimizes the action
+$\int_0^T \bigl(\tfrac12 |\dot x|^2 + U(x) + h\bigr)\,dt$, with $U = \sum_{i<j} |x_i - x_j|^{-1}$
+and $h$ the energy, on every interval $[0, T]$ among curves with the same endpoints and any
+duration. The formal proof \cite{LeanEvalMV} constructs the motion as such a minimizer. Its
+statement records only the asymptotics, and the formalization obtains the minimizing property
+from an adapted copy of the module of \cite{LeanEvalMV} that constructs the motion
+(\texttt{MinimizingHyperbolicRay.lean}, Appendix~\ref{app:formal}). Let $x$ be this motion. Its
+centre of mass moves with constant velocity, equal to the mean of $b$, which is zero, and it is
+at the origin at the collision; so it is at the origin at all times.
 
 \emph{Zero angular momentum.} The angular momentum $c$ is constant. Rotate $x(t)$ by the angle
 $\varepsilon\theta(t)$, where $\theta = 1$ near the collision and $\theta = 0$ after a fixed
-time. The rotated curve has the same endpoints, the potential is unchanged and the kinetic
-energy changes by $\varepsilon\dot\theta c + O(\varepsilon^2)$. Minimality gives
-$0 \le -\varepsilon c + O(\varepsilon^2)$ for both signs of $\varepsilon$, so $c = 0$.
+time. The rotated curve has the same endpoints, since the collision is fixed by rotations, the
+potential is unchanged, and the kinetic energy changes by
+$\varepsilon\dot\theta c + O(\varepsilon^2)$. The action therefore changes by
+$-\varepsilon c + O(\varepsilon^2)$, and minimality gives $0 \le -\varepsilon c + O(\varepsilon^2)$
+for both signs of $\varepsilon$, so $c = 0$.
 
-\emph{No isolated collinear instant.} If the configuration lies on a line $\ell$ at a time
-$t_0 > 0$, reflect the arc on $[0, t_0]$ in $\ell$. The reflection fixes the total collision and
-the configuration at $t_0$ and preserves the action, so the spliced curve is again a minimizer
-and is therefore differentiable at $t_0$. Hence the velocities at $t_0$ lie on $\ell$, and by
-uniqueness of solutions the whole motion lies on $\ell$.
+\emph{No isolated collinear instant.} If the configuration lies on a line $\ell$ through the
+origin at a time $t_0 > 0$, reflect the arc on $[0, t_0]$ in $\ell$. The reflection fixes the
+total collision and the configuration at $t_0$ and preserves the action, so the spliced curve is
+again a minimizer on $[0, T]$ for $T > t_0$. A minimizer without collisions on $(0, T)$ is a
+solution there and is therefore differentiable at $t_0$. Hence the velocities at $t_0$ are fixed
+by the reflection, that is, they lie on $\ell$, and by uniqueness of solutions the whole motion
+lies on $\ell$.
 
-\emph{The motion does not lie on a line.} If it did, its limiting shape would be an Euler
-configuration by Theorem~\ref{thm:clustering}. Let $w = (1, -2, 1)$, with $-2$ on the middle
-body, and let $n$ be a unit normal to the line. For $\beta$ with compact support in $(0, 1)$ the
-competitor $x + \varepsilon\beta(t)\,(w_i n)_i$ has action at most that of $x$ plus
-$3\varepsilon^2 \int (\dot\beta^2 - k(t)\beta^2)\,dt + O(\varepsilon^4)$, where
-$k = \sum_{i<j} (w_i - w_j)^2 / (6\,|x_i - x_j|^3)$. The collision asymptotics at the Euler
-configuration give $\liminf_{t \to 0^+} t^2 k(t) \ge 8/15$. Since $8/15$ exceeds the Hardy constant
-$1/4$, some $\beta$ supported near $0$ makes the integral negative, which contradicts
-minimality.
+\emph{The motion does not lie on a line.} Suppose it did. Its limiting shape at the collision
+would be an Euler configuration by Theorem~\ref{thm:clustering}. Let $w = (1, -2, 1)$, with $-2$
+on the middle body, and let $n$ be a unit normal to the line. For $\beta$ with compact support
+in $(0, 1)$ consider the competitor $x + \varepsilon\beta(t)\,(w_i n)_i$, which has the same
+endpoints and centre of mass. Its kinetic term exceeds that of $x$ by
+$\tfrac12 \varepsilon^2 \dot\beta^2 \sum_i w_i^2 = 3\varepsilon^2\dot\beta^2$, since the
+displacement is normal to the velocities. The distance of the pair $i, j$ becomes
+$\bigl(d_{ij}^2 + \varepsilon^2\beta^2 (w_i - w_j)^2\bigr)^{1/2}$ with $d_{ij} = |x_i - x_j|$, so
+the potential changes by
+$-\tfrac12 \varepsilon^2\beta^2 \sum_{i<j} (w_i - w_j)^2 d_{ij}^{-3} + O(\varepsilon^4)$. The
+action of the competitor is thus that of $x$ plus
+\[
+  3\varepsilon^2 \int \bigl(\dot\beta^2 - k(t)\beta^2\bigr)\,dt + O(\varepsilon^4),
+  \qquad k = \sum_{i<j} \frac{(w_i - w_j)^2}{6\, d_{ij}^3} .
+\]
+The two pairs that contain the middle body have $(w_i - w_j)^2 = 9$ and the outer pair has
+$0$. At the Euler configuration of equal masses the neighbouring distances are equal, say to
+$d$, and $k = 3/d^3$. An outer body of the homothetic Euler collision satisfies
+$\ddot d = -\tfrac54 d^{-2}$, whose collision solution is $d^3 = \tfrac{45}{8} t^2$. For the
+homothetic solution $t^2 k(t) = 3 \cdot \tfrac{8}{45} = \tfrac{8}{15}$, and the collision
+asymptotics at the Euler configuration give $\liminf_{t \to 0^+} t^2 k(t) \ge \tfrac{8}{15}$
+for the motion. By Hardy's
+inequality the constant $\tfrac14$ in $\int \dot\beta^2 \ge \tfrac14 \int \beta^2 / t^2$ is
+optimal, and $\tfrac{8}{15} > \tfrac14$, so some $\beta$ supported near $0$ makes the integral
+negative. For small $\varepsilon$ this contradicts minimality.
 
-\emph{The limiting shape.} The motion is therefore never collinear for $t > 0$. As in the proof
-of Proposition~\ref{prop:coverage}, its configuration converges to a central configuration, and
-an Euler limit would force a collinear motion. The limit is a rotation of $L_0$ or of its mirror
-image. This step does not use the outcome $b$, which may be collinear.
+\emph{The limiting shape.} The motion is therefore never collinear for $t > 0$, and it is good.
+As in the proof of Proposition~\ref{prop:coverage}, its configuration converges, rotation
+included, to a central configuration, and an Euler limit would force a collinear motion. The
+limit is a rotation of $L_0$ or of its mirror image. This step does not use the outcome $b$,
+which may be collinear.
 \end{proof}
 
 \subsection{Regular ejections}
 
-By Sections~\ref{ch:local} and~\ref{ch:reconstruction}, in reversed time the ejections with limiting configuration a rotation
-of $L_0$ enter a box at the Lagrange rest point $L^-$ along its stable graph. Normalize the
-first Jacobi vector to have length $1$ at the entrance. The ejections are then parametrized by
-the stable coordinate $s \in \mathbb{R}^3$ of the entrance point and the angle $\chi$ of the
-first Jacobi vector. We call them the \emph{members} of the family and write
-$\operatorname{Out}(s, \chi)$ for the outcome. The parameters and the centred velocity triples
-both form spaces of dimension four.
+By Sections~\ref{ch:local} and~\ref{ch:reconstruction}, in reversed time the ejections with
+limiting configuration a rotation of $L_0$ enter a box at the Lagrange rest point $L^-$ along
+its stable graph: at the entrance the reduced state is $(\Psi_L(s), s)$ in the coordinates of
+the box, with $s \in \mathbb{R}^3$ the stable coordinate. The reduced state does not record the
+size or the rotation of the configuration. We fix them by requiring that at the entrance the
+first Jacobi vector be $e^{i\chi}$, of length $1$. A hyperbolic ejection with collision at time
+$0$ that has reduced state $(\Psi_L(s), s)$ and first Jacobi vector $e^{i\chi}$ at some time
+$t_s > 0$ is the \emph{member} $(s, \chi)$ of the family; by uniqueness of solutions there is at
+most one. We write $X(s, \chi)$ for its state at the time $t_s$, the \emph{entrance state}, and
+$\operatorname{Out}(s, \chi)$ for its outcome. A rotation of a member is a member, and
+\begin{equation}\label{eq:outrot}
+  \operatorname{Out}(s, \chi + \alpha) = R_\alpha \operatorname{Out}(s, \chi)
+\end{equation}
+for the rotation $R_\alpha$ by the angle $\alpha$. The parameters $(s, \chi)$ and the centred
+velocity triples both form spaces of dimension four. The energy is not fixed in the family:
+moving $s$ along its reduced orbit rescales the ejection.
 
 \begin{definition}\label{def:regular}
 A member $(s, \chi)$ is \emph{regular} if $\operatorname{Out}$ is differentiable at $(s, \chi)$
 with injective derivative.
 \end{definition}
+
+Only the derivative at one point enters; no continuity of the derivative is used anywhere in
+this section.
 
 \begin{lemma}[Small members]\label{lem:small}
 Let $(q, p)$ be a hyperbolic ejection with limiting configuration a rotation of $L_0$ and
@@ -1770,9 +1820,18 @@ Its outcome is $\mu^{-1} b$.
 \end{lemma}
 
 \begin{proof}
-Follow the reduced orbit for a longer time before the entrance. The stable coordinate decays
-exponentially along the stable graph, and the similarity restores the normalization of the
-first Jacobi vector.
+In reversed time the reduced orbit of the ejection converges to $L^-$, so from some time on it
+lies in the box, on the stable graph (Theorem~\ref{thm:entrance}). Let $(\Psi_L(s_0), s_0)$ be
+its point at one such time. The box estimate of Section~\ref{ch:local} gives
+$|s(\sigma)| \le C e^{-c\sigma} |s_0|$ for the stable coordinate after a further reduced time
+$\sigma$, and the later point is again on the stable graph, by the uniqueness clause of
+Theorem~\ref{thm:graphs} applied to the shifted orbit. Choose $\sigma$ with
+$C e^{-c\sigma}|s_0| < \varepsilon$. The reduced time is a continuous increasing function of the
+physical time, so this point of the reduced orbit is attained at a physical time $t_1 > 0$. The
+similarity with parameter $\mu$ maps ejections to ejections, leaves the reduced orbit unchanged,
+multiplies the first Jacobi vector by $\mu^2$ and the outgoing velocities by $\mu^{-1}$. With
+$\mu^{-2}$ the length of the first Jacobi vector at $t_1$ and $\chi$ its argument, the similar
+ejection is the member $(s(\sigma), \chi)$.
 \end{proof}
 
 \begin{proposition}[Kernel]\label{prop:kernel}
@@ -1784,102 +1843,335 @@ $t \to \infty$. Then $J = 0$.
 
 \begin{proof}
 In mass-orthonormal Jacobi coordinates the configuration is a real $2 \times 2$ matrix $X$, and
-each pair displacement is $Xc$ for a constant vector $c$. With weights $k_c > 0$,
+each pair displacement is $Xc$ for a constant vector $c$. With weights $k_c > 0$ and
+$U(X) = \sum_c k_c / |Xc|$,
 \[
-  \ddot X = XA, \qquad A = -\sum_c k_c\, \frac{c\,c^{\mathsf T}}{|Xc|^3}.
+  \ddot X = \nabla U(X) = XA, \qquad A = -\sum_c k_c\, \frac{c\,c^{\mathsf T}}{|Xc|^3}.
 \]
-Here $U(X) = \sum_c k_c / |Xc|$, so that $\ddot X = \nabla U(X)$.
-The matrix $X$ is invertible because the configuration is not collinear, and zero angular
-momentum states that $S = X^{-1}\dot X$ is symmetric. It satisfies the Riccati equation
-$\dot S + S^2 = A$. For every matrix function $H$ with compact support in $(0, \infty)$ this
-gives the factorization of the index form
+The matrix $X$ is invertible for $t > 0$ because the configuration is not collinear. Zero
+angular momentum states that $\dot X X^{\mathsf T}$ is symmetric, which is equivalent to the
+symmetry of $S = X^{-1}\dot X$. Differentiating, $\dot S = X^{-1}\ddot X - S^2 = A - S^2$, the
+Riccati equation. Let $H$ be a Lipschitz matrix function with compact support in $(0, \infty)$.
+Expanding $|\dot H - HS|^2$, integrating the cross term by parts with the symmetry of $S$, and
+substituting $\dot S + S^2 = A$ gives
+$\int |\dot H - HS|^2 = \int \bigl(|\dot H|^2 + \operatorname{tr}(H A H^{\mathsf T})\bigr)$.
+Since $D^2U(X)[H, H] = \operatorname{tr}(H A H^{\mathsf T})
++ 3\sum_c k_c ((Xc)\cdot(Hc))^2 / |Xc|^5$, this is the factorization of the index form
 \[
   \int \bigl( |\dot H|^2 + D^2U(X)[H, H] \bigr)\,dt
   = \int \Bigl( |\dot H - HS|^2 + 3 \sum_c k_c\, \frac{((Xc)\cdot(Hc))^2}{|Xc|^5} \Bigr)\,dt .
 \]
-For $H = \eta J$ with a cutoff $\eta$, the Jacobi equation gives that the left side equals
-$\int \dot\eta^2 |J|^2\,dt$. Since the outgoing velocities are distinct, $D^2U(X) = O(t^{-3})$,
-and the hypotheses give $|J(t)| = O(1 + \log t)$ at infinity. For $\eta$ rising on
-$[\varepsilon, 2\varepsilon]$ and falling on $[T, 2T]$ the integral is
-$O(\varepsilon^{1/3}) + O((1 + \log T)^2 / T)$. Both nonnegative terms on the right therefore
-vanish identically: $\dot J = JS$ and $(Xc) \cdot (Jc) = 0$ for the three pairs. The first
-equation gives $J = KX$ with $K$ constant. By the second, the quadratic form of $K$ vanishes on
-the three sides of a nondegenerate triangle, so $K$ is skew. Finally $\dot J \to 0$ gives
-$KB = 0$ for the limiting velocity matrix $B \neq 0$, and a nonzero skew $2 \times 2$ matrix has
-trivial kernel. Hence $K = 0$.
+Now let $H = \eta J$ with a piecewise linear cutoff $\eta$. The Jacobi equation
+$\ddot J = D^2U(X) J$ and an integration by parts give that the left side equals
+$\int \dot\eta^2 |J|^2\,dt$. Since the outgoing velocities are distinct, the separations grow
+linearly and $D^2U(X) = O(t^{-3})$; with $\dot J \to 0$ the Jacobi equation gives
+$|J(t)| = O(1 + \log t)$ at infinity. Take $\eta$ rising linearly on
+$[\varepsilon, 2\varepsilon]$, equal to $1$ on $[2\varepsilon, T]$ and falling linearly on
+$[T, 2T]$. Then $\int \dot\eta^2 |J|^2 = O(\varepsilon^{-2} \cdot \varepsilon \cdot
+\varepsilon^{4/3}) + O(T^{-2} \cdot T \cdot (1 + \log T)^2)$, which tends to $0$ as
+$\varepsilon \to 0$ and $T \to \infty$. On $[2\varepsilon, T]$ the integrand on the right is
+that of $J$ itself, and it is nonnegative, so both of its terms vanish identically on
+$(0, \infty)$: $\dot J = JS$ and $(Xc) \cdot (Jc) = 0$ for the three pairs. The first equation
+gives $\frac{d}{dt}(J X^{-1}) = 0$, so $J = KX$ with $K$ constant. By the second, the quadratic
+form of $K$ vanishes on the three sides of a nondegenerate triangle; two of the sides are
+independent and the third is their difference, so the symmetric part of $K$ is zero and $K$ is
+skew. Finally $\dot J = K \dot X \to KB$, where $B$ is the limiting velocity matrix, which is
+not zero because the outgoing velocities are distinct. Thus $KB = 0$, and a nonzero skew
+$2 \times 2$ matrix is invertible. Hence $K = 0$ and $J = 0$.
 \end{proof}
 
 \begin{proposition}[Good ejections are regular]\label{prop:regular}
-A member $(s, \chi)$ with $|s|$ small that is a good ejection with pairwise distinct outgoing
-velocities is regular.
+There is $\varepsilon_0 > 0$ such that every member $(s, \chi)$ with $|s| < \varepsilon_0$,
+strictly inside the box, that is a good ejection with pairwise distinct outgoing velocities is
+regular.
 \end{proposition}
 
 \begin{proof}
-The outcome map is differentiable at the member: the flow is differentiable in the entrance
-state, and the outgoing velocities are differentiable in the state at a positive time. Let $v$
-be in the kernel of the derivative. Measure time from the collision for every member. The
-difference quotients of the members in the direction $v$ converge to a solution $J$ of the
-linearized equation, equal to the variation of the entrance state transported by the linearized
-flow, minus the multiple of the velocity field that accounts for the change of the entrance
-time. The time from collision to a point of the reduced orbit is comparable to the $3/2$ power
-of the size, with relative derivative bounded in the parameters, which gives
-$|J(t)| \le C t^{2/3}$. The derivative of the outcome in the direction $v$ is the limit of
-$\dot J$, so $\dot J \to 0$. By Proposition~\ref{prop:kernel}, $J = 0$. The variation of the
-entrance state is then a multiple of the velocity field. The entrance states of the family form
-a section transverse to the flow, on which the parameters are coordinates, so $v = 0$.
+Let $\nu$ denote the rate of change of the length of the first Jacobi vector along the
+motion, at the entrance. In the reduced variables it is a coordinate of the entrance point, it
+equals $-\sqrt6$ at $L^-$, and it is continuous, so it does not vanish for $|s| < \varepsilon_0$.
+Fix such a member $(s_0, \chi_0)$, with entrance time $t_s$, and write $f$ for the vector field
+of Newton's equation.
+
+\emph{Differentiability.} The entrance state $X(s, \chi)$ is obtained from the reduced point
+$(\Psi_L(s), s)$, the size $1$ and the angle $\chi$ by an explicit smooth map, and $\Psi_L$ is
+differentiable at $s_0$ by Theorem~\ref{thm:graphdiff}; hence $X$ is differentiable at
+$(s_0, \chi_0)$. Its derivative is injective, because the reduced point and the angle are
+coordinates of the state. Near a state whose forward motion is hyperbolic with distinct outgoing
+velocities, the forward motions are hyperbolic, and the outgoing velocity $V(x)$ of the motion
+through $x$ is a differentiable function of $x$: it equals the velocity at time $t$ plus the
+integral of the accelerations over $[t, \infty)$, and this integral and its derivative in $x$
+are $O(1/t)$ uniformly near the state, because the separations grow linearly. Thus
+$\operatorname{Out} = V \circ X$ is differentiable at $(s_0, \chi_0)$, and the derivative of $V$
+at a state is the limit of the velocity part of the linearized flow. The function $V$ is
+constant along motions, so $DV(x) f(x) = 0$.
+
+\emph{The field of a kernel vector.} Let $v$ be in the kernel of the derivative of
+$\operatorname{Out}$, put $V_0 = DX(s_0, \chi_0)\, v$, and let $W$ be the solution of the
+linearized equation along the member with $W(t_s) = V_0$. Take $h_n \to 0$. For large $n$ the
+points $(s_0, \chi_0) + h_n v$ are parameters of members, since their forward motions are
+hyperbolic by the previous step; let $t_{s,n}$ be their entrance times, measured like $t_s$
+from the collision. The estimate~\eqref{eq:timeest} below gives
+$|t_{s,n} - t_s| \le C |h_n|$, so along a subsequence $(t_{s,n} - t_s)/h_n \to c$. Member $n$
+at the time $t$ is the image of its entrance state under the flow over $t - t_{s,n}$. Hence the
+difference quotients, at equal times from the collision, of the states of the members converge
+at every $t > 0$ to
+\[
+  K(t) = W(t) - c\, f(x(t)),
+\]
+where $x$ is the state of the member $(s_0, \chi_0)$. Both terms solve the linearized equation,
+so the position part $J$ of $K$ is a solution of the linearized Newton equation along $q$. All
+members have centre of mass at the origin, hence so does $J$.
+
+\emph{The bound at the collision.} Parametrize each member near the collision by the reduced
+time $\tau \ge 0$ measured from the entrance along the stable graph. Its positions are
+$r\, R_\vartheta\, P$, where the normalized configuration $P$ is a function of the reduced
+point, and the logarithm of the size $r$ and the angle $\vartheta$ are their values at the
+entrance plus integrals over $[0, \tau]$ of functions of the reduced point (Lemma~\ref{lem:reconstruct}). Two orbits on the stable graph with initial stable coordinates $s, s'$
+stay within $C e^{-c\tau}|s - s'|$ of each other (Section~\ref{ch:local}). Hence at equal reduced
+time the normalized configurations, the angles and the logarithms of the sizes of two members with parameters
+$z, z'$ differ by at most $C|z - z'|$, uniformly in $\tau$, and their positions differ by at
+most $C r |z - z'|$. The time to the collision is $\int_\tau^\infty r^{3/2}\, d\tau'$, so at
+equal reduced time the times to collision of the two members satisfy
+\begin{equation}\label{eq:timeest}
+  |t - t'| \le C\, t\, |z - z'| ;
+\end{equation}
+at $\tau = 0$ this is the bound on the entrance times used above. The velocities are of order
+$r^{-1/2}$ and $t$ is comparable to $r^{3/2}$, so passing from equal reduced time to equal
+physical time changes the positions by at most $C r^{-1/2}\, t\, |z - z'| \le C r |z - z'|$. At
+equal physical time $t$ the positions therefore differ by at most $C r |z - z'| \le
+C t^{2/3} |z - z'|$, with $C$ independent of $n$. In the limit, $|J(t)| \le C t^{2/3}$.
+
+\emph{The limit at infinity.} For $u \ge 0$, $K(t_s + u)$ is the image of $K(t_s)$ under the
+linearized flow, so its velocity part converges to
+$DV\bigl(K(t_s)\bigr) = DV(V_0) - c\, DV(f) = 0$: the first term is the derivative of
+$\operatorname{Out}$ applied to $v$, and the second vanishes because $V$ is constant along
+motions. Thus $\dot J \to 0$.
+
+\emph{Conclusion.} By Proposition~\ref{prop:kernel}, $J = 0$ for all $t > 0$, so $K = 0$ and
+$V_0 = c\, f(X(s_0, \chi_0))$. The length of the first Jacobi vector equals $1$ at every
+entrance state, so its derivative in the direction $V_0$ is zero, while its derivative in the
+direction $f$ is $\nu \neq 0$. Hence $c = 0$, then $V_0 = 0$, and $v = 0$ by the
+injectivity of $DX$.
 \end{proof}
 
 \subsection{Matching at a regular ejection}
 
+For a centred velocity triple $u$ with $u_2 \neq u_1$ let $D_1(u) = u_2 - u_1$ and
+$D_2(u) = u_3 - u_1$ as complex numbers, and let
+$\operatorname{sh}(u) = D_2(u)/D_1(u)$ be its \emph{shape}. The shape is invariant under
+rotations and positive scalings. Two points of one energy sphere with the same shape and the
+same argument of $D_1$ are equal: they differ by a positive scaling, which the energy fixes.
+
+\begin{lemma}[Cover with a margin]\label{lem:margin}
+With $\delta_0 = 10^{-3}$, for every real $x$ there are a range $c$ and an integer $k$ such that
+$x + 2\pi k$ or $-x + 2\pi k$ lies in $[A_c + \delta_0,\ B_c - \delta_0]$.
+\end{lemma}
+
+\begin{proof}
+Consecutive ranges of Table~\ref{tab:ranges} overlap, as do range~0 and its negative, the
+negative of range~4 and range~5, and range~5 and its negative shifted by $2\pi$. The smallest
+overlap is $3.118962 - 3.116630 = 0.002332 > 2\delta_0$.
+\end{proof}
+
+\begin{lemma}[Windows]\label{lem:window}
+Assume Hypothesis~\ref{hyp:computed}. For every range $c$ and every pair of boxes at $L^-$ and
+$E^+$ there are an interval $[\theta_0, \theta_1]$, an integer $N$ and a family of admissible
+connecting orbits $q_\theta$, $\theta \in [\theta_0, \theta_1]$, that depends continuously on
+$\theta$ together with its entrance points into the two boxes and its transversality data, such
+that the rotation $\Delta(\theta)$ is continuous and $[A_c, B_c] + 2\pi N$ lies between
+$\Delta(\theta_0)$ and $\Delta(\theta_1)$. The mirror images of these orbits form a family with
+the same properties and rotation $-\Delta(\theta)$.
+\end{lemma}
+
+\begin{proof}
+This is the content of the proof of Proposition~\ref{prop:computed}: on each parameter interval
+the orbit depends continuously on the parameter, by uniqueness in (C3); the joins of (C4)
+identify the orbits of consecutive intervals, so the intervals concatenate to one continuous
+family; and the enclosures of (C5) with the window condition give the continuity of $\Delta$ as
+a real number and the position of its end values. The mirror symmetry is a linear isometry of
+the reduced space that commutes with the field, fixes $L^-$ and $E^+$ and reverses the rotation
+(Lemma~\ref{lem:neg}), and it preserves admissibility.
+\end{proof}
+
+By the intermediate value theorem every point of $[A_c, B_c] + 2\pi N$ is the rotation of an
+orbit of the family. In this sense the ranges are attained, and not only approached.
+
+\begin{lemma}[The slice]\label{lem:slice}
+Let $(s_0, \chi_0)$ be a regular member strictly inside the box. There is an affine map
+$z \mapsto s(z)$ from $\mathbb{R}^2$ to the stable coordinates, with $s(0) = s_0$, such that for
+every $\eta > 0$ there is $r_0 > 0$ with the following properties for $|z| \le r_0$: the point
+$(s(z), \chi_0)$ is a member inside the box, its outcome is within $\eta$ of
+$\operatorname{Out}(s_0, \chi_0)$, and, identifying $z$ with $z_1 + i z_2$,
+\[
+  \bigl| \operatorname{sh}(\operatorname{Out}(s(z), \chi_0))
+  - \operatorname{sh}(\operatorname{Out}(s_0, \chi_0)) - z \bigr| \le \eta |z| .
+\]
+\end{lemma}
+
+\begin{proof}
+Outcomes are centred, so the injective derivative $D$ of $\operatorname{Out}$ at
+$(s_0, \chi_0)$ maps the four-dimensional parameter space onto the centred triples. The shape
+has surjective derivative onto $\mathbb{C}$ at the outcome, and by~\eqref{eq:outrot} the vector
+$D(0, 1)$ is the infinitesimal rotation of the outcome, on which the derivative of the shape
+vanishes. Hence the derivative of $\operatorname{sh} \circ \operatorname{Out}$ restricted to the
+directions $(s, 0)$ is still onto $\mathbb{C}$ and has a linear right inverse $R$. Put
+$s(z) = s_0 + Rz$. The displayed estimate is the definition of the derivative. Near
+$(s_0, \chi_0)$ every parameter is a member, as in the proof of Proposition~\ref{prop:regular},
+and the outcome is continuous there.
+\end{proof}
+
+\begin{lemma}[Uniform shadowing]\label{lem:uniform}
+For every $\delta > 0$ there is $\rho_2 > 0$ such that for boxes with $\rho_L \le \rho_2$ and
+every collinear $a = (v_i e)$ with $\sum_i v_i = 0$ and $v_2$ strictly between $v_1$ and $v_3$
+there are an angle $\iota$ and a sign $\varsigma = \pm 1$ with the following property. Let
+$q_\theta$, $\theta \in [\theta_0, \theta_1]$, be a family as in Lemma~\ref{lem:window}, and let
+$z \mapsto s(z)$ be continuous on a compact set $Z$ with every $(s(z), \chi)$ a member inside
+the box. Then for every $\varepsilon > 0$ and every large winding number $n$ there is a
+continuous map $F$ from $[-1, 1]^6 \times Z \times [\theta_0, \theta_1]$ to $\mathbb{R}^6$ such
+that:
+\begin{enumerate}
+\item for each $i$, $F_i \le 0$ on the face $X_i = -1$ and $F_i \ge 0$ on the face $X_i = 1$;
+\item every zero $(X, z, \theta)$ of $F$ determines a collision-free solution with incoming
+velocities $a$, whose outcome $O(X, z, \theta)$ lies in the energy sphere of $a$;
+\item the restriction of $O$ to the set of zeros is continuous;
+\item at every zero there are $\lambda > 0$ and $\chi$ with
+$|\chi - (\iota + \varsigma \Delta(\theta))| \le \delta$ and
+$|\lambda\, O(X, z, \theta) - \operatorname{Out}(s(z), \chi)| \le \varepsilon$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The map $F$ is the residual of the six matching equations of Theorem~\ref{thm:scheme}, with the
+connecting orbit $q_\theta$ and the stable value $s(z)$ as parameters. The constructions of
+Sections~\ref{ch:transit} and~\ref{ch:matching} use the connecting orbit through its entrance
+points into the two boxes, its transversality data and the entrance amplitude of the slow
+approach, and the stable value through the orbit on the stable graph from $(\Psi_L(s), s)$. All
+of these depend continuously on $(z, \theta)$, by Lemma~\ref{lem:window} and the Lipschitz
+continuity of the local graphs. Each estimate of those sections holds for a given orbit and
+stable value with some constants, and with the same constants for all nearby ones; since
+$Z \times [\theta_0, \theta_1]$ is compact, finitely many choices suffice and one choice of
+constants serves the whole set. The winding times are
+$t_n(\theta) = (\arg Z_0 - \phi(\theta) + 2\pi n)/\omega$ with $\phi$ continuous, hence bounded,
+on the window, so they tend to infinity uniformly in $\theta$. This gives the continuity of $F$
+and (1) for all large $n$, as in Theorem~\ref{thm:shadow}.
+
+A zero of $F$ is a reduced shadowing orbit, and by Section~\ref{ch:reconstruction} it is the
+reduced orbit of a collision-free solution of the beam, hyperbolic in the past with velocities
+$a$. By Theorem~\ref{thm:rotation}, with the uniform constants, its angular displacement from
+the beam to the exit of the box at $L^-$ is within $\delta/2$ of $I_S(s(z)) + \Delta(\theta)$
+when $n$ is large, and $|I_S| \le \delta/2$ when $\rho_L \le \rho_2$, because $I_S$ is the
+integral of a coordinate that decays exponentially along the stable graph from a point within
+$\rho_L$ of $L^-$. The angle $\iota$ is the direction fixed by the beam
+(Remark~\ref{rem:theta0}). The sign $\varsigma$ accounts for the reduction of the beam to one
+with decreasing velocities along the line, which may exchange the two outer bodies and then
+reverses the orientation. Thus at the exit of the box at $L^-$ the solution
+has reduced state within any prescribed distance of $(\Psi_L(s(z)), s(z))$, for $n$ large, and
+first Jacobi vector of argument $\chi$ with
+$|\chi - (\iota + \varsigma\Delta(\theta))| \le \delta$.
+
+It remains to compare outcomes. Let $(s, \chi)$ be a member. A state with positive energy,
+centre of mass and momentum zero, first Jacobi vector of argument $\chi$ and reduced state close
+to $(\Psi_L(s), s)$ is, after a positive scaling, close to the entrance state $X(s, \chi)$.
+The forward motion from $X(s, \chi)$ is hyperbolic with distinct outgoing velocities, so by the
+first step of the proof of Proposition~\ref{prop:regular} the forward motions from nearby states
+exist for all time and have outgoing velocities close to $\operatorname{Out}(s, \chi)$. Hence
+for every $\varepsilon$ there is $\eta$ such that reduced distance less than $\eta$ gives
+$|\lambda\, b' - \operatorname{Out}(s, \chi)| \le \varepsilon$ for the outcome $b'$ and a
+suitable $\lambda > 0$. The number $\eta$ may be chosen locally uniformly in $s$, and it does
+not depend on $\chi$ by~\eqref{eq:outrot}; by compactness of $Z$ one $\eta$ serves all $s(z)$.
+This gives (2) and (4). The outcome lies in the energy sphere of $a$ because energy and
+momentum are conserved and its entries are distinct for small $\varepsilon$. For (3), the
+solution through a zero depends continuously on the zero at a fixed time, and the outgoing
+velocities depend continuously on the state at a fixed time near a hyperbolic motion.
+\end{proof}
+
 \begin{proposition}[A regular member is attained]\label{prop:matching}
 Assume Hypothesis~\ref{hyp:computed}. There is a box at $L^-$ such that for every collinear
 $a = (v_i e)$ with $\sum_i v_i = 0$ and $v_2$ strictly between $v_1$ and $v_3$, every regular
-member strictly inside the box whose outcome lies in the energy sphere of $a$ has an outcome to which $a$ scatters.
+member strictly inside the box whose outcome lies in the energy sphere of $a$ has an outcome to
+which $a$ scatters.
 \end{proposition}
 
 \begin{proof}
-The matching equations of Section~\ref{ch:matching} are solved with three parameters: two
-coordinates $z$ on an affine slice of stable coordinates through the regular member, and the
-position $\theta$ on a chain of connecting orbits.
+Let $\delta = \delta_0$ be the margin of Lemma~\ref{lem:margin}, and fix boxes with
+$\rho_L \le \rho_2$ for the tolerance $\delta/8$ in Lemma~\ref{lem:uniform}. Let
+$(s_0, \chi_0)$ be a regular member strictly inside the box with outcome
+$b = \operatorname{Out}(s_0, \chi_0)$ in the energy sphere of $a$, and let $\iota$,
+$\varsigma$ be the angle and the sign of Lemma~\ref{lem:uniform} for $a$.
 
-\emph{Uniform shadowing.} For parameters in a compact set and every large winding number, a
-zero of the six matching equations is a collision-free solution of the beam. Its outcome lies in
-the energy sphere of $a$ and is continuous on the closed set of zeros. It is close, after
-multiplication by a positive number, to the outcome of the member with stable coordinate
-$s(z)$ and an angle $\chi(z, \theta)$ that differs from $\iota - \Delta(\theta)$ by a quantity
-that is small with the box at $L^-$, where $\Delta(\theta)$ is the rotation along the connecting
-orbit and $\iota$ is fixed by the beam; for the reflected chains the sign of $\Delta$ is
-reversed. The estimates of
-Sections~\ref{ch:transit} to~\ref{ch:reconstruction} hold uniformly in the parameters: the local
-graphs are continuously differentiable, the transversality data and the entrance amplitude of
-the slow approach admit continuous choices along a chain with uniform bounds, and a property that
-holds locally with some constants holds on a compact set with one choice of constants.
+\emph{Coordinates at the target.} Let $\psi_b = \arg D_1(b)$. On the set of triples $u$ with
+$D_1(u) e^{-i\psi_b}$ off the negative real axis put
+$\alpha(u) = \arg\bigl(D_1(u) e^{-i\psi_b}\bigr)$, and for $r > 0$ let
+\[
+  \Theta(u) = \Bigl( \frac{\operatorname{sh}(u) - \operatorname{sh}(b)}{r},\
+  \frac{\alpha(u)}{\delta} \Bigr) \in \mathbb{C} \times \mathbb{R} = \mathbb{R}^3 .
+\]
+Then $\Theta$ is continuous, $\Theta(b) = 0$, and $\Theta$ is injective on the energy sphere of
+$a$. Choose $\rho_0 > 0$ such that $D_1(u) \neq 0$ and $|\alpha(u)| \le \delta/16$ for
+$|u - b| \le \rho_0$.
 
-\emph{The slice.} Because the derivative of $\operatorname{Out}$ at the regular member is
-injective between spaces of dimension four, it is onto the centred triples. The shape of a
-triple, a complex ratio of two of its differences, has surjective derivative and is invariant
-under rotation, while the derivative of $\operatorname{Out}$ in $\chi$ is the infinitesimal
-rotation. Hence there is an affine slice $z \mapsto s(z)$ along which the shape of the outcome
-equals the shape of the target plus $z$ to first order.
+\emph{The slice and the constants.} Apply Lemma~\ref{lem:slice} with
+$\eta = \min(1/16, \rho_0/2)$ and fix $r$ with $\sqrt2\, r \le r_0$. Let $Z$ be the square
+$\max(|z_1|, |z_2|) \le r$, on which $|z| \le \sqrt2\, r$. Thus for $z \in Z$ the member
+$(s(z), \chi_0)$ has outcome $w(z)$ with $|w(z) - b| \le \rho_0/2$ and
+$|\operatorname{sh}(w(z)) - \operatorname{sh}(b) - z| \le r/8$. The shape is uniformly continuous on the ball of radius $\rho_0$ about $b$; choose
+$\varepsilon \le \rho_0/2$ such that two triples in this ball at distance at most $\varepsilon$
+have shapes within $r/8$.
 
-\emph{The rotation window.} By Hypothesis~\ref{hyp:computed} and the mirror symmetry, the
-rotations along the six chains and their negatives cover the circle with a margin: along each
-chain the rotation is continuous and its range contains $[A_c, B_c]$ (proof of
-Proposition~\ref{prop:computed}), and the ranges of Table~\ref{tab:ranges} overlap. The
-orientation of the target therefore lies strictly inside the range of $\chi$ along one chain.
+\emph{The rotation window.} Let $x = \varsigma(\chi_0 - \iota)$. By Lemma~\ref{lem:margin}
+there are $c$ and $k$ with $x + 2\pi k$ or $-x + 2\pi k$ in
+$[A_c + \delta_0, B_c - \delta_0]$. By Lemma~\ref{lem:window}, applied to the chain $c$ in the
+first case and to its mirror image in the second, there are a family $q_\theta$ on
+$[\theta_0, \theta_1]$ and an integer $m$ such that, with $y = x + 2\pi m$, the numbers
+$\Delta(\theta_0)$ and $\Delta(\theta_1)$ lie on opposite sides of $[y - \delta, y + \delta]$.
+After reversing the parametrization of the window if necessary, the continuous function
+\[
+  g(\theta) = \varsigma\,\frac{\Delta(\theta) - y}{\delta}
+\]
+satisfies $g(\theta_0) \le -1$ and $g(\theta_1) \ge 1$.
 
-\emph{Conclusion.} Consider the box in nine variables formed by the six matching unknowns, the
-two slice coordinates and $\theta$. On the faces of the first six the residuals have the signs
-of Section~\ref{ch:matching}. On the closed set of zeros of the six residuals, the shape and the
-orientation of the outcome differ from those of the member with parameters $(s(z), \chi)$ by less
-than a quarter of the width of the box in the last three variables, by the uniform estimates.
-This difference extends continuously to the whole box with the same bound (Tietze). With the
-extension, the last three components lie on the prescribed sides of the target on the
-corresponding faces, by the two preceding steps. The Poincar\'e-Miranda theorem
-\cite{Miranda,Kulpa} gives a point at
-which the six residuals vanish and the outcome has the shape and the orientation of the target.
-Both lie in the energy sphere of $a$, so they are equal. The argument uses the derivative of
-$\operatorname{Out}$ at one point only.
+\emph{The outcome at a zero.} Take $F$ and $O$ from Lemma~\ref{lem:uniform} for this window,
+the map $s(z)$ on $Z$, the number $\varepsilon$ and a large $n$. Let $(X, z, \theta)$ be a zero
+of $F$ with $|g(\theta)| \le 1/2$, and let $\lambda$, $\chi$ be as in (4). By~\eqref{eq:outrot},
+$\operatorname{Out}(s(z), \chi) = R_{\chi - \chi_0} w(z)$, and modulo $2\pi$
+\[
+  \chi - \chi_0 \equiv \delta g(\theta) + \bigl(\chi - (\iota + \varsigma\Delta(\theta))\bigr)
+  =: \varphi, \qquad |\varphi| \le \tfrac{\delta}{2} + \tfrac{\delta}{8} .
+\]
+Put $u = R_{-\varphi}\, \lambda\, O(X, z, \theta)$. Then $|u - w(z)| \le \varepsilon$, so
+$|u - b| \le \rho_0$, and therefore $|\alpha(u)| \le \delta/16$ and
+$|\operatorname{sh}(u) - \operatorname{sh}(w(z))| \le r/8$. Since $\lambda > 0$ and
+$|\varphi| + \delta/16 < \pi$, the outcome $O = O(X, z, \theta)$ has
+$\alpha(O) = \varphi + \alpha(u)$ and $\operatorname{sh}(O) = \operatorname{sh}(u)$. Hence
+\begin{equation}\label{eq:quarter}
+  \Bigl| \Theta\bigl(O(X, z, \theta)\bigr) - \Bigl(\frac{z}{r},\ g(\theta)\Bigr) \Bigr|
+  \le \frac14
+\end{equation}
+in each of the three real coordinates: the shape coordinate differs from $z/r$ by at most
+$(r/8 + r/8)/r$, and the angle coordinate from $g(\theta)$ by at most
+$(\delta/8 + \delta/16)/\delta$. Both sides of~\eqref{eq:quarter} are in the normalized
+coordinates $\Theta$, in which the box below has half-width $1$.
+
+\emph{Conclusion.} Consider the box $Q = [-1, 1]^6 \times [-1, 1]^2 \times [\theta_0, \theta_1]$
+with points $(X, \xi, \theta)$, and put $z = r\xi$. Let $\Sigma \subset Q$ be the set of zeros of
+$F$ with $|g(\theta)| \le 1/2$. It is closed, and on it the map
+$E = \Theta \circ O - (\xi, g(\theta))$ is continuous by (3) and bounded by $1/4$ in each
+coordinate by~\eqref{eq:quarter}. By the Tietze extension theorem $E$ extends to a continuous
+map $\tilde E$ on $Q$ with the same bound. Define $H : Q \to \mathbb{R}^9$ by
+\[
+  H(X, \xi, \theta) = \bigl( F(X, r\xi, \theta),\ \xi + \tilde E_{1,2}(X, \xi, \theta),\
+  g(\theta) + \tilde E_3(X, \xi, \theta) \bigr) .
+\]
+On the faces of the first six variables $H$ has the signs of (1). On the faces
+$\xi_j = \pm 1$ the corresponding component is at most $-3/4$, respectively at least $3/4$, and
+on the faces $\theta = \theta_0$, $\theta = \theta_1$ the last component is at most $-3/4$,
+respectively at least $3/4$. The Poincar\'e-Miranda theorem \cite{Miranda,Kulpa}
+(Theorem~\ref{thm:pm}) gives a zero $(X, \xi, \theta)$ of $H$. There $F = 0$ and
+$|g(\theta)| = |\tilde E_3| \le 1/4$, so the point lies in $\Sigma$, where $\tilde E = E$.
+Hence $\Theta(O(X, r\xi, \theta)) = 0 = \Theta(b)$. Both $O(X, r\xi, \theta)$ and $b$ lie in the
+energy sphere of $a$, on which $\Theta$ is injective, so they are equal, and $a$ scatters to
+$b$ by (2). The argument uses the derivative of $\operatorname{Out}$ at one point only.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thmD}}
@@ -1888,12 +2180,32 @@ Scaling and a relabelling of the bodies reduce the statement to $G = 1$, unit ma
 with $v_2$ in the middle, as in Proposition~\ref{prop:reduction}. Let $b$ lie in the energy
 sphere of $a$. Proposition~\ref{prop:good} gives a good ejection with outcome $b$ whose limiting
 configuration is a rotation of $L_0$ or of its mirror image. In the second case apply the
-reflection in the line of the beam, which fixes $a$, preserves the scattering relation and maps
-good ejections to good ejections. By Lemma~\ref{lem:small} a similar copy of the ejection is a
-member with $|s|$ small and outcome $\mu^{-1} b$. It is good, hence regular by
-Proposition~\ref{prop:regular}. Its outcome lies in the energy sphere of the beam $\mu^{-1} a$,
-so $\mu^{-1} a$ scatters to $\mu^{-1} b$ by Proposition~\ref{prop:matching}. The scaling
-symmetry gives that $a$ scatters to $b$.
+reflection in the line of the beam, which fixes $a$, preserves the scattering relation and the
+energy sphere, and maps good ejections to good ejections; it then suffices to attain the
+reflected outcome. By Lemma~\ref{lem:small} a similar copy of the ejection is a member
+$(s, \chi)$, strictly inside the box of Proposition~\ref{prop:matching}, with
+$|s| < \varepsilon_0$ and outcome $\mu^{-1} b$. A similar copy of a good ejection is good, so the
+member is regular by Proposition~\ref{prop:regular}. Its outcome lies in the energy sphere of
+the beam $\mu^{-1} a$, which is again collinear with the middle velocity on the second body, so
+$\mu^{-1} a$ scatters to $\mu^{-1} b$ by Proposition~\ref{prop:matching}. The scaling symmetry
+$t \mapsto (\mu^{-2} q(\mu^{3} t),\ \mu\, p(\mu^{3} t))$ of solutions gives that $a$ scatters to
+$b$.
+
+\begin{remark}[The size of the image]\label{rem:plausible}
+Theorem~\ref{thmD} includes outcomes that weak interactions cannot produce, among them $b = a$
+and the parallel triples. There is no conflict with the perturbative picture of
+Section~\ref{ch:open}. For a solution whose mutual distances stay above $\kappa(R + |t|)$ with $\kappa^3 R$ large
+compared with the masses, the outgoing velocities differ from the incoming ones by an explicit
+nonzero leading term, so $b \neq a$ (\texttt{MinimalDeflection.lean} in the formalization). The solutions constructed here are not of
+this kind: each passes near a triple collision, where the interaction is strong, and the
+outcome is prescribed through the ejection that the solution follows on its way out. The
+dimensions agree with this. Good ejections through the two Lagrange configurations already have
+every centred triple of distinct velocities as an outcome (Proposition~\ref{prop:good}), and the
+rotations of the connecting orbits cover every orientation at which such an ejection can be
+followed. For the isosceles three-body
+problem with regularized binary collisions Moeckel \cite{MoeckelIsosceles} finds the analogous
+behaviour: a fixed incoming shape reaches all outgoing shapes with at most one exception.
+\end{remark}
 
 \section{Scope}\label{sec:scope}
 
@@ -2109,6 +2421,82 @@ theorem FullImage.collinearFullImageEqualMasses
 \end{verbatim}
 }
 
+\subsection{The formal hypothesis}
+
+The three arguments of the second and fourth theorems above are built from the following
+definitions, copied from \texttt{HndChain.lean}, \texttt{CircleCover.lean},
+\texttt{EndRowsManifold.lean}, \texttt{DensityStatement.lean} and \texttt{Orderings.lean} with
+comments removed.
+
+{\footnotesize
+\begin{verbatim}
+structure ShootInterval (I : Set ℝ) where
+  core : FinalCore I
+  hNpos : 0 < core.N
+  drop : Fin (core.N + 1) → Fin 6
+  hshoot : HndDefs.ShootHyp core drop
+
+structure ShootChain (A B : ℝ) where
+  K : ℕ
+  w : ℕ → ℝ
+  hw : ∀ k ≤ K, 0 ≤ w k
+  F : ∀ k, k ≤ K → ShootInterval (Icc (-w k) (w k))
+  hred : ∀ k (hk : k < K), ∃ σ ∈ Icc (-w k) (w k),
+    (F k hk.le).toFinal.joinParam (F (k + 1) hk).toFinal σ ∈
+        Icc (-w (k + 1)) (w (k + 1)) ∧
+      FinalInterval.ReducedJoin (F k hk.le).toFinal (F (k + 1) hk).toFinal σ
+  plo : ℕ → ℝ
+  phi : ℕ → ℝ
+  henc : ∀ k (hk : k ≤ K), ∀ σ ∈ Icc (-w k) (w k),
+    plo k ≤ (F k hk).toFinal.codeSum σ - (F k hk).toFinal.tail σ ∧
+      (F k hk).toFinal.codeSum σ + (F k hk).toFinal.tail σ ≤ phi k
+  hwin : ∀ k < K,
+    max (phi k) (phi (k + 1)) - min (plo k) (plo (k + 1)) < 2 * Real.pi
+  hrange : (phi 0 ≤ A ∧ B ≤ plo K) ∨ (phi K ≤ A ∧ B ≤ plo 0)
+
+def chainLo : Fin 6 → ℝ
+  | 0 => -1.854824 | 1 => -2.506884 | 2 => -2.745226
+  | 3 => -2.910137 | 4 => -3.118962 | 5 => 3.116630
+
+def chainHi : Fin 6 → ℝ
+  | 0 => 0.020421 | 1 => -1.848147 | 2 => -2.498754
+  | 3 => -2.734750 | 4 => -2.896741 | 5 => 3.170835
+
+def DGcubeL : Prop :=
+  ∀ z : RadiusLminus.E3 × RadiusLminus.E3, (∀ i, |z.1 i| ≤ 1 / 1000000) →
+    (∀ i, |z.2 i| ≤ 1 / 1000000) →
+    0 < fderiv ℝ Gvec (Lminus.toVec + RadiusLminus.frame.symm z) eL
+
+def DGcubeE : Prop :=
+  ∀ z : RadiusEplus.E2 × RadiusEplus.E4, (∀ i, |z.1 i| ≤ 1 / 1000000) →
+    (∀ i, |z.2 i| ≤ 1 / 1000000) →
+    0 < fderiv ℝ Gvec (Eplus.toVec + RadiusEplus.frame.symm z) eE
+
+def AdmissibleRotations : Set ℝ :=
+  {Δ | ∃ q ψ, IsConnecting q ψ Δ ∧ Transversal q ∧ SlowApproach q}
+
+structure IsEjection (G : ℝ) (m : Fin 3 → ℝ) (q p : ℝ → Fin 3 → Pt) (L b : Fin 3 → Pt) :
+    Prop where
+  collisionFree : ∀ t > 0, ∀ i j, i ≠ j → q t i ≠ q t j
+  velocity : ∀ t > 0, ∀ i, HasDerivAt (fun s => q s i) (p t i) t
+  newton : ∀ t > 0, ∀ i, HasDerivAt (fun s => p s i) (accel G m (q t) i) t
+  collision : ∀ i, Tendsto (fun t => q t i) (𝓝[>] 0) (𝓝 0)
+  shape : ∀ i, Tendsto (fun t => (configSize (q t))⁻¹ • q t i) (𝓝[>] 0) (𝓝 (L i))
+  outgoing : ∀ i, Tendsto (fun t => p t i) atTop (𝓝 (b i))
+
+def MiddleIsSecond (v : Fin 3 → ℝ) : Prop :=
+  (v 0 < v 1 ∧ v 1 < v 2) ∨ (v 2 < v 1 ∧ v 1 < v 0)
+\end{verbatim}
+}
+
+The structure \texttt{FinalCore} (\texttt{HndCore.lean}) holds the data and the computed
+properties of one parameter interval; Table~\ref{tab:fields} lists its fields and those of
+\texttt{ShootChain} with the property among (C1) to (C5) that each expresses, the step of the
+computation that establishes it and the stored output that records it. The statement
+\texttt{HndDefs.ShootHyp} is described in Appendix~\ref{app:computation} under Transversality.
+The predicates \texttt{IsConnecting}, \texttt{Transversal} and \texttt{SlowApproach} are those of
+Definition~\ref{def:admissible}.
+
 \section{Computational details}\label{app:computation}
 
 \subsection{The data and the properties}
@@ -2182,13 +2570,15 @@ of the previous item identifies the program's output as such data.
 The computation is reproducible from its inputs: the repository contains the inputs, the
 stored outputs with checksums, and a script that reruns the steps and compares the results.
 
-The Krawczyk test is passed with some margin: the contraction ratio (the largest componentwise
-quotient of the computed bound by the radius, which must be below $1$) is at most $0.99989$
-over all $1{,}278$ intervals at the published settings (Taylor order $16$, the parameter
-interval cut into $64$ parts). Since this is close to $1$ for a few intervals, the $41$
-intervals with ratio above $0.98$ were tested again on the same stored data with the parameter
-interval cut into $128$ parts: all pass, with largest ratio $0.978$
-(\texttt{margin\_recheck.py}). Either pass certifies the same statement.
+The Krawczyk test is passed with contraction ratio at most $0.98$ on every one of the
+$1{,}278$ intervals. The contraction ratio is the largest componentwise quotient of the computed
+bound by the radius, and the test requires that it be below $1$. For $1{,}237$ intervals this is
+the ratio at the settings of the main run (Taylor order $16$, the parameter interval cut into
+$64$ parts). For the remaining $41$ intervals the certificate is the test on the same stored
+data with the parameter interval cut into $128$ parts, with largest ratio $0.978$
+(\texttt{margin\_recheck.py}). At $64$ parts these $41$ intervals also pass, with ratios
+between $0.98$ and $0.99989$; a pass at either setting certifies the same statement, namely that
+the Krawczyk operator maps the stored box into its interior for every parameter of the interval.
 
 The verification is carried out in the fixed rational frames at $L^-$ and $E^+$ that appear in
 the formal statement, and with the constants of the formal local theory, for all intervals of
@@ -2222,8 +2612,11 @@ by interval evaluation on the step enclosures of the integration.
 On three intervals of range~0, where freedom from collisions on the regularized segments is
 obtained from a finer replay of the enclosure, the boxes of the formal statement are the exact
 ranges of the quadratic boxes over the parameter interval; these contain the nodes and lie
-inside the hulls on which the checks of (C3) are made, so those checks carry over to them. Range~0 uses the first $129$ intervals of
-its chain, on which freedom from collisions is certified.
+inside the hulls on which the checks of (C3) are made, so those checks carry over to them. The chain of range~0 consists of $129$ intervals of the family \texttt{a\_plus}, and
+$[A_0, B_0]$ is the range bracketed by the end enclosures of these $129$ intervals. It overlaps
+range~1 in an interval of length $0.0066$, so the cover of Table~\ref{tab:ranges} is closed. The
+stored family continues for three further intervals, which are not part of the chain and are not
+used.
 
 The verification code is in the directory \texttt{numerics} of the repository cited in
 Appendix~\ref{app:formal}.
@@ -2247,6 +2640,62 @@ formal ones are theorems of the formalization: the end rows of the program place
 the formal local manifolds, the formal solution piece on a regular segment is the chart image of
 the regularized solution, and the joins follow from the computed checks.
 \end{sloppypar}
+
+Table~\ref{tab:fields} gives this correspondence field by field. File names without a directory
+are in \texttt{numerics/validated} of the repository, and outputs are in its subdirectory
+\texttt{runs}. The same table, with the exact lines of the outputs, is Section~1 of
+\texttt{numerics/reproduce/README.md}.
+
+{\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}}
+\caption{The fields of the formal hypothesis, with the computation that establishes each and
+the stored output that records it.}\label{tab:fields}\\
+Lean fields & Content & Established by & Recorded in \\ \hline
+\endfirsthead
+Lean fields & Content & Established by & Recorded in \\ \hline
+\endhead
+\texttt{ρ₁ ρ₂ hR₁ hR₂}, \texttt{L₁ L₂} and their bounds (C1) & radii of the balls at $L^-$ and
+$E^+$ in the rational frames, at most $10^{-6}$; slopes in the range of the local theorem &
+\nolinkurl{verify_chain.py} in rational frames (\nolinkurl{lean_radii.py}) &
+\nolinkurl{*.rat_verify*.out} \\
+\texttt{N lc T g kb dR mid vhat sval dvec}, \texttt{xh th t2h rad} (C1) & layout of nodes and
+segments; centres, first and second order terms and radii of the boxes & input data &
+\nolinkurl{<chain>.npz} \\
+\texttt{x ynode hin hGR hph hfam huniq} (C1, C3) & nodes in their boxes; energy, phase and family
+equations; unique zero of the shooting system in the boxes & Krawczyk test
+(\nolinkurl{family.py}) & \nolinkurl{*.rat_verify*.out}, \nolinkurl{margin_recheck_m128.json} \\
+\texttt{γR hsegR hregR}, \texttt{y J hLC hG0 hLp hxLC} (C2) & solution pieces of the reduced field
+and of its Levi-Civita form, without collisions; chart equations at their ends & validated
+Taylor integration (\nolinkurl{red.py}, \nolinkurl{lc.py}) & \nolinkurl{*.rat_verify*.out} \\
+\texttt{hBR hBL} (C3) & boxes of the nodes free of collisions & \nolinkurl{family.py}; on three
+intervals of range 0 a finer replay (\nolinkurl{a_plus_exact_boxes.py}) &
+\nolinkurl{*.rat_verify*.out}, \nolinkurl{a_plus_exact_boxes.json} \\
+\texttt{hexR hexL} (C3) & flow from every point of the box of the first node of each segment &
+\nolinkurl{full_box_replay.py} & \nolinkurl{full_box_replay.jsonl} \\
+\texttt{hball₁ hrow₁ hB₁}, \texttt{hball₂ hrow₂ hB₂} (C2) & end nodes in the balls; end rows
+placing them on the local manifolds; base conditions over the end boxes &
+\nolinkurl{verify_chain.py} in rational frames & \nolinkurl{*.rat_verify*.out} \\
+\texttt{hslow hp0} (C2) & the two cone inequalities of slow approach at the last node &
+\nolinkurl{run_family.py} & \nolinkurl{*.rat_verify*.out} \\
+\texttt{hshoot} (C2) & transversality in the finite form \texttt{ShootHyp} & nonsingularity
+part of the Krawczyk test & \nolinkurl{*.rat_verify*.out} \\
+\texttt{n δ B hδ hSR hSL} (C2) & every piece lies in the compact set of regular states &
+\nolinkurl{kset.py} & \nolinkurl{*.kset.json} \\
+\texttt{code hRR hRL hLL hLR} (C5) & angle increments of the segments and their branch checks &
+\nolinkurl{verify_chain.py}; \nolinkurl{branch_sheet_check.py} (exact) &
+\nolinkurl{*.rat_verify*.out}, \nolinkurl{branch_sheet_check.out} \\
+\texttt{hred} (C4) & joins of consecutive intervals & \nolinkurl{join_recheck.py} (exact rational
+arithmetic) & \nolinkurl{joins_rigorous.rat.out} \\
+\texttt{plo phi henc} (C5) & rotation enclosures with the tail bounds &
+\nolinkurl{verify_chain.py}, \nolinkurl{tail_constants.py} & \nolinkurl{*.rat.verified.json},
+\nolinkurl{tail_constants.out} \\
+\texttt{hwin hrange} (C5) & consecutive enclosures span less than $2\pi$; the end enclosures
+bracket $[A_c, B_c]$ & \nolinkurl{combine_chains.py}, \nolinkurl{circle_cover.py} (exact) &
+\nolinkurl{coverage.rat.out} \\
+\texttt{DGcubeL}, \texttt{DGcubeE} & sign of the derivative of the energy on the two cubes &
+\nolinkurl{ends_wprime.py} & \nolinkurl{ends_wprime.json} \\
+\end{longtable}
+}
 
 Each computed field is a statement about the formal objects. That the program's interval
 computation certifies it rests on the program evaluating these same objects, which is checked by

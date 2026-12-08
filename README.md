@@ -114,9 +114,11 @@ Python 3.13 with numpy, numba, mpmath and sympy; exact versions are in
 
 The full guide, including what each Lean hypothesis needs from the computation, what output to
 expect and how the code is compared with the Lean definitions, is
-`numerics/reproduce/README.md`. The 41 intervals whose contraction ratio was closest to 1
-have a second certificate at a finer subdivision (`numerics/validated/margin_recheck.py`,
-largest ratio 0.978).
+`numerics/reproduce/README.md`. Its section 1 is a table of every field of the Lean hypothesis
+with the script that establishes it and the stored output that records it. Every interval passes
+the Krawczyk test with contraction ratio at most 0.98; for the 41 tightest intervals the
+certificate is the test at a finer subdivision (`numerics/validated/margin_recheck.py`, largest
+ratio 0.978).
 
 ## Independent verification
 

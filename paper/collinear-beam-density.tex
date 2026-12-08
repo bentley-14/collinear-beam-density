@@ -73,7 +73,7 @@ masses we give a computer-assisted proof that the scattered image contains the w
 sphere: every tuple of pairwise distinct outgoing velocities with the momentum and energy of the
 beam is attained. In particular the image is dense.
 The Lean kernel checks the deduction of this statement from an explicit list of properties of
-six chains of connecting orbits; an interval computation, which Lean does not check, verifies those properties.
+six chains of connecting orbits together with two sign conditions at the rest points; an interval computation, which Lean does not check, verifies those properties.
 The first result uses the second-order longitudinal deflection at weak coupling. The second
 uses shadowing near triple collision. A solution with the prescribed incoming velocities
 approximates any prescribed state of a hyperbolic Lagrange ejection at an admissible rotation.
@@ -153,7 +153,7 @@ assistance beyond the formal verification of their proofs.
 The theorem of Maderna and Venturelli supplies hyperbolic ejections with prescribed outgoing
 velocities. It is a published theorem, and a formal proof of it \cite{LeanEval, LeanEvalMV} is
 part of the formalization, so it is proved, not assumed. Hypothesis~\ref{hyp:computed} concerns six chains of connecting orbits on the
-equal-mass collision manifold. Section~\ref{ch:limits} derives rotation coverage from these
+equal-mass collision manifold, together with two sign conditions at the rest points. Section~\ref{ch:limits} derives rotation coverage from these
 chains, and Appendix~\ref{app:computation} describes their interval certificates.
 
 A connecting orbit is a trajectory of the blown-up flow on the collision manifold from the
@@ -210,14 +210,15 @@ sphere of outgoing directions; its complement is the union of the three circles 
 outgoing velocities coincide (Remark~\ref{rem:sphere}). Montgomery's question for other beams,
 other masses and more bodies is not addressed here beyond Theorem~\ref{thmA}. Maderna and Venturelli discuss the corresponding
 problem for pairs of incoming and outgoing configurations in
-\cite[Appendix]{MadernaVenturelliBusemann}. For homogeneous strong-force potentials, Lie and Yu
+\cite[Appendix~B]{MadernaVenturelliBusemann}. For homogeneous strong-force potentials, Lie and Yu
 obtain infinitely many scattering orbits between each prescribed pair of collision-free
 normalized configurations at every positive energy \cite{LieYu}.
 
 Moeckel studies positive-energy scattering in the isosceles three-body problem with regularized
 binary collisions \cite{MoeckelIsosceles}. For a range of masses including equal masses, he
-proves that a fixed isosceles incoming shape reaches all isosceles outgoing shapes with at most
-one exception. His argument and the present one use the dynamics near infinity and near triple collision.
+shows, using Sim\'o's numerical description of the flow on the collision manifold, that every
+isosceles incoming shape other than the binary-collision shapes reaches all isosceles outgoing
+shapes with at most one exception. His argument and the present one use the dynamics near infinity and near triple collision.
 Theorem~\ref{thmD} treats collision-free planar motions with arbitrary distinct collinear
 incoming speeds and retains the orientation of the outgoing velocity triangle. In particular,
 its target is the three-dimensional energy sphere.
@@ -718,7 +719,9 @@ choices.
 The weight cannot be omitted. For three unit masses with $v = (-1, 0, 1)$, zero longitudinal
 offsets and transverse positions $(-1, \beta - 1, 2\beta - 1)$ with a real number $\beta$ near $1$, the motion is symmetric:
 the middle body stays at rest and each outer body moves on a Kepler hyperbola with attraction
-parameter $\mu = \tfrac54 g$. By the Rutherford formula the longitudinal deflection of the
+parameter $\mu = \tfrac54 g$. Take $i_2 = 1$ and $\{i_0, i_1\} = \{1, 2\}$ in
+Lemma~\ref{lem:approx}, so that the longitudinal deflection of the right body is a coordinate of
+the outcome. By the Rutherford formula the longitudinal deflection of the
 right body is $-2\mu^2/(j^2 + \mu^2)$, where $j$ is its angular momentum and $|j| \to \beta$ as
 $g \to 0$. Divided by $g^2$, its derivative in $\beta$ at $\beta = 1$ is
 $\tfrac{25}{4} - \tfrac{375}{16} g + O(g^2)$, while
@@ -1104,31 +1107,31 @@ beginning of this section hold.
 \begin{proof}
 \emph{Existence (Perron's method).} Fix an admissible $u_0$ and consider the continuous curves
 $z = (u, s) : (-\infty, 0] \to X \times Y$ with $|z(\tau)| \le \rho$, with the supremum norm.
-Define $T z = (\tilde u, \tilde s)$ by
+Define $\mathcal{T} z = (\tilde u, \tilde s)$ by
 \[ \tilde u(\tau) = e^{\tau A} u_0 - \int_\tau^0 e^{(\tau - \sigma) A} N_u(z(\sigma))\, d\sigma, \qquad
    \tilde s(\tau) = \int_{-\infty}^\tau e^{(\tau - \sigma) D} N_s(z(\sigma))\, d\sigma . \]
-Since $|N(z)| \le \mathcal{K} |z| \le \mathcal{K}\rho$ and $e^{\tau A}$, $e^{\tau D}$ satisfy the bounds above,
+Since $|(N_u, N_s)(z)| \le \mathcal{K} |z| \le \mathcal{K}\rho$ and $e^{\tau A}$, $e^{\tau D}$ satisfy the bounds above,
 $|\tilde u(\tau)| \le |u_0| + \mathcal{K}\rho \int_\tau^0 e^{\alpha(\tau - \sigma)} d\sigma \le |u_0| + \mathcal{K}\rho/\alpha \le \rho$
-and $|\tilde s(\tau)| \le \mathcal{K}\rho/\beta < \rho$. So $T$ maps the set into itself, and the same
-estimates applied to differences show that $T$ is a contraction with factor
+and $|\tilde s(\tau)| \le \mathcal{K}\rho/\beta < \rho$. So $\mathcal{T}$ maps the set into itself, and the same
+estimates applied to differences show that $\mathcal{T}$ is a contraction with factor
 $\mathcal{K}/\min(\alpha, \beta) < 1$. Its fixed point is an orbit that stays in the ball for
 $\tau \le 0$ with $u(0) = u_0$. Define $\Phi(u_0) = s(0)$ for admissible $u_0$ and
 $\Phi(u_0) = 0$ otherwise; $\Phi(0) = 0$ because the rest point is such an orbit.
 
 \emph{The cone.} Let $z_1, z_2$ be two orbits that stay in the ball on an interval and let
-$\Delta = z_2 - z_1 = (\Delta u, \Delta s)$. Since $|N(z_2) - N(z_1)| \le \mathcal{K} \max(|\Delta u|, |\Delta s|)$,
+$\Delta = z_2 - z_1 = (\Delta u, \Delta s)$. Since $|(N_u, N_s)(z_2) - (N_u, N_s)(z_1)| \le \mathcal{K} \max(|\Delta u|, |\Delta s|)$,
 \[ \tfrac{d}{d\tau} |\Delta u| \ge (\alpha - \mathcal{K})|\Delta u| - \mathcal{K} |\Delta s|, \qquad
    \tfrac{d}{d\tau} |\Delta s| \le -(\beta - \mathcal{K})|\Delta s| + \mathcal{K} |\Delta u|, \]
 in the sense of the derivatives of the squared norms. On the boundary $|\Delta s| = L|\Delta u| > 0$
-of the cone $K = \{|\Delta s| \le L |\Delta u|\}$ these give
+of the cone $\mathcal{C} = \{|\Delta s| \le L |\Delta u|\}$ these give
 \[ \tfrac{d}{d\tau}\bigl(|\Delta s| - L |\Delta u|\bigr) \le
    \bigl(\mathcal{K} - (\beta - \mathcal{K})L\bigr)|\Delta u| - L\bigl(\alpha - \mathcal{K} - \mathcal{K} L\bigr)|\Delta u| < 0 \]
-by the first two cone conditions, so $K$ is invariant in forward time. Let now $z_1, z_2$ stay in
-the ball for $\tau \le 0$. If $\Delta(\tau_0) \notin K$ for some $\tau_0 \le 0$, then
-$\Delta(\tau) \notin K$ for all $\tau \le \tau_0$, and there
+by the first two cone conditions, so $\mathcal{C}$ is invariant in forward time. Let now $z_1, z_2$ stay in
+the ball for $\tau \le 0$. If $\Delta(\tau_0) \notin \mathcal{C}$ for some $\tau_0 \le 0$, then
+$\Delta(\tau) \notin \mathcal{C}$ for all $\tau \le \tau_0$, and there
 $\tfrac{d}{d\tau}|\Delta s| \le -(\beta - \mathcal{K} - \mathcal{K}/L)|\Delta s|$ with
 $\beta - \mathcal{K} - \mathcal{K}/L > 0$; going backward, $|\Delta s|$ grows exponentially, which contradicts
-$|\Delta s| \le 2\rho$. Hence $\Delta(\tau) \in K$ for all $\tau \le 0$.
+$|\Delta s| \le 2\rho$. Hence $\Delta(\tau) \in \mathcal{C}$ for all $\tau \le 0$.
 
 \emph{Uniqueness, Lipschitz bound and decay.} Applied to an orbit $z_2$ with admissible $u(0)$
 and to the orbit $z_1$ constructed from $u_0 = u(0)$, the cone gives $|\Delta s(0)| \le 0$, so
@@ -1155,11 +1158,13 @@ continuous on the regular states, in particular on the ball.
 In the situation of Theorem~\ref{thm:graphs}, assume that the derivative of $F$ is continuous on
 the ball, and let $z_0$ be an orbit on the unstable graph whose base point $u_0 = u(0)$ lies in
 the open admissible set $|u_0| + \mathcal{K}\rho/\alpha < \rho$. Then $\Phi$ is differentiable at
-$u_0$, and its derivative $A_0$ satisfies $\|A_0\| \le L$. It is characterized by the
-variational equation: a solution $(w_u, w_s)$ along $z_0$ is bounded in the past if and only if
-$w_s(0) = A_0 w_u(0)$, every value of $w_u(0)$ occurs, and these solutions tend to $0$ as
-$\tau \to -\infty$. The same holds for $\Psi$ at the base points $s_0$ with
-$|s_0| + \mathcal{K}\rho/\beta < \rho$ and solutions bounded in the future.
+$u_0$, and its derivative $A_0$ satisfies $\|A_0\| \le L$. Every solution $(w_u, w_s)$ of the
+variational equation along $z_0$ that is bounded in the past satisfies $w_s(0) = A_0 w_u(0)$,
+lies in the cone $|w_s| \le L |w_u|$ and satisfies
+$|w_u(\tau)| \le |w_u(0)| e^{(\alpha - \mathcal{K} - \mathcal{K} L)\tau}$ for $\tau \le 0$, so it tends to
+$0$ as $\tau \to -\infty$; and for every value of $w_u(0)$ there is such a solution. The same
+holds for $\Psi$ at the base points $s_0$ with $|s_0| + \mathcal{K}\rho/\beta < \rho$, with the roles
+of $u$ and $s$, of $\alpha$ and $\beta$, and of the past and the future exchanged.
 \end{theorem}
 \begin{proof}
 \emph{Bounded variations.} Along $z_0$ the variational equation is
@@ -1183,7 +1188,7 @@ $D_n' = DF(z_0) D_n + e_n$, where by the mean value theorem and the uniform cont
 the compact ball $|e_n(\tau)| \le \varepsilon_n |D_n(\tau)|$ with $\varepsilon_n \to 0$, because
 $|z_n - z_0| \le (1 + L) h_n |d_n| \to 0$ uniformly. On a fixed interval $[t, 0]$, Gronwall's
 inequality backward from $0$ bounds $|w - D_n|$ by
-$(|w(0) - D_n(0)| + \varepsilon_n (1 + L)|d_n|\, |t|) e^{K |t|}$, with $K$ a bound for $\|DF\|$
+$(|w(0) - D_n(0)| + \varepsilon_n (1 + L)|d_n|\, |t|) e^{M_F |t|}$, with $M_F$ a bound for $\|DF\|$
 on the ball; along the subsequence this tends to $0$. Hence $|w(\tau)| \le (1 + L)|d|$ on
 $[t, 0]$ for every $t$, and $w$ is bounded.
 
@@ -1195,9 +1200,7 @@ $\sigma_n$ along $d_n \to d$ equals $A_0 d$. If $\Phi$ were not differentiable a
 derivative $A_0$, there would be $\varepsilon > 0$ and $k_n \to 0$ with
 $|\Phi(u_0 + k_n) - \Phi(u_0) - A_0 k_n| > \varepsilon |k_n|$. Writing $k_n = h_n d_n$ with
 $|d_n| = 1$ and passing to a subsequence with $d_n \to d$ and $\sigma_n \to \sigma$, we get
-$\sigma = A_0 d$ and $|\sigma_n - A_0 d_n| \to 0$, a contradiction. Finally, a solution with
-$w_s(0) = A_0 w_u(0)$ has the same value at $0$ as the bounded solution with that $w_u(0)$, so
-it is that solution; this gives the converse in the characterization.
+$\sigma = A_0 d$ and $|\sigma_n - A_0 d_n| \to 0$, a contradiction.
 
 \emph{The stable graph.} The statement for $\Psi$ follows by reversing time, as in
 Theorem~\ref{thm:graphs}.
@@ -1218,16 +1221,16 @@ $(s_0', u_1')$ with the same $T$,
 \end{theorem}
 \begin{proof}
 \emph{Existence.} On the continuous curves $z : [0, T] \to X \times Y$ with $|z(\tau)| \le \rho$
-define $T z = (\tilde u, \tilde s)$ by
+define $\mathcal{T} z = (\tilde u, \tilde s)$ by
 \[ \tilde u(\tau) = e^{(\tau - T)A} u_1 - \int_\tau^T e^{(\tau - \sigma)A} N_u(z(\sigma))\, d\sigma, \qquad
    \tilde s(\tau) = e^{\tau D} s_0 + \int_0^\tau e^{(\tau - \sigma)D} N_s(z(\sigma))\, d\sigma , \]
 the unstable equation solved backward from $T$ and the stable one forward from $0$. As in the
 proof of Theorem~\ref{thm:graphs}, $|\tilde u| \le |u_1| + \mathcal{K}\rho/\alpha \le \rho$ and
-$|\tilde s| \le |s_0| + \mathcal{K}\rho/\beta \le \rho$ by admissibility, and $T$ is a contraction with
+$|\tilde s| \le |s_0| + \mathcal{K}\rho/\beta \le \rho$ by admissibility, and $\mathcal{T}$ is a contraction with
 factor $\mathcal{K}/\min(\alpha, \beta) < 1$. Its fixed point is the required orbit.
 
 \emph{Two cones.} Let $z_1, z_2$ be two orbits that stay in the ball on $[0, T]$ and
-$\Delta = z_2 - z_1$. Now use $|N(z_2) - N(z_1)| \le \mathcal{K} (|\Delta u| + |\Delta s|)$:
+$\Delta = z_2 - z_1$. Now use $|(N_u, N_s)(z_2) - (N_u, N_s)(z_1)| \le \mathcal{K} (|\Delta u| + |\Delta s|)$:
 \[ \tfrac{d}{d\tau}\tfrac12 |\Delta u|^2 \ge \alpha |\Delta u|^2 - \mathcal{K} |\Delta u|(|\Delta u| + |\Delta s|), \qquad
    \tfrac{d}{d\tau}\tfrac12 |\Delta s|^2 \le -\beta |\Delta s|^2 + \mathcal{K} |\Delta s|(|\Delta u| + |\Delta s|). \]
 Let $\phi = |\Delta s|^2 - |\Delta u|^2$. Since $(|\Delta u| + |\Delta s|)^2 \le 4|\Delta u|^2 + 2\phi$,
@@ -1306,7 +1309,9 @@ Each exponential is at most $e^{-cT}$, which gives the bound.
 Fix $a_i = \alpha_i e$ with $|e| = 1$, $\alpha_1 + \alpha_2 + \alpha_3 = 0$ and
 $\alpha_1 > \alpha_2 > \alpha_3$. In Sections~\ref{ch:beam} to~\ref{ch:reconstruction}, $d$
 denotes the collinear offset of Theorem~\ref{thm:sign} and $x$, $y$ denote the transverse
-offsets of Theorem~\ref{thm:chart}. For a state near $E^+$, the \emph{bending coordinate} $z$ is the complex
+offsets of Theorem~\ref{thm:chart}. As everywhere in the paper, the letters $x, y, a, b, c, d$
+also denote the reduced coordinates wherever a reduced state is in view; in this section each
+such use says so. For a state near $E^+$, the \emph{bending coordinate} $z$ is the complex
 coordinate of its stable part along the bending directions of Lemma~\ref{lem:linear}, and the
 \emph{collinear stable coordinate} is the coordinate along the eigendirection of $\lambda_-$.
 For configurations, $|\cdot|$ is the maximum over the bodies of the Euclidean norms.
@@ -1329,37 +1334,37 @@ and we require $g_0' \to w_0 = \alpha_1 - \alpha_2 > 0$ and $g_1' \to w_1 = \alp
 as $t \to \infty$. The force $\Gamma(g, h)$ is increasing in its own gap $g$ and decreasing in
 the other gap $h$, so the system is cooperative in $(g_0, -g_1)$.
 
-\emph{Barriers.} Let $R(t) = (45 t^2)^{1/3}$, which solves $R'' = -10/R^2$, and $e_0 = e_1 = 1/2$;
-then $\Gamma(\tfrac12, \tfrac12) = -10 \cdot \tfrac12$, so $g_i = \tfrac12 R$ is the homothetic
-Euler solution. Let $B = 2(w_0 + w_1) + 1$. The lower barrier $l_i = \tfrac12 R$ is a solution, and
-the upper barrier $u_i = \tfrac12(R + B t)$ satisfies
-$u_i'' = -\tfrac12 \cdot 10/R^2 \le -\tfrac12 \cdot 10/(R + Bt)^2 = \Gamma(u_i, u_{1-i})$ by
-homogeneity of degree $-2$. Since $w_i \le \tfrac12 B$, the values $\tfrac12 R(t) + w_i t$ lie
+\emph{Barriers.} Let $\mathcal{R}(t) = (45 t^2)^{1/3}$, which solves $\mathcal{R}'' = -10/\mathcal{R}^2$;
+then $\Gamma(\tfrac12, \tfrac12) = -10 \cdot \tfrac12$, so $g_i = \tfrac12 \mathcal{R}$ is the homothetic
+Euler solution. Let $B = 2(w_0 + w_1) + 1$. The lower barrier $l_i = \tfrac12 \mathcal{R}$ is a solution, and
+the upper barrier $u_i = \tfrac12(\mathcal{R} + B t)$ satisfies
+$u_i'' = -\tfrac12 \cdot 10/\mathcal{R}^2 \le -\tfrac12 \cdot 10/(\mathcal{R} + Bt)^2 = \Gamma(u_i, u_{1-i})$ by
+homogeneity of degree $-2$. Since $w_i \le \tfrac12 B$, the values $\tfrac12 \mathcal{R}(t) + w_i t$ lie
 between the barriers.
 
 \emph{Approximate solutions.} On $[1/(n+2), n+2]$ solve the Dirichlet problem for the gap
-equations with boundary values $\tfrac12 R + w_i t$ at both ends. Let $\mathrm{cl}_i$ clamp the
+equations with boundary values $\tfrac12 \mathcal{R} + w_i t$ at both ends. Let $\mathrm{cl}_i$ clamp the
 $i$th gap to $[l_i(t), u_i(t)]$ and replace the force by the truncated force
 $\Gamma(\mathrm{cl}_i g_i, \mathrm{cl}_{1-i} g_{1-i}) + \mathrm{cl}(g_i - \mathrm{cl}_i g_i)$,
-where $\mathrm{cl}$ clamps to $[-1, 1]$. Since $l_i \ge \tfrac12 R(1/(n+2)) > 0$, the truncated
+where $\mathrm{cl}$ clamps to $[-1, 1]$. Since $l_i \ge \tfrac12 \mathcal{R}(1/(n+2)) > 0$, the truncated
 force is bounded, by some $M$, and Lipschitz on the whole plane. For it the Dirichlet problem on
-an interval $[t_-, t_+]$ with data $g(t_-) = \alpha_0$, $g(t_+) = \beta_0$ is solved by shooting
+an interval $[t_-, t_+]$ with data $g(t_-) = \mathfrak{a}$, $g(t_+) = \mathfrak{b}$ is solved by shooting
 on the initial velocity $p$. With the velocity in the first order system clamped at a large value,
 the system is globally Lipschitz and has a solution on $[t_-, t_+]$ for every $p$, depending
 continuously on $p$ by Gronwall's inequality. Its velocity stays within $M(t_+ - t_-)$ of $p$, so
-for $|p| \le P = (|\beta_0 - \alpha_0| + M(t_+ - t_-)^2)/(t_+ - t_-) + 1$ the clamp is not reached
-and $g_p(t_+) = \alpha_0 + p(t_+ - t_-)$ up to $M(t_+ - t_-)^2$. On the square $|p_i| \le P$ the
-map $p \mapsto g_p(t_+) - \beta_0$ therefore has the signs required by the Poincar\'e-Miranda
+for $|p| \le P = (|\mathfrak{b} - \mathfrak{a}| + M(t_+ - t_-)^2)/(t_+ - t_-) + 1$ the clamp is not reached
+and $g_p(t_+) = \mathfrak{a} + p(t_+ - t_-)$ up to $M(t_+ - t_-)^2$. On the square $|p_i| \le P$ the
+map $p \mapsto g_p(t_+) - \mathfrak{b}$ therefore has the signs required by the Poincar\'e-Miranda
 theorem \cite{Miranda,Kulpa}, which gives a zero. By the maximum principle the solution does not
 leave the barriers: outside them the penalty term has the sign that excludes an extremum of the
 excess over a barrier, and the force on a gap decreases in the other gap. So the truncation is not
 active and the solution solves the gap equations.
 
-\emph{Passage to the limit.} Above the lower barrier the force is at most $C_F/R^2$ for a
-constant $C_F$, and since $R^3 = 45 t^2$,
-\[ \frac{1}{R^2} = -\frac{1}{15}\, \frac{d}{dt}\Bigl(\frac{R}{t}\Bigr) . \]
+\emph{Passage to the limit.} Above the lower barrier the force is at most $C_F/\mathcal{R}^2$ for a
+constant $C_F$, and since $\mathcal{R}^3 = 45 t^2$,
+\[ \frac{1}{\mathcal{R}^2} = -\frac{1}{15}\, \frac{d}{dt}\Bigl(\frac{\mathcal{R}}{t}\Bigr) . \]
 Hence the velocities of an approximate solution oscillate by at most
-$|g_i'(s) - g_i'(t)| \le \tfrac{C_F}{15}\bigl(R(t)/t - R(s)/s\bigr)$ for $t \le s$, and comparing
+$|g_i'(s) - g_i'(t)| \le \tfrac{C_F}{15}\bigl(\mathcal{R}(t)/t - \mathcal{R}(s)/s\bigr)$ for $t \le s$, and comparing
 $g_i'(t)$ with the slope of the secant of $g_i$ over $[t, n + 2]$, whose value is fixed by the
 boundary condition and the barriers, gives bounds on the velocities that are uniform in $n$. In
 particular the data $(g_i(1), g_i'(1))$ are bounded, and a subsequence converges. Let $g$ be the
@@ -1367,35 +1372,35 @@ solution with the limit data at $t = 1$. On every compact subinterval of $(0, \i
 is Lipschitz between the barriers, and Gronwall's inequality forward and backward from $t = 1$
 shows that the approximate solutions converge to $g$ there. So $g$ is defined for all $t > 0$,
 lies between the barriers, and its velocities satisfy
-\[ |g_i'(t) - w_i| \le c_V\, R(t)/t \qquad (t > 0) \]
-for a constant $c_V$. Since $R/t \to 0$, $g_i' \to w_i$, and since $g_i \le \tfrac12(R + Bt)$ both
+\[ |g_i'(t) - w_i| \le c_V\, \mathcal{R}(t)/t \qquad (t > 0) \]
+for a constant $c_V$. Since $\mathcal{R}/t \to 0$, $g_i' \to w_i$, and since $g_i \le \tfrac12(\mathcal{R} + Bt)$ both
 gaps tend to $0$ as $t \to 0$: the motion starts from triple collision.
 
-\emph{Sharp asymptotics at the collision.} For $c$ large the function
-$\tfrac12(R + c R^2 - 20 c^2 t^2)$ is a supersolution of the gap equations near $t = 0$, and a
+\emph{Sharp asymptotics at the collision.} For $c_\ast$ large the function
+$\tfrac12(\mathcal{R} + c_\ast \mathcal{R}^2 - 20 c_\ast^2 t^2)$ is a supersolution of the gap equations near $t = 0$, and a
 comparison with it by the maximum principle, on a short interval $(0, t_1]$ on which the gaps lie
-between the barriers, gives $g_i \le \tfrac12(R + c R^2)$ on $(0, t_1]$. With the lower barrier,
-$|g_i - \tfrac12 R| \le C R^2$. The force is homogeneous of degree $-2$ and Lipschitz near the
-Euler direction, so $\delta_i = g_i - \tfrac12 R$ satisfies $|\delta_i''| \le K/R$. A function on $(0, t_1]$ with
-$|\delta| \le C R^2$ and $|\delta''| \le K/R$ has $|\delta'| \le 3Kt/R$. Indeed
-$(3t/R)' = 3/R - 3tR'/R^2 = 1/R$, so $\delta' - 3Kt/R$ is nonincreasing. If
-$\delta'(t_0) = 3Kt_0/R(t_0) + \eta$ with $\eta > 0$, then $\delta' \ge \eta$ on $(0, t_0]$, so
-$\delta(t) - \delta(t/2) \ge \eta t/2$ and, by the bound on $\delta$, $\eta t \le 4 C R(t)^2$ for
-$t \le t_0$. Since $R^3 = 45 t^2$, $R^2/t \to 0$, and this fails for small $t$. The same argument
+between the barriers, gives $g_i \le \tfrac12(\mathcal{R} + c_\ast \mathcal{R}^2)$ on $(0, t_1]$. With the lower barrier,
+$|g_i - \tfrac12 \mathcal{R}| \le C \mathcal{R}^2$. The force is homogeneous of degree $-2$ and Lipschitz near the
+Euler direction, so $\delta_i = g_i - \tfrac12 \mathcal{R}$ satisfies $|\delta_i''| \le K/\mathcal{R}$. A function on $(0, t_1]$ with
+$|\delta| \le C \mathcal{R}^2$ and $|\delta''| \le K/\mathcal{R}$ has $|\delta'| \le 3Kt/\mathcal{R}$. Indeed
+$(3t/\mathcal{R})' = 3/\mathcal{R} - 3t\mathcal{R}'/\mathcal{R}^2 = 1/\mathcal{R}$, so $\delta' - 3Kt/\mathcal{R}$ is nonincreasing. If
+$\delta'(t_0) = 3Kt_0/\mathcal{R}(t_0) + \eta$ with $\eta > 0$, then $\delta' \ge \eta$ on $(0, t_0]$, so
+$\delta(t) - \delta(t/2) \ge \eta t/2$ and, by the bound on $\delta$, $\eta t \le 4 C \mathcal{R}(t)^2$ for
+$t \le t_0$. Since $\mathcal{R}^3 = 45 t^2$, $\mathcal{R}^2/t \to 0$, and this fails for small $t$. The same argument
 for $-\delta$ gives the lower bound. Hence
-\[ \bigl|g_i - \tfrac12 R\bigr| \le C R^2, \qquad \bigl|g_i' - \tfrac12 R'\bigr| \le 3 K t / R,
-   \qquad R' = \tfrac23 R/t . \]
+\[ \bigl|g_i - \tfrac12 \mathcal{R}\bigr| \le C \mathcal{R}^2, \qquad \bigl|g_i' - \tfrac12 \mathcal{R}'\bigr| \le 3 K t / \mathcal{R},
+   \qquad \mathcal{R}' = \tfrac23 \mathcal{R}/t . \]
 
 \emph{The reduced orbit.} Let $\sigma = g_0 + g_1$ and $g_- = g_0 - g_1$. On the line of $e$,
 $Z_1 = \sigma/\sqrt2$ and $Z_2 = g_-/\sqrt6$ (as multiples of $e$), $r^2 = \sigma^2/2 + g_-^2/6$,
-and the reduced state is
+and the reduced coordinates of the state are
 \[ x = \frac{g_-}{\sqrt3\,\sigma}, \qquad a = \frac{r^{3/2}}{\sigma}\,(\sigma'), \qquad
    c = \frac{r^{3/2}}{\sqrt3\,\sigma}\,(g_-'), \qquad y = b = d = 0, \]
-with derivatives in $t$. By the asymptotics, $\sigma = R + O(R^2)$, $g_- = O(R^2)$,
-$\sigma' = \tfrac23 R/t + O(t/R)$ and $g_-' = O(t/R)$. Hence $x = O(R) \to 0$,
-$c = O(t R^{-1/2}) \to 0$, and since $R^{3/2} = \sqrt{45}\, t$,
+with derivatives in $t$. By the asymptotics, $\sigma = \mathcal{R} + O(\mathcal{R}^2)$, $g_- = O(\mathcal{R}^2)$,
+$\sigma' = \tfrac23 \mathcal{R}/t + O(t/\mathcal{R})$ and $g_-' = O(t/\mathcal{R})$. Hence $x = O(\mathcal{R}) \to 0$,
+$c = O(t \mathcal{R}^{-1/2}) \to 0$, and since $\mathcal{R}^{3/2} = \sqrt{45}\, t$,
 \[ a \to 2^{-3/4} \cdot \sqrt{45} \cdot \tfrac23 = v_E . \]
-The size satisfies $r \le 2R$ near the collision, so $r^{3/2} \le 19\, t$ and
+The size satisfies $r \le 2\mathcal{R}$ near the collision, so $r^{3/2} \le 19\, t$ and
 $\tau = \int dt/r^{3/2} \to -\infty$ as $t \to 0$. So the reduced orbit tends to $E^+$ as
 $\tau \to -\infty$.
 
@@ -1416,7 +1421,10 @@ of time, and $\Theta$ a later time before the collision. There are $\delta > 0$ 
 $\kappa > 0$, $R \ge \max(1, 768/\kappa^3)$, $C$ and $C_2$ with the following properties. For each
 position $\varpi$ with $|\varpi - \varpi_0| \le \delta$ there is a solution $(Q_\varpi, P_\varpi)$ on $(-\infty, \Theta]$
 with $Q_\varpi(0) = \varpi$ and velocities tending to $a$ in the past, whose mutual distances are at least
-$\tfrac{\kappa}{2}(R + |t|)$ for $t \le 0$; it is the only solution with these properties. The
+$\tfrac{\kappa}{2}(R + |t|)$ and whose velocities stay within $24/(\kappa^2 R)$ of $a$ for $t \le 0$.
+Two solutions on $(-\infty, 0]$ with the same position at time $0$, velocities tending to $a$
+and within a common bound of $a$, and mutual distances at least $\tfrac{\kappa}{2}(R + |t|)$ for
+$t \le 0$ coincide on $(-\infty, 0]$. The
 state at time $\Theta$ is Lipschitz in $\varpi$ with constant $C$ and has a first order expansion in
 $\varpi$ with a remainder at most $C_2 |\varpi' - \varpi|^2$, uniformly in the base point $\varpi$; the linear term is
 given by the Jacobi fields whose velocities tend to $0$ in the past, which exist for every value
@@ -1428,41 +1436,40 @@ $\kappa$ and $R$ the free motions $\varpi + t a$ with $|\varpi - \varpi_0| \le \
 least $\kappa(R + |t|)$ for $t \le 0$, and $R$ can be taken large. With $F = 12/\kappa^2$ the force
 bound for distances $\tfrac{\kappa}{2}(R + |t|)$ and $L_{\kappa/2} = 192/\kappa^3$ the corresponding
 Lipschitz bound, require $8F \le \kappa R$ and $4 L_{\kappa/2} \le R$. Write a trajectory as
-$\varpi + t a + (1 + |t|)\xi(t)$ with $\xi$ bounded and continuous, and let the new $\xi$ be defined by
+$\varpi + t a + (1 + |t|)\upsilon(t)$ with $\upsilon$ bounded and continuous, and let the new $\upsilon$ be defined by
 the velocity $a + \int_{-\infty}^t \mathrm{accel}$ and the position $\varpi + \int_0^t$ of that
 velocity. The acceleration along a trajectory with distances at least
 $\tfrac{\kappa}{2}(R + |t|)$ is at most $F/(R + |t|)^2$; integrating twice, the first condition
 keeps the new trajectory in this class, and the second makes the map a contraction with factor
-$\tfrac12$ in the supremum norm of $\xi$. The fixed point is a solution on $(-\infty, 0]$ with
-$Q_\varpi(0) = \varpi$, velocities tending to $a$ and within $2F/R$ of $a$, and distances at least
+$\tfrac12$ in the supremum norm of $\upsilon$. The fixed point is a solution on $(-\infty, 0]$ with
+$Q_\varpi(0) = \varpi$, velocities tending to $a$ and within $2F/R = 24/(\kappa^2 R)$ of $a$, and distances at least
 $\tfrac{\kappa}{2}(R + |t|)$.
 
-\emph{Uniqueness.} For two such solutions the estimates of Lemma~\ref{lem:far} below, whose
+\emph{Uniqueness.} For two solutions as in the uniqueness statement the estimates of Lemma~\ref{lem:far} below, whose
 proof does not use the present theorem, applied with $\kappa/2$ in place of $\kappa$ and with the
 origin of time moved to $s$, give $|P(s) - P'(s)| \le 2 L_{\kappa/2} |Q(s) - Q'(s)|/R$ for every
 $s \le 0$. So $|Q - Q'|$ has derivative at most $(2L_{\kappa/2}/R)|Q - Q'|$, and Gronwall's inequality
-backward from $Q(0) = Q'(0)$ gives $Q = Q'$ on $(-\infty, 0]$; on $[0, \Theta]$ uniqueness of
-solutions of Newton's equations does the rest.
+backward from $Q(0) = Q'(0)$ gives $Q = Q'$ on $(-\infty, 0]$.
 
-\emph{Continuation.} The base solution has mutual distances at least $2r > 0$ on $[0, \Theta]$.
-Newton's equations are smooth where the distances are at least $r$, so by continuous dependence
-the members with $\varpi$ close to $\varpi_0$ exist on $[0, \Theta]$ with distances at least $r$, and
+\emph{Continuation.} The base solution has mutual distances at least $2\mathfrak{s} > 0$ on $[0, \Theta]$.
+Newton's equations are smooth where the distances are at least $\mathfrak{s}$, so by continuous dependence
+the members with $\varpi$ close to $\varpi_0$ exist on $[0, \Theta]$ with distances at least $\mathfrak{s}$, and
 Gronwall's inequality gives $|Q_{\varpi'}(t) - Q_\varpi(t)| + |P_{\varpi'}(t) - P_\varpi(t)| \le C |\varpi' - \varpi|$ there.
 
 \emph{First variation.} Along each member the Jacobi fields $(Y, Y')$ with $Y(0) = h$ and
 $Y' \to 0$ in the past exist for every $h$. On $(-\infty, 0]$ the field is the fixed point of
 the same construction applied to the linear equation $Y'' = D\,\mathrm{accel}(Q_\varpi(t))\, Y$:
-writing $Y(t) = h + (1 + |t|)\zeta(t)$ with $\zeta$ bounded and continuous and defining the new
+writing $Y(t) = h + (1 + |t|)\mathfrak{y}(t)$ with $\mathfrak{y}$ bounded and continuous and defining the new
 velocity as $\int_{-\infty}^t$ of the right hand side, the map is a contraction with factor
 $\tfrac12$ by $4L_{\kappa/2} \le R$; the field is unique and satisfies
 $|Y(t)| \le 2|h|(1 + |t|)$ and $|Y'(t)| \le 2L_{\kappa/2}|h|/R$. On $[0, \Theta]$ it is continued
 as the solution of the linear variational equation with the data $(Y(0), Y'(0))$, which exists
-because the coefficients are bounded where the distances are at least $r$. On
+because the coefficients are bounded where the distances are at least $\mathfrak{s}$. On
 the half line the fixed point equation has a second order Taylor expansion, which gives
 $|Q_{\varpi'} - Q_\varpi - Y| + |P_{\varpi'} - P_\varpi - Y'| \le C_2 |\varpi' - \varpi|^2$ for $Y(0) = \varpi' - \varpi$, uniformly on
 $(-\infty, 0]$. On $[0, \Theta]$ the remainder solves the variational equation with a source
 quadratic in the difference of the solutions, which is at most $C^2|\varpi' - \varpi|^2$ times a bound on
-the second derivative of the force where the distances are at least $r$; Gronwall's inequality
+the second derivative of the force where the distances are at least $\mathfrak{s}$; Gronwall's inequality
 carries the bound to $\Theta$. The linear term at $\Theta$ is the map $h \mapsto (Y(\Theta), Y'(\Theta))$.
 \end{proof}
 
@@ -1476,13 +1483,13 @@ reduced state of $(Q_\varpi(\Theta), -P_\varpi(\Theta))$.
 
 Let $(Q, P)$ and $(Q', P')$ be two solutions on $(-\infty, 0]$ with velocities tending to $a$ in
 the past and mutual distances at least $\kappa(R + |t|)$, where $R \ge 1$ and $4L_\kappa \le R$ with
-$L_\kappa = 24/\kappa^3$, and let $\beta_0 = |Q(0) - Q'(0)|$. Then for $t \le 0$
-\[ |P(t) - P'(t)| \le \frac{L_\kappa \beta_0}{(R + |t|)^2}, \]
+$L_\kappa = 24/\kappa^3$, and let $\mathfrak{d}_0 = |Q(0) - Q'(0)|$. Then for $t \le 0$
+\[ |P(t) - P'(t)| \le \frac{L_\kappa \mathfrak{d}_0}{(R + |t|)^2}, \]
 the difference $Q(t) - Q'(t)$ converges as $t \to -\infty$ to a limit $c$ with
-$|c - (Q(t) - Q'(t))| \le L_\kappa\beta_0/(R + |t|)$, in particular
-$|c - (Q(0) - Q'(0))| \le L_\kappa\beta_0/R \le \beta_0/4$. If, with gaps measured along $e$, the first gap of $Q'$
+$|c - (Q(t) - Q'(t))| \le L_\kappa\mathfrak{d}_0/(R + |t|)$, in particular
+$|c - (Q(0) - Q'(0))| \le L_\kappa\mathfrak{d}_0/R \le \mathfrak{d}_0/4$. If, with gaps measured along $e$, the first gap of $Q'$
 exceeds that of $Q$, and the second gap of $Q$ exceeds that of $Q'$, at time $0$ by at least
-$\theta\beta_0 > 0$ with $\theta > 2L_\kappa/R$, then both differences of
+$\theta\mathfrak{d}_0 > 0$ with $\theta > 2L_\kappa/R$, then both differences of
 the gaps tend to positive limits as $t \to -\infty$, and the differences of the gap velocities
 tend to $0$.
 \end{lemma}
@@ -1495,23 +1502,23 @@ $|\mathrm{accel}(Q(t)) - \mathrm{accel}(Q'(t))| \le L_\kappa |Q(t) - Q'(t)|/(R +
 $P(t) - P'(t) = \int_{-\infty}^t (\mathrm{accel}(Q) - \mathrm{accel}(Q'))$. Let $M$ be the supremum
 of $|Q(s) - Q'(s)|/(1 + |s|)$ over $s \le 0$, finite because both velocities are bounded. Since
 $1 + |s| \le R + |s|$, the difference of the velocities is at most $L_\kappa M/(R + |t|) \le L_\kappa M/R$, so
-$|Q(s) - Q'(s)| \le \beta_0 + (L_\kappa M/R)|s| \le \beta_0 + \tfrac14 M |s|$, and $M \le \beta_0 + M/4$.
-So $|Q(s) - Q'(s)| \le 2\beta_0(1 + |s|)$ and $|P(s) - P'(s)| \le 2L_\kappa\beta_0/(R + |s|)$. To see
+$|Q(s) - Q'(s)| \le \mathfrak{d}_0 + (L_\kappa M/R)|s| \le \mathfrak{d}_0 + \tfrac14 M |s|$, and $M \le \mathfrak{d}_0 + M/4$.
+So $|Q(s) - Q'(s)| \le 2\mathfrak{d}_0(1 + |s|)$ and $|P(s) - P'(s)| \le 2L_\kappa\mathfrak{d}_0/(R + |s|)$. To see
 that $Q - Q'$ is bounded, fix $t_0 < 0$ and let $N$ be the maximum of $|Q - Q'|$ on $[t_0, 0]$. On
 $[t_0, 0]$ the difference of the velocities is at most
-$2L_\kappa\beta_0/(R + |t_0|) + \tfrac{L_\kappa N}{2}(R + |t|)^{-2}$, and integrating from $t$ to $0$ gives
-$N \le \beta_0 + 2L_\kappa\beta_0 + N/8$. This bound on $N$ does not depend on $t_0$.
+$2L_\kappa\mathfrak{d}_0/(R + |t_0|) + \tfrac{L_\kappa N}{2}(R + |t|)^{-2}$, and integrating from $t$ to $0$ gives
+$N \le \mathfrak{d}_0 + 2L_\kappa\mathfrak{d}_0 + N/8$. This bound on $N$ does not depend on $t_0$.
 
 \emph{The bounds.} Let $S$ be the supremum of $|Q - Q'|$ on $(-\infty, 0]$. Integrating the
 acceleration bound, $|P(t) - P'(t)| \le \tfrac{L_\kappa S}{2}(R + |t|)^{-2}$ and
 $|(Q(t) - Q'(t)) - (Q(s) - Q'(s))| \le \tfrac{L_\kappa S}{2}\bigl((R - t)^{-1} - (R - s)^{-1}\bigr)$ for
-$s \le t \le 0$. With $t = 0$ this gives $S \le \beta_0 + L_\kappa S/(2R) \le \beta_0 + S/8$, so
-$S \le 2\beta_0$, and inserting $S \le 2\beta_0$ gives the velocity bound and the Cauchy estimate
-$|(Q(t) - Q'(t)) - (Q(s) - Q'(s))| \le L_\kappa\beta_0\bigl((R - t)^{-1} - (R - s)^{-1}\bigr)$. Hence
+$s \le t \le 0$. With $t = 0$ this gives $S \le \mathfrak{d}_0 + L_\kappa S/(2R) \le \mathfrak{d}_0 + S/8$, so
+$S \le 2\mathfrak{d}_0$, and inserting $S \le 2\mathfrak{d}_0$ gives the velocity bound and the Cauchy estimate
+$|(Q(t) - Q'(t)) - (Q(s) - Q'(s))| \le L_\kappa\mathfrak{d}_0\bigl((R - t)^{-1} - (R - s)^{-1}\bigr)$. Hence
 $Q - Q'$ converges, at the stated rate.
 
 \emph{Gaps.} A gap difference is the component along $e$ of a difference of two bodies, so its
-limit differs from its value at time $0$ by at most $2L_\kappa\beta_0/R < \theta\beta_0$. The limits are
+limit differs from its value at time $0$ by at most $2L_\kappa\mathfrak{d}_0/R < \theta\mathfrak{d}_0$. The limits are
 therefore positive. The differences of the gap velocities are bounded by the velocity bound and
 tend to $0$.
 \end{proof}
@@ -1564,7 +1571,8 @@ $k > 0$ and $2LK_c < 1$.
 \end{lemma}
 \begin{proof}
 \emph{Reduced state of a collinear state.} With $\sigma = g_0 + g_1$, $g_- = g_0 - g_1$ and
-$\hat q = r^{3/2}/\sigma > 0$, as in the proof of Theorem~\ref{thm:collision},
+$\hat q = r^{3/2}/\sigma > 0$, as in the proof of Theorem~\ref{thm:collision}, the reduced
+coordinates are
 \[ x = \frac{g_-}{\sqrt3\,\sigma}, \qquad a = \hat q (v_0 + v_1), \qquad c = \frac{\hat q (v_0 - v_1)}{\sqrt3},
    \qquad 8 \hat q^4 = \sigma^2 (1 + x^2)^3, \]
 and $y = b = d = 0$. In the adapted coordinates at $E^+$ the unstable
@@ -1621,9 +1629,10 @@ than both gaps of $\varpi_0$. Let $\xi > 0$; the case $\xi < 0$ is the same with
 exchanged.
 
 \emph{Collinearity.} The reflection of the plane in the line of $e$ maps the member to a
-solution with the same position at time $0$, the same incoming velocities and the same
-separation in the past; by the uniqueness in Theorem~\ref{thm:family} it is the member itself.
-So the member moves on the line of $e$ for $t \le \Theta$, and its gaps solve the gap equations.
+solution with the same position at time $0$, the same incoming velocities, the same
+separation in the past and the same bound on the velocities; by the uniqueness in
+Theorem~\ref{thm:family} it agrees with the member on $(-\infty, 0]$, and by uniqueness for
+Newton's equations on $[0, \Theta]$. So the member moves on the line of $e$ for $t \le \Theta$, and its gaps solve the gap equations.
 
 \emph{Order in the far past.} At time $0$ the first gap of the member exceeds that of the base by
 $3\xi = \tfrac32 |\xi d|$, and the second gap of the base exceeds that of the member by the same
@@ -1637,9 +1646,9 @@ with the velocities in reversed time ordered as in Lemma~\ref{lem:cone}; by cont
 holds at $t = \Theta$. The reduced state of the reversed member is the reduced state built from
 these gaps and velocities in reversed time.
 
-\emph{Sign.} The graph used for the comparison is $\Phi = \Phi_E \circ r$, where $r$ is the radial
+\emph{Sign.} The graph used for the comparison is $\Phi = \Phi_E \circ \mathrm{ret}$, where $\mathrm{ret}$ is the radial
 retraction of the unstable coordinates onto the ball of radius $\rho/2$, $\rho$ the radius of the
-box. It agrees with $\Phi_E$ on that ball, it is defined everywhere, and since $r$ is
+box. It agrees with $\Phi_E$ on that ball, it is defined everywhere, and since $\mathrm{ret}$ is
 $2$-Lipschitz it is $2L_E$-Lipschitz. For $|\xi|$ small the unstable coordinate of the member
 also lies in that ball, so at the member $\Phi$ is $\Phi_E$. Lemma~\ref{lem:cone}, with the base as first state, the
 member as second and $L = 2L_E$, gives $k > 0$ because the gap inequalities are strict, and the
@@ -1662,36 +1671,37 @@ $(y, d) \mapsto \bigl(y, (d - \tfrac34 v_E y)/\omega\bigr)$ of Lemma~\ref{lem:li
 and the same holds for $(Dy, -Dd)$, which is the variation of the reversed motion.
 \end{theorem}
 \begin{proof}
-Let the collision orbit be $x_k(t)\, e$ and write the transverse field as $\eta_k(t)\, f$, with
+Let the collision orbit be $\bar x_k(t)\, e$ and write the transverse field as $\eta_k(t)\, f$, with
 $f$ the unit vector obtained by rotating $e$ by a right angle. The transverse part of the
-variational equation along a collinear motion is $\eta'' = -\Lambda(x)\eta$, where $\Lambda(x)$ is
-the symmetric matrix of the pair interactions; the infinitesimal rotation $\eta = x$ is a
+variational equation along a collinear motion is $\eta'' = -\Lambda(\bar x)\eta$, where $\Lambda(\bar x)$ is
+the symmetric matrix of the pair interactions; the infinitesimal rotation $\eta = \bar x$ is a
 solution, since the rotations of a solution are solutions.
 
 \emph{The Wronskian.} By symmetry of $\Lambda$ the Wronskian
-$W = \sum_k (x_k \eta_k' - x_k' \eta_k)$ is constant. It is the first variation of the angular
-momentum $\sum_k (x_k\, \eta_k' - x_k'\, \eta_k)$ of the collinear motion in the direction of the
+$W = \sum_k (\bar x_k \eta_k' - \bar x_k' \eta_k)$ is constant. It is the first variation of the angular
+momentum $\sum_k (\bar x_k\, \eta_k' - \bar x_k'\, \eta_k)$ of the collinear motion in the direction of the
 field, so $W = 0$ by hypothesis.
 
 \emph{Bending numerators.} Let $J_1(\eta) = (\eta_3 - \eta_1)/\sqrt2$ and
 $J_2(\eta) = \sqrt{2/3}\,(\eta_2 - \tfrac12(\eta_1 + \eta_3))$ be the Jacobi combinations, so that
-$Z_j = J_j(x)$ and $V_j = J_j(x')$ as multiples of $e$, and the variation changes them by
+$Z_j = J_j(\bar x)$ and $V_j = J_j(\bar x')$ as multiples of $e$, and the variation changes them by
 $i J_j(\eta)$ and $i J_j(\eta')$. The first variation of $r$ vanishes, because the variation is
 orthogonal to the positions. Differentiating $\zeta = Z_2/Z_1$ and $\beta_j = r^{3/2} V_j/Z_1$,
 \[ Dy = \frac{J_2(\eta) Z_1 - Z_2 J_1(\eta)}{Z_1^2}, \quad
    Db = r^{3/2} \frac{J_1(\eta') Z_1 - V_1 J_1(\eta)}{Z_1^2}, \quad
    Dd = r^{3/2} \frac{J_2(\eta') Z_1 - V_2 J_1(\eta)}{Z_1^2} . \]
-At a collinear state $y = b = d = 0$ and $\ell = 0$, so $D\ell = (Db + x\, Dd - c\, Dy)/N$, and
+At a collinear state the reduced coordinates satisfy $y = b = d = 0$ and $\ell = 0$, so, with the
+reduced coordinates $x$ and $c$ of the state, $D\ell = (Db + x\, Dd - c\, Dy)/N$, and
 since $C = r^{1/2}\ell$ the first variation of the angular momentum is $r^{1/2} D\ell$, a positive
 multiple of $D\ell$. Suppose $Dy = Dd = 0$ at some time $t$. Then $W = 0$ gives $Db = 0$. Now
-$Dy = 0$ says $(J_1(\eta), J_2(\eta)) = \mu (Z_1, Z_2)$ with $\mu = J_1(\eta)/Z_1$, so $\eta = \mu x$,
+$Dy = 0$ says $(J_1(\eta), J_2(\eta)) = \mu (Z_1, Z_2)$ with $\mu = J_1(\eta)/Z_1$, so $\eta = \mu \bar x$,
 the Jacobi combinations being injective on vectors of zero sum. Then $Db = Dd = 0$ say
-$J_j(\eta') = \mu V_j$, so $\eta' = \mu x'$: at time $t$ the field has the data of $\mu$ times the
+$J_j(\eta') = \mu V_j$, so $\eta' = \mu \bar x'$: at time $t$ the field has the data of $\mu$ times the
 infinitesimal rotation.
 
-\emph{Contradiction.} Both $\eta$ and $\mu x$ solve $\eta'' = -\Lambda(x)\eta$ with the same data at
-$t$, so $\eta = \mu x$ for all times. As $t \to -\infty$, $\eta' \to 0$ while
-$x' \to (\alpha_k) \neq 0$; hence $\mu = 0$ and $\eta = 0$, contrary to the hypothesis. So
+\emph{Contradiction.} Both $\eta$ and $\mu \bar x$ solve $\eta'' = -\Lambda(\bar x)\eta$ with the same data at
+$t$, so $\eta = \mu \bar x$ for all times. As $t \to -\infty$, $\eta' \to 0$ while
+$\bar x' \to (\alpha_k) \neq 0$; hence $\mu = 0$ and $\eta = 0$, contrary to the hypothesis. So
 $(Dy, Dd) \neq 0$ at every time. The bending frame is an invertible linear map of $(y, d)$, so
 the image is nonzero; the same holds for $(Dy, -Dd)$.
 \end{proof}
@@ -1705,24 +1715,24 @@ of zero sum.
 For a transverse offset $c f$ of zero sum, $\sum_k c_k = 0$, let $\eta_c$ be the transverse
 Jacobi field of the family with $\eta_c(0) = c$ and $\eta_c' \to 0$ in the past
 (Theorem~\ref{thm:family}). The first variation of the angular momentum at $\varpi_0$ in the direction
-$c f$ is a nonzero constant times the Wronskian $W(x, \eta_c)$, where $x$ is the infinitesimal
+$c f$ is a nonzero constant times the Wronskian $W(\bar x, \eta_c)$, where $\bar x$ is the infinitesimal
 rotation of the base member.
 
 \emph{A Lagrangian plane.} By the linearized form of the far field bounds of
 Lemma~\ref{lem:far}, the fields $\eta_c$ are bounded and $\eta_c' = O(t^{-2})$ as
 $t \to -\infty$. For two of them the symplectic form
-$\omega(\eta_c, \eta_{c'}) = \sum_k (\eta_{c,k}\, \eta_{c',k}' - \eta_{c,k}'\, \eta_{c',k})$ is
+$\Omega(\eta_c, \eta_{c'}) = \sum_k (\eta_{c,k}\, \eta_{c',k}' - \eta_{c,k}'\, \eta_{c',k})$ is
 constant, by symmetry of $\Lambda$, and tends to $0$ in the past, so it vanishes. The data
 $(\eta_c(0), \eta_c'(0))$ with $\sum_k c_k = 0$ form a plane $\Pi$ of dimension $2$ in the space
 of transverse data of zero sum (positions and velocities each of zero sum), which has dimension
 $4$; the form vanishes on $\Pi$, so $\Pi$ is Lagrangian and equals its symplectic orthogonal.
 
 \emph{The rotation.} The centre of mass and the total momentum of the base member are $0$, so the
-data $(x(0), x'(0))$ of the infinitesimal rotation have zero sum. If the first variation of the
-angular momentum vanished for all $c$, then $\omega((x(0), x'(0)), \Pi) = 0$, so
-$(x(0), x'(0)) \in \Pi$: it is the datum of the family field $\eta_{x(0)}$. By uniqueness for the
-linear equation $\eta'' = -\Lambda(x)\eta$, the family field equals the rotation $x$. But
-$\eta_{x(0)}' \to 0$ in the past, while $x' \to (\alpha_k) \neq 0$. This contradiction proves
+data $(\bar x(0), \bar x'(0))$ of the infinitesimal rotation have zero sum. If the first variation of the
+angular momentum vanished for all $c$, then $\Omega((\bar x(0), \bar x'(0)), \Pi) = 0$, so
+$(\bar x(0), \bar x'(0)) \in \Pi$: it is the datum of the family field $\eta_{\bar x(0)}$. By uniqueness for the
+linear equation $\eta'' = -\Lambda(\bar x)\eta$, the family field equals the rotation $\bar x$. But
+$\eta_{\bar x(0)}' \to 0$ in the past, while $\bar x' \to (\alpha_k) \neq 0$. This contradiction proves
 the lemma.
 \end{proof}
 
@@ -1733,7 +1743,8 @@ that the reduced state $\mathfrak{B}(\xi, x, y)$ at time $\Theta$ of the reverse
 $\varpi_0 + \xi d + x\, n_x(\xi) + y\, n_y$ has the following properties for small $\xi, x, y$.
 \begin{enumerate}
 \item It is continuous, and for $x = y = 0$ the sign statement of Theorem~\ref{thm:sign}
-holds, the box at $E^+$ being chosen with $2L_E \cdot 2K_c < 1$; the collinear stable coordinate relative to the unstable graph is Lipschitz in $(x, y)$.
+holds, the box at $E^+$ being chosen with $2L_E \cdot 2K_c < 1$; the collinear stable coordinate relative to the unstable graph differs
+from its value at $x = y = 0$ by at most $C(|x| + |y|)$.
 \item Its bending coordinate $z$ satisfies
 $|z - x Z_0| \le C (|\xi| |x| + |y| + x^2)$ with $Z_0 \neq 0$.
 \item Its scaled angular momentum satisfies $|\ell - y\, g(\xi)| \le C (x^2 + y^2)$ with $g$
@@ -1772,7 +1783,7 @@ $\ell = x\, \mathcal{W}_\xi(n_x(\xi)) + y\, \mathcal{W}_\xi(n_y) + O(x^2 + y^2)$
 holds with $g(\xi) = \mathcal{W}_\xi(n_y)$, and with the sign of $n_y$ chosen so that $g > 0$.
 
 \emph{Bending (2).} At the collinear member $z = 0$, because $z$ is a linear function of the
-reduced coordinates $y$ and $d$, which vanish at collinear states. Let $Z_0$ be the first
+reduced coordinates $y$ and $d$ of the state, which vanish at collinear states. Let $Z_0$ be the first
 variation of $z$ along the Jacobi field of the base with value $n_x(0) = c_x f$ at time $0$. That
 field is transverse, of zero sum, with velocity tending to $0$ in the past, nonzero, and its
 Wronskian with the rotation vanishes since $\mathcal{W}_0(c_x f) = 0$; Theorem~\ref{thm:bending} gives
@@ -1785,10 +1796,11 @@ $y$. This is (2).
 \emph{Sign and regularity (1).} $\mathfrak{B}$ is a composition of continuous maps. For
 $x = y = 0$ it is the reduced state of the reversed member $\varpi_0 + \xi d$, and
 Theorem~\ref{thm:sign} applies. The collinear stable coordinate relative to the unstable graph is
-$s_k - \Phi(u)_k$ in the adapted coordinates at $E^+$, with $\Phi = \Phi_E \circ r$ the
+$s_k - \Phi(u)_k$ in the adapted coordinates at $E^+$, with $\Phi = \Phi_E \circ \mathrm{ret}$ the
 $2L_E$-Lipschitz extension of the proof of Theorem~\ref{thm:sign}; the reduced state is Lipschitz in
 $(x, y)$ by Theorem~\ref{thm:family} and the differentiability of the reduction map, and the
-adapted coordinates and $\Phi$ are Lipschitz, so this coordinate is Lipschitz in $(x, y)$.
+adapted coordinates and $\Phi$ are Lipschitz, so this coordinate differs from its value at
+$(\xi, 0, 0)$ by at most $C(|x| + |y|)$.
 
 \emph{Energy (4).} In the past the velocities of every member tend to $a$ and the distances grow
 linearly, so the energy is $\lim \tfrac12 \sum_i |P_i|^2 = \tfrac12 \sum_i \alpha_i^2 > 0$. Time
@@ -1828,7 +1840,12 @@ rest point are linear coordinates centred at the rest point, and $C$ denotes con
 may change from line to line. Choose times $\tau_L \le \tau_E$ such that $\tilde q$ is in the box at
 $L^-$ before $\tau_L$ and in the box at $E^+$ after $\tau_E$. Write $(\mathfrak{u}_0, \Phi_L(\mathfrak{u}_0))$
 for the coordinates of $\tilde q(\tau_L)$ at $L^-$ and $(\Psi_E(\sigma_0), \sigma_0)$ for those of
-$\tilde q(\tau_E)$ at $E^+$.
+$\tilde q(\tau_E)$ at $E^+$. Since $\tilde q$ tends to $L^-$ and to $E^+$, and
+$\mathcal{K}_L < \alpha_L$, $\mathcal{K}_E < \beta_E$, we take $\tau_L$ and $\tau_E$ such that the base
+points lie in the open admissible sets,
+\[ |\mathfrak{u}_0| + \mathcal{K}_L \rho_L/\alpha_L < \rho_L, \qquad
+   |\sigma_0| + \mathcal{K}_E \rho_E/\beta_E < \rho_E , \]
+as Theorem~\ref{thm:graphdiff} requires.
 
 \subsection{The transit map}
 
@@ -1856,11 +1873,12 @@ vector, $\mathfrak{u} \mapsto W_{\mathfrak{u}}$ and $\Lambda$ are linear.
 $L^-$, and $\tilde q(\tau_L)$ has base point $\mathfrak{u}_0$. By Theorem~\ref{thm:graphdiff} there is a
 variation bounded in the past whose value at $\tau_L$ has unstable coordinate $\mathfrak{u}$; its
 stable coordinate there is $A_0\mathfrak{u}$, so by uniqueness for the linear equation it is
-$W_{\mathfrak{u}}$. A variation bounded in the past along an orbit that tends to the hyperbolic rest
-point $L^-$ tends to $0$: in the adapted coordinates it solves the linearization at $L^-$ up to
-a perturbation whose coefficients tend to $0$, and a solution of such a system that is bounded
-as $\tau \to -\infty$ tends to $0$ exponentially. Hence every $W_{\mathfrak{u}}$
-tends to $0$ at $-\infty$. Conversely a variation $w$ that tends to $0$ at $-\infty$ is
+$W_{\mathfrak{u}}$. A variation bounded in the past along the orbit $\tilde q(\tau_L + \cdot\,)$, which stays
+in the box at $L^-$ for $\tau \le 0$, tends to $0$ exponentially: by Theorem~\ref{thm:graphdiff}
+it lies in the cone $|w_s| \le L |w_u|$, with $L$ the Lipschitz
+bound of the box, and $|w_u(\tau)| \le |w_u(0)|\, e^{(\alpha_L - \mathcal{K}_L - \mathcal{K}_L L)\tau}$ for
+$\tau \le 0$ (in the formalization \texttt{variation\_in\_cone} and \texttt{variation\_decay}).
+Hence every $W_{\mathfrak{u}}$ tends to $0$ at $-\infty$. Conversely a variation $w$ that tends to $0$ at $-\infty$ is
 $W_{\mathfrak{u}}$ for $\mathfrak{u} = (w(\tau_L))_u$, by Theorem~\ref{thm:graphdiff} and the same
 uniqueness.
 
@@ -1890,7 +1908,7 @@ $\varphi(\Lambda \hat{\mathfrak{u}}) = |\Lambda \hat{\mathfrak{u}}| \neq 0$.
 
 The field $F$ is twice continuously differentiable on the regular states. There are
 $\delta > 0$ and $C$ with the following properties. For every $x$ with
-$|x - \tilde q(\tau_L)| \le \delta$ the solution $y$ of $w' = F(w)$ with $y(\tau_L) = x$ exists on
+$|x - \tilde q(\tau_L)| \le \delta$ the solution $y$ of the reduced system with $y(\tau_L) = x$ exists on
 $[\tau_L, \tau_E]$ and is unique. For two such solutions $y_1, y_2$ with initial values
 $x_1, x_2$, and for $\tau \in [\tau_L, \tau_E]$,
 \[ |y_2(\tau) - y_1(\tau)| \le C |x_2 - x_1|, \qquad
@@ -1920,7 +1938,7 @@ Picard-Lindel\"of theorem gives a unique solution $\tilde y$ of $\tilde y' = \ti
 \tilde y)$ on $[\tau_L, \tau_E]$ with $\tilde y(\tau_L) = x$. Since $\tilde q$ solves the same
 equation, Gronwall's inequality gives $|\tilde y(t) - \tilde q(t)| \le |x - \tilde q(\tau_L)|
 e^{K'(t - \tau_L)}$. If $\delta e^{K'(\tau_E - \tau_L)} < \rho$ the retraction is never active,
-and $\tilde y$ solves $w' = F(w)$. Conversely, a solution of $w' = F(w)$ with initial value $x$
+and $\tilde y$ solves the reduced system. Conversely, a solution of the reduced system with initial value $x$
 stays in the tube up to its first exit time, where it solves the modified equation and hence
 equals $\tilde y$; so it never leaves the tube, and it is $\tilde y$.
 
@@ -1955,19 +1973,19 @@ for $\mathfrak{u} = \mathfrak{u}_0 + \mu \hat{\mathfrak{u}}$ with $|\mu| \le \de
 The Lipschitz property is the first estimate of Lemma~\ref{lem:taylor}, since the coordinates
 at both points are linear. Write $z = (\mathfrak{u}, s)$ and $z_0 = (\mathfrak{u}_0, \Phi_L(\mathfrak{u}_0))$, and
 decompose
-\[ z - z_0 = \bigl(\mathfrak{u} - \mathfrak{u}_0,\ A_0(\mathfrak{u} - \mathfrak{u}_0)\bigr) + (0, r), \qquad
-   r = \bigl(s - \Phi_L(\mathfrak{u})\bigr)
+\[ z - z_0 = \bigl(\mathfrak{u} - \mathfrak{u}_0,\ A_0(\mathfrak{u} - \mathfrak{u}_0)\bigr) + (0, \mathfrak{r}), \qquad
+   \mathfrak{r} = \bigl(s - \Phi_L(\mathfrak{u})\bigr)
      + \bigl(\Phi_L(\mathfrak{u}) - \Phi_L(\mathfrak{u}_0) - A_0(\mathfrak{u} - \mathfrak{u}_0)\bigr) . \]
 Let $\varepsilon_1, \varepsilon_2 > 0$. Since $\Phi_L$ is differentiable at $\mathfrak{u}_0$, the
 second bracket is at most $\varepsilon_1 |\mathfrak{u} - \mathfrak{u}_0|$ for $\mathfrak{u}$ close to $\mathfrak{u}_0$,
-so $|r| \le \varepsilon_1 |\mathfrak{u} - \mathfrak{u}_0| + |s - \Phi_L(\mathfrak{u})|$ and
+so $|\mathfrak{r}| \le \varepsilon_1 |\mathfrak{u} - \mathfrak{u}_0| + |s - \Phi_L(\mathfrak{u})|$ and
 $|z - z_0| \le M_0 (|\mathfrak{u} - \mathfrak{u}_0| + |s - \Phi_L(\mathfrak{u})|)$ with $M_0$ depending on
 the Lipschitz constant of $\Phi_L$.
 
 By Lemma~\ref{lem:taylor} with $x_1 = \tilde q(\tau_L)$, the end point is $\tilde q(\tau_E) + w(\tau_E) + R$
 with $|R| \le C_T |z - z_0|^2$, where $w$ is the variation with initial coordinates $z - z_0$.
 By linearity $w = W_{\mathfrak{u} - \mathfrak{u}_0} + V$, where $V$ is the variation with initial
-coordinates $(0, r)$, and $|V(\tau_E)| \le M_1 |r|$ because the solution operator of the
+coordinates $(0, \mathfrak{r})$, and $|V(\tau_E)| \le M_1 |\mathfrak{r}|$ because the solution operator of the
 variational equation on $[\tau_L, \tau_E]$ is bounded. In the coordinates at $E^+$ the end point
 is therefore $(\Psi_E(\sigma_0) + \Delta u, \sigma_0 + \Delta s)$, where $(\Delta u, \Delta s)$
 are the coordinates of $W_{\mathfrak{u} - \mathfrak{u}_0}(\tau_E) + V(\tau_E) + R$, and
@@ -2004,7 +2022,8 @@ momentum $\ell$ satisfy
    \le \varepsilon\, e^{-\nu \tau} \bigl( |z(0)| + |\ell(0)| \bigr), \qquad \nu = v_E / 4 . \]
 \end{theorem}
 \begin{proof}
-\emph{The bending equations.} The collinear states $\{y = b = d = 0\}$ form an invariant set of
+\emph{The bending equations.} In this proof $x, y, a, b, c, d$ are the reduced coordinates of the
+state. The collinear states $\{y = b = d = 0\}$ form an invariant set of
 the reduced system, and the derivatives of $y$ and $d$ are explicit combinations of $y$, $b$,
 $d$; for instance $\zeta' = \beta_2 - \zeta\beta_1$ gives $y' = d - x b - y a$. Eliminating $b$
 through $b = (1 + x^2 + y^2)\ell - x d + y c$ (Lemma~\ref{lem:ell}) gives the exact identities
@@ -2013,22 +2032,22 @@ through $b = (1 + x^2 + y^2)\ell - x d + y c$ (Lemma~\ref{lem:ell}) gives the ex
 where $M$ is the constant matrix of the linear part at $E^+$ and the coefficients $c_j$ are
 explicit functions of the state, differentiable at $E^+$, that vanish at $E^+$. In the first
 row $c_0 = v_E - a - x c$, $c_1 = x^2$ and $c_2 = -x(1 + x^2 + y^2)$; in the second row the
-coefficient of $\ell$ is $\pm c (1 + x^2 + y^2)$. In particular the forcing terms are of first
+coefficient of $\ell$ is $c_5 = -c (1 + x^2 + y^2)$, from the term $-bc$ of $\operatorname{Im}\beta_2'$. In particular the forcing terms are of first
 order in $(y, d, \ell)$ with coefficients of first order in the distance to $E^+$: on a small
 ball, $|c_j(w)| \le K_1 |w - E^+|$. Since
 $\ell' = -\frac12 v\ell$ and the differential of $\ell$ at $E^+$ is that of $b$, the
 eigenvalues of the linearization at $E^+$ in the directions transverse to the collinear states
 are those of $M$ together with $-v_E/2$; by Lemma~\ref{lem:linear} the eigenvalues of $M$ are
 $-\nu \pm i\omega$. The bending coordinate $z$ is the complex linear combination of $y$
-and $d$ that diagonalizes $M$; then $|y| + |d| \le C|z|$ and, with $\lambda = \nu - i\omega$,
-\[ z' = -\lambda z + g, \qquad |g| \le K\, |w - E^+| \bigl( |z| + |\ell| \bigr) . \]
+and $d$ that diagonalizes $M$; then $|y| + |d| \le C|z|$ and, with $\lambda_z = \nu - i\omega$,
+\[ z' = -\lambda_z z + g, \qquad |g| \le K\, |w - E^+| \bigl( |z| + |\ell| \bigr) . \]
 
 \emph{The angular momentum.} Near $E^+$ the scaled radial velocity satisfies $v \ge v_E/2$,
 since $v = v_E$ at $E^+$. By $\ell' = -\frac12 v \ell$ the function $e^{\nu t}|\ell(t)|$ is
 nonincreasing, so $e^{\nu t} |\ell(t)| \le |\ell(0)|$.
 
-\emph{Gronwall's inequality.} Let $Z(t) = e^{\lambda t} z(t)$ and
-$f(t) = \max(|Z(t)|, |\ell(0)|)$. Then $Z' = e^{\lambda t} g$, and
+\emph{Gronwall's inequality.} Let $Z(t) = e^{\lambda_z t} z(t)$ and
+$f(t) = \max(|Z(t)|, |\ell(0)|)$. Then $Z' = e^{\lambda_z t} g$, and
 $|Z'| \le K |w - E^+| (|Z| + e^{\nu t}|\ell|) \le 2K\, |w(t) - E^+|\, f(t)$. Hence
 $f(t) \le \max(|z(0)|, |\ell(0)|) \exp\bigl(2K \int_0^t |w - E^+|\bigr)$, and integrating $Z'$
 once more,
@@ -2093,9 +2112,9 @@ and Lipschitz.
 \begin{lemma}[The energy as a coordinate]\label{lem:injective}
 
 The quantity $\mathcal{E}$ vanishes on the stable graph of $E^+$ and on the unstable graph of
-$L^-$. There is $r > 0$ such that for every stable coordinate $s$ at $E^+$ with
-$|s - \sigma_0| \le r$ the map $u \mapsto (\varphi(u), \mathcal{E}(u, s))$ is injective on
-$\{|u - \Psi_E(\sigma_0)| \le r\}$, where $\mathcal{E}(u, s)$ is the value of $\mathcal{E}$ at
+$L^-$. There is $r_J > 0$ such that for every stable coordinate $s$ at $E^+$ with
+$|s - \sigma_0| \le r_J$ the map $u \mapsto (\varphi(u), \mathcal{E}(u, s))$ is injective on
+$\{|u - \Psi_E(\sigma_0)| \le r_J\}$, where $\mathcal{E}(u, s)$ is the value of $\mathcal{E}$ at
 the point with coordinates $(u, s)$ at $E^+$.
 \end{lemma}
 \begin{proof}
@@ -2124,14 +2143,14 @@ $\mathcal{E}_u\bigl((W_{\mathfrak{u}}(\tau_E))_u - B_0 (W_{\mathfrak{u}}(\tau_E)
 
 The unstable space at $E^+$ has dimension $2$. The kernel of $\mathcal{E}_u$ is a line containing the
 nonzero vector $\Lambda \hat{\mathfrak{u}}$, and $\varphi(\Lambda \hat{\mathfrak{u}}) \neq 0$, so the linear map
-$J = (\varphi, \mathcal{E}_u)$ is invertible; let $|Jv| \ge 2c|v|$ with $c > 0$.
+$J = (\varphi, \mathcal{E}_u)$ is invertible; let $|Jv| \ge 2c_J|v|$ with $c_J > 0$.
 
-\emph{Injectivity.} $\mathcal{E}$ is continuously differentiable, so there is $r > 0$ with
-$\|\partial_u \mathcal{E}(u, s) - \mathcal{E}_u\| \le c$ for $|u - \Psi_E(\sigma_0)| \le r$ and
-$|s - \sigma_0| \le r$. For $u, u'$ in this ball and fixed $s$ the mean value inequality gives
+\emph{Injectivity.} $\mathcal{E}$ is continuously differentiable, so there is $r_J > 0$ with
+$\|\partial_u \mathcal{E}(u, s) - \mathcal{E}_u\| \le c_J$ for $|u - \Psi_E(\sigma_0)| \le r_J$ and
+$|s - \sigma_0| \le r_J$. For $u, u'$ in this ball and fixed $s$ the mean value inequality gives
 \[ \bigl| (\varphi(u), \mathcal{E}(u, s)) - (\varphi(u'), \mathcal{E}(u', s)) - J(u - u') \bigr|
-   \le c\, |u - u'| , \]
-so the left map changes by at least $c |u - u'|$, and it is injective.
+   \le c_J\, |u - u'| , \]
+so the left map changes by at least $c_J |u - u'|$, and it is injective.
 \end{proof}
 
 \begin{theorem}[Slow approach and bending]\label{thm:slow}
@@ -2143,13 +2162,13 @@ every $\eta > 0$ and all large $\tau$, $z(\tilde q(\tau)) \neq 0$ and
 $|\ell(\tilde q(\tau))| \le \eta\, |z(\tilde q(\tau))|$.
 \end{theorem}
 \begin{proof}
-Put $\lambda = \nu - i\omega$ and $Z(\tau) = e^{\lambda\tau} z(\tilde q(\tau))$.
+Put $\lambda_z = \nu - i\omega$ and $Z(\tau) = e^{\lambda_z\tau} z(\tilde q(\tau))$.
 
 \emph{Existence of the limit.} For every $\varepsilon > 0$ let $\rho_1(\varepsilon)$ be as in
 Theorem~\ref{thm:bendpass}, and let $T(\varepsilon)$ be such that $\tilde q(\tau)$ is in the ball of
 radius $\rho_1(\varepsilon)$ for $\tau \ge T(\varepsilon)$. For
 $T(\varepsilon) \le \tau_1 \le \tau_2$, Theorem~\ref{thm:bendpass} on $[\tau_1, \tau_2]$,
-multiplied by $e^{\nu\tau_1}$, gives
+multiplied by $e^{\nu\tau_2}$, gives
 \[ |Z(\tau_2) - Z(\tau_1)| \le \varepsilon \max\bigl( |Z(\tau_1)|,\ e^{\nu\tau_1}
    |\ell(\tilde q(\tau_1))| \bigr) \]
 (the proof gives the maximum in place of the sum). As in that proof, $e^{\nu\tau}|\ell(\tilde q(\tau))|$
@@ -2166,11 +2185,12 @@ $|z(\tilde q(\tau))| \le |\ell(\tilde q(\tau))|$, for large $\tau$. Since $v \to
 $\ell' = -\frac12 v \ell$ gives $|\ell(\tilde q(\tau))| \le C e^{-\tau}$, hence also
 $|z(\tilde q(\tau))| \le C e^{-\tau}$. We bound the stable coordinates of $\tilde q(\tau)$ at $E^+$. The two
 bending coordinates are the real and imaginary parts of $z$, and the coordinate along the
-eigenvalue $-v_E/2$ is $b = (1 + x^2 + y^2)\ell - x d + y c$, with $|b| \le 3|\ell| + |d| +
+eigenvalue $-v_E/2$ is the reduced coordinate $b = (1 + x^2 + y^2)\ell - x d + y c$, where
+$x, y, c, d$ are the reduced coordinates of $\tilde q(\tau)$, with $|b| \le 3|\ell| + |d| +
 |y|$ near $E^+$, where $|y| + |d| \le C|z|$; all three are $O(e^{-\tau})$. On the stable graph
 the unstable coordinates are bounded by the stable ones, since $\Psi_E$ has Lipschitz constant
 at most $1$ and $\Psi_E(0) = 0$. The collinear stable coordinate $k$ satisfies
-$k' = \lambda_- k + N(u, s)$ with $|N| \le \mathcal{K}_E |(u, s)| \le 2\mathcal{K}_E (|k| + C e^{-\tau})$.
+$k' = \lambda_- k + (N_s(u, s))_k$ with $|(N_s(u, s))_k| \le \mathcal{K}_E |(u, s)| \le 2\mathcal{K}_E (|k| + C e^{-\tau})$.
 Since $\lambda_- < -v_E/2 < -1$, for $\mathcal{K}_E$ small we have $\lambda_- + 2\mathcal{K}_E < -1$, and
 comparison with the solution of $m' = (\lambda_- + 2\mathcal{K}_E) m + C e^{-\tau}$ gives
 $|k| \le C e^{-\tau}$. Hence $|\tilde q(\tau) - E^+| \le C e^{-\tau}$ for large $\tau$, and after
@@ -2221,9 +2241,9 @@ $|\mu| \le \mu_{\max}$, $\sigma \ge S_0$, with positive bounds.
 Let $\nu, \omega > 0$, let $\nu_\ell$ be a rate with
 $\nu < \nu_\ell \le 2\nu$, let $b_K, \alpha, \beta, \gamma_E, \gamma_L > 0$,
 $\varepsilon, M_z, M_\ell, C_b, C_\ell, L_\Lambda, C_K, C_\alpha, C_\beta, K_\ell, H \ge 0$,
-$c \neq 0$, $g_0 > 0$, and let $z_* \neq 0$ (the reference bending amplitude at the entrance)
+$c_\varphi \neq 0$, $g_0 > 0$, and let $z_* \neq 0$ (the reference bending amplitude at the entrance)
 and $Z_0 \neq 0$ be complex numbers. Let $z_B, g_B, \ell_B, \Lambda$ be continuous functions
-of $(\xi, x, y)$, let $z_S, \ell_S, e_K, e_U, \delta, \mathcal{E}_E, \mathcal{E}_L$ be
+of $(\xi, x, y)$, let $z_S, \ell_S, e_K, e_U, \mathcal{D}, \mathcal{E}_E, \mathcal{E}_L$ be
 continuous functions of $v \in D$, with $z_B, z_S$ complex and $\mathcal{E}_E, \mathcal{E}_L$
 positive, and let $z_0, \ell_0$ be functions of $v$. Assume that on $D$:
 \begin{enumerate}
@@ -2238,17 +2258,17 @@ $|\ell_B - y\, g_B| \le C_\ell (x^2 + y^2)$;
 $-\xi_{\max} \le \xi < 0$, and $|\Lambda(\xi, x, y) - \Lambda(\xi, 0, 0)| \le L_\Lambda
 (|x| + |y|)$;
 \item $|e_U| \le C_\alpha e^{-\alpha\tau}$, and for every $\varepsilon' > 0$ there is
-$\mu' > 0$ with $|\delta - c\mu| \le \varepsilon' |\mu| + C_\beta e^{-\beta\sigma}$ whenever
+$\mu' > 0$ with $|\mathcal{D} - c_\varphi\mu| \le \varepsilon' |\mu| + C_\beta e^{-\beta\sigma}$ whenever
 $|\mu| \le \mu'$;
 \item $|\log \mathcal{E}_E - \log \mathcal{E}_L - (\gamma_L \sigma - \gamma_E \tau)| \le H$.
 \end{enumerate}
 Let $\theta = (\nu + \nu_\ell)/2$, $r = |z_*|/|Z_0|$, $P = \pi/(2\omega)$,
 $W = H + \gamma_E P + 1$ and $\tau_n = \tau_* + 2\pi n/\omega$, where
 $\tau_* = -\arg(z_*/Z_0)/\omega$, so that $e^{i\omega\tau_n} z_* = r Z_0$. Then for all
-$\xi_1, \mu_1 > 0$ there is $N$ such that for every winding number $n \ge N$ the five equations
+$\xi_1, \mu_1 > 0$ there is $n_\ast$ such that for every winding number $n \ge n_\ast$ the five equations
 (one of them complex)
 \[ \Lambda = e_K, \quad z_B = z_S, \quad \ell_B = \ell_S, \quad
-   \mathcal{E}_E = \mathcal{E}_L, \quad e_U = \delta \]
+   \mathcal{E}_E = \mathcal{E}_L, \quad e_U = \mathcal{D} \]
 (longitudinal, bending, angular momentum, energy, transversality) have a common solution
 $v \in D$ with $|\xi| \le \xi_1$, $|\mu| \le \mu_1$,
 $\frac{r}{4} e^{-\nu\tau} \le x \le 2r e^{-\nu\tau}$, $|y| \le e^{-\theta\tau_n}$,
@@ -2258,9 +2278,9 @@ $|\tau - \tau_n| \le P$ (a quarter period) and $|\gamma_L \sigma - \gamma_E \tau
 \emph{Order of choices.} Let $\eta = |z_*|/40$ and take $\mu', \sigma'$ from (2). Put
 $\xi_0 = \min(\xi_{\max}, \xi_1, |Z_0|/(80(C_b + 1)))$; by (5),
 $m_\Lambda = \min(\Lambda(\xi_0, 0, 0), -\Lambda(-\xi_0, 0, 0)) > 0$. Let $\mu_T$ be the number
-given by (6) for $\varepsilon' = |c|/4$, and $\mu_0 = \min(\mu_{\max}, \mu_1, \mu', \mu_T)$.
+given by (6) for $\varepsilon' = |c_\varphi|/4$, and $\mu_0 = \min(\mu_{\max}, \mu_1, \mu', \mu_T)$.
 Every remaining condition below compares quantities fixed so far with a decaying exponential of
-$\tau_n$, and $N$ is chosen last so that all of them hold for $n \ge N$.
+$\tau_n$, and $n_\ast$ is chosen last so that all of them hold for $n \ge n_\ast$.
 
 \emph{Normalized unknowns.} For $X \in [-1, 1]^6$ put
 \[ \xi = \xi_0 X_0, \quad \tau = \tau_n + p/\omega, \ p = \arcsin(X_2/2), \quad
@@ -2273,7 +2293,7 @@ $(\gamma_E \tau_n - W)/\gamma_L \ge \max(S_0, \sigma')$, $2r e^{-\nu(\tau_n - P)
 and $e^{-\theta\tau_n} \le y_{\max}$. Consider the continuous residuals
 \[ F_0 = \Lambda - e_K, \quad F_1 = \operatorname{Re} \mathcal{N}, \quad
    F_2 = -\operatorname{Im} \mathcal{N}, \quad F_3 = \ell_B - \ell_S, \]
-\[ F_4 = (\delta - e_U)/c, \quad F_5 = \log \mathcal{E}_E - \log \mathcal{E}_L , \]
+\[ F_4 = (\mathcal{D} - e_U)/c_\varphi, \quad F_5 = \log \mathcal{E}_E - \log \mathcal{E}_L , \]
 with $\mathcal{N} = e^{\nu\tau}(z_B - z_S)/Z_0$. A zero of $F$ is a solution of the five
 equations. We check the signs of Theorem~\ref{thm:pm} on the twelve faces of the cube.
 
@@ -2303,9 +2323,9 @@ the window $e^{-\theta\tau_n}$ for $y$ lies between the angular momentum at the 
 $e^{-\nu_\ell\tau}$, and the bending amplitude $e^{-\nu\tau}$; this is possible exactly because
 $\nu < \theta < \min(\nu_\ell, 2\nu)$.
 
-\emph{Transversality, faces $X_4 = \mp 1$.} $F_4 = \mu + (\delta - c\mu)/c - e_U/c$. By (6)
+\emph{Transversality, faces $X_4 = \mp 1$.} $F_4 = \mu + (\mathcal{D} - c_\varphi\mu)/c_\varphi - e_U/c_\varphi$. By (6)
 with $|\mu| \le \mu_0 \le \mu_T$,
-$|F_4 - \mu| \le \mu_0/4 + (C_\beta e^{-\beta\sigma} + C_\alpha e^{-\alpha\tau})/|c|$, and the
+$|F_4 - \mu| \le \mu_0/4 + (C_\beta e^{-\beta\sigma} + C_\alpha e^{-\alpha\tau})/|c_\varphi|$, and the
 last two terms are each at most $\mu_0/4$ for $n$ large. So $F_4$ has the sign of $\mu = \mp
 \mu_0$.
 
@@ -2319,7 +2339,7 @@ $L_\Lambda (2r e^{-\nu(\tau_n - P)} + e^{-\theta\tau_n}) + C_K e^{-b_K(\tau_n - 
 less than $m_\Lambda$ for $n$ large.
 
 By Theorem~\ref{thm:pm} the map $X \mapsto F$ has a zero in $[-1, 1]^6$. At a zero,
-$\mathcal{N} = 0$ gives $z_B = z_S$, $F_4 = 0$ gives $e_U = \delta$ and $F_5 = 0$ gives
+$\mathcal{N} = 0$ gives $z_B = z_S$, $F_4 = 0$ gives $e_U = \mathcal{D}$ and $F_5 = 0$ gives
 $\mathcal{E}_E = \mathcal{E}_L$. The windows follow from the normalization, with
 $|\xi| \le \xi_0 \le \xi_1$ and $|\mu| \le \mu_0 \le \mu_1$.
 \end{proof}
@@ -2328,9 +2348,15 @@ $|\xi| \le \xi_0 \le \xi_1$ and $|\mu| \le \mu_0 \le \mu_1$.
 
 \begin{theorem}[Reduced shadowing orbit]\label{thm:shadow}
 
-Let $\tilde q$ be a transversal connecting orbit with slow approach, let $s_L$ be an admissible stable
+Let $\tilde q$ be a transversal connecting orbit with slow approach. Let the boxes at $L^-$ and at
+$E^+$ be given by Theorem~\ref{thm:graphs} with Lipschitz constants at most $1$ at $L^-$ and at most
+$\min(1, 1/(8K_c))$ at $E^+$, where $K_c$ is the constant of Lemma~\ref{lem:cone}, and with radii so
+small that Theorem~\ref{thm:bendpass} holds with $\varepsilon = 1/200$, Lemma~\ref{lem:ellsharp}
+holds, and the conditions on the energy rate $\lambda$ and on $\partial\mathcal{E}/\partial u_0$ of
+the proof of Lemma~\ref{lem:injective} hold. For these boxes, let $s_L$ be an admissible stable
 value at $L^-$ such that $\mathcal{E} > 0$ at the point $(\Psi_L(s_L), s_L)$, and let
-$\mathfrak{B}$ be a chart with the properties (1) to (4) of Theorem~\ref{thm:chart}. There are
+$\mathfrak{B}$ be a chart with the properties (1) to (4) of Theorem~\ref{thm:chart}, relative to the
+box at $E^+$. There are
 $C$, $r > 0$, $W$ and times $\tau_n \to \infty$ such that for all $\xi_1, \mu_1 > 0$ and every
 large $n$ there are parameters $(\xi, x, y)$, times $\sigma, \tau \ge 0$, a number $\mu$ and a
 solution $Y$ of the reduced system on $[0, \sigma + (\tau_E - \tau_L) + \tau]$, regular at
@@ -2350,19 +2376,18 @@ $n \to \infty$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\emph{Boxes and times.} Take the graphs of Theorem~\ref{thm:graphs} with Lipschitz constant
-at most $L_* = 1$ at $L^-$ and at most $L_* = \min(1, 1/(8K_c))$ at $E^+$, where $K_c$ is the
-constant of Lemma~\ref{lem:cone} (the unstable part of the difference is at most $K_c$ times
-its collinear stable coordinate). Then the Lipschitz constant $L_E$ of $\Phi_E$ satisfies the
-cone condition $2L_E \cdot 2K_c < 1$, under which the chart of Theorem~\ref{thm:chart} is
-taken relative to this box. Fix the boxes so small that, in addition,
-Theorem~\ref{thm:bendpass} holds with $\varepsilon = 1/200$, Lemma~\ref{lem:ellsharp} holds, and
-the conditions on $\lambda$ and on $\partial\mathcal{E}/\partial u_0$ of the proof of
-Lemma~\ref{lem:injective} hold. By
-Theorem~\ref{thm:slow} choose $\tau_E$ so late that $z_* = z(\tilde q(\tau_E)) \neq 0$ and
+\emph{Boxes and times.} The boxes are those of the statement. The Lipschitz constant $L_E$ of
+$\Phi_E$ is at most $1/(8K_c)$, so it satisfies the cone condition $2L_E \cdot 2K_c \le \tfrac12 < 1$
+(Lemma~\ref{lem:cone}: the unstable part of the difference is at most $K_c$ times its collinear
+stable coordinate), under which the chart of Theorem~\ref{thm:chart} is taken relative to this
+box. By Theorem~\ref{thm:slow} choose $\tau_E$ so late that $\tilde q(\tau)$ is in the box at $E^+$
+for $\tau \ge \tau_E$, $z_* = z(\tilde q(\tau_E)) \neq 0$ and
 $|\ell(\tilde q(\tau_E))| \le |z_*|/2$, and choose $\tau_L$ so early that $\tilde q(\tau)$ is in the box at
-$L^-$ for $\tau \le \tau_L$, with $\mathfrak{u}_0$ small. Theorem~\ref{thm:rank} gives $\hat{\mathfrak{u}}$, $\varphi$
-and $c = \varphi(\Lambda \hat{\mathfrak{u}}) \neq 0$. If the function $g$ of Theorem~\ref{thm:chart} is negative,
+$L^-$ for $\tau \le \tau_L$; both are taken, as in the introduction of
+Section~\ref{ch:transit}, with the base points in the open admissible sets,
+$|\mathfrak{u}_0| + \mathcal{K}_L \rho_L/\alpha_L < \rho_L$ and
+$|\sigma_0| + \mathcal{K}_E \rho_E/\beta_E < \rho_E$. Theorem~\ref{thm:rank} gives $\hat{\mathfrak{u}}$, $\varphi$
+and $c_\varphi = \varphi(\Lambda \hat{\mathfrak{u}}) \neq 0$. If the function $g$ of Theorem~\ref{thm:chart} is negative,
 replace $y$ by $-y$; this does not affect the conclusions. By (4) of Theorem~\ref{thm:chart} the
 collinear point $\mathfrak{B}(0, 0, 0)$, which lies on the unstable graph of $E^+$
 (Theorem~\ref{thm:collision}), has $\mathcal{E} > 0$; shrinking the parameter box, the unstable
@@ -2381,7 +2406,7 @@ minus that of $\Phi_E(u_{\mathfrak{B}})$, $g_B = g$; let $z_S, \ell_S$ be the be
 and the angular momentum of the exit point $(u_{\mathfrak{B}}, S_E)$, $e_K$ its collinear stable
 coordinate minus that of $\Phi_E(u_{\mathfrak{B}})$, and $z_0, \ell_0$ those of the entrance
 point $(U_E, s^T)$; let $e_U = \varphi(U_E - \Psi_E(s^T))$,
-$\delta = \varphi(u^T - \Psi_E(s^T))$, $\mathcal{E}_E = \mathcal{E}(U_E, s^T)$ and
+$\mathcal{D} = \varphi(u^T - \Psi_E(s^T))$, $\mathcal{E}_E = \mathcal{E}(U_E, s^T)$ and
 $\mathcal{E}_L = \mathcal{E}(u^T, s^T)$.
 
 \emph{The hypotheses of Theorem~\ref{thm:scheme}}, with $\nu = v_E/4$, $\nu_\ell = v_E/2$,
@@ -2397,10 +2422,10 @@ with $K_\ell = K\rho_E$, and Lemma~\ref{lem:neargraph},
 $|S_E - \Phi_E(u_{\mathfrak{B}})| \le 2\rho_E e^{-(v_E/4 - 2\mathcal{K}_E)\tau}$, so
 $b_K = v_E/4 - 2\mathcal{K}_E$. (4) and (5) are (1) to (3) of Theorem~\ref{thm:chart}. In (6), the
 bound on $e_U$ is Lemma~\ref{lem:neargraph} with $\alpha = v_E - 2\mathcal{K}_E$, since $\varphi$ has
-norm at most $1$; for $\delta$, Theorem~\ref{thm:defect} with $s = \Phi_L(\mathfrak{u}_0 + \mu \hat{\mathfrak{u}})$,
+norm at most $1$; for $\mathcal{D}$, Theorem~\ref{thm:defect} with $s = \Phi_L(\mathfrak{u}_0 + \mu \hat{\mathfrak{u}})$,
 together with the Lipschitz property of $\mathrm{Tr}$ and $\Psi_E$ and the bound on
 $|S_L - \Phi_L(\mathfrak{u}_0 + \mu \hat{\mathfrak{u}})|$, gives
-$|\delta - c\mu| \le \varepsilon'|\mu| + C_\beta e^{-\beta\sigma}$ with
+$|\mathcal{D} - c_\varphi\mu| \le \varepsilon'|\mu| + C_\beta e^{-\beta\sigma}$ with
 $\beta = \beta_L - 2\mathcal{K}_L$, for $|\mu| \le \mu'(\varepsilon')$ and $\sigma$ larger than a bound
 independent of $\varepsilon'$. For (7): along the passage at $E^+$, Lemma~\ref{lem:energy} gives
 $\log\mathcal{E}_E = \log\mathcal{E}(u_{\mathfrak{B}}, S_E) - v_E\tau + O(1)$, and
@@ -2419,9 +2444,10 @@ $U_E = u^T$, so the entrance point of the passage at $E^+$ is the end point of t
 exit point $(u_{\mathfrak{B}}, S_E)$ and the chart point have the same unstable coordinates,
 and the other three equations make their stable coordinates equal: the bending equation gives
 the two bending coordinates, the longitudinal equation the collinear coordinate, and the
-angular momentum equation the remaining stable coordinate: in the adapted coordinates it
-enters the state only through $b$, and $\ell = (b + xd - yc)/(1 + x^2 + y^2)$ is strictly
-increasing in $b$. The passage at $L^-$ ends at the point with
+angular momentum equation the remaining stable coordinate: this coordinate is the reduced
+coordinate $b$, the other reduced coordinates of the two points agree, and the scaled angular
+momentum $\ell = (b + \operatorname{Im}(\bar\zeta\beta_2))/(1 + |\zeta|^2)$ of Lemma~\ref{lem:ell}
+is strictly increasing in $b$ when $\zeta$ and $\beta_2$ are fixed. The passage at $L^-$ ends at the point with
 coordinates $(\mathfrak{u}_0 + \mu \hat{\mathfrak{u}}, S_L)$, where the transit starts. Concatenating the three
 segments and using uniqueness of solutions gives $Y$; it is regular because the boxes and the
 tube consist of regular states. Item 1 is Lemma~\ref{lem:neargraph}, and item 2 follows from
@@ -2447,7 +2473,8 @@ estimate.
 Along every orbit on the local unstable manifold of $E^+$ the reduced coordinate $b$ vanishes.
 \end{lemma}
 \begin{proof}
-Complex conjugation of $\zeta$, $\beta_1$, $\beta_2$, that is
+Here $x, y, a, b, c, d$ are the reduced coordinates of the state. Complex conjugation of
+$\zeta$, $\beta_1$, $\beta_2$, that is
 $(x, y, a, b, c, d) \mapsto (x, -y, a, -b, c, -d)$, preserves the reduced system and fixes
 $E^+$. In the adapted coordinates at $E^+$ it acts as $(u, s) \mapsto (u, R s)$, where $R$
 reverses the sign of the two bending coordinates and of the coordinate along $-v_E/2$ and
@@ -2462,8 +2489,8 @@ every point of $w$ is fixed by the conjugation, and $b = -b = 0$ along $w$.
 
 Let $I_S(s_L)$ be the integral of the reduced coordinate $b$ over $[0, \infty)$ along the orbit
 on the stable graph of $L^-$ that starts at $(\Psi_L(s_L), s_L)$. For every $\varepsilon > 0$
-there are $\mu_1 > 0$ and $N$ such that the orbits $Y$ of Theorem~\ref{thm:shadow} with
-$|\mu| \le \mu_1$ and $n \ge N$ satisfy
+there are $\mu_1 > 0$ and $n_\ast$ such that the orbits $Y$ of Theorem~\ref{thm:shadow} with
+$|\mu| \le \mu_1$ and $n \ge n_\ast$ satisfy
 \[ \Bigl| \int_0^{\sigma + (\tau_E - \tau_L) + \tau} b(Y(s))\, ds
    - \bigl( I_S(s_L) + \Delta \bigr) \Bigr| < \varepsilon , \]
 where $\Delta$ is the rotation of $\tilde q$.
@@ -2525,14 +2552,15 @@ $\mathcal{E} > 0$ also at the reduced states of $(q(t), -p(t))$.
 \emph{Convergence to $L^-$.} Rotating the motion by $-\theta$ multiplies the Jacobi vectors by
 $e^{-i\theta}$ and leaves the reduced states unchanged, so we may take $\theta = 0$. In the
 reduced time $\vartheta$, with $d\vartheta/dt = r^{-3/2}$, we have $\vartheta \to -\infty$ as
-$t \to 0^+$, and the reduced orbit tends to the Lagrange ejection point $L^+$, the image of
-$L^-$ under reversal of the velocities, $L^+ = (0, -1, \sqrt6, 0, 0, -\sqrt6)$. The argument
-uses $\mathcal{E} > 0$ and the shape limit $\zeta \to -i$ of $L_0$. With $N = 1 + |\zeta|^2$
+$t \to 0^+$, as in the proof of Theorem~\ref{thm:clustering}, and the reduced orbit tends to the
+Lagrange ejection point $L^+$, the image of $L^-$ under reversal of the velocities,
+$L^+ = (0, -1, \sqrt6, 0, 0, -\sqrt6)$ in the reduced coordinates $(x, y, a, b, c, d)$. The
+argument uses $\mathcal{E} > 0$ and the shape limit $\zeta \to -i$ of $L_0$. With $N = 1 + |\zeta|^2$
 and $'$ the derivative in reduced time, the scaled radial velocity satisfies
 \[ v' = \frac{\mathcal{E}}{N} + \frac{\ell^2}{2} + \frac{|\zeta'|^2}{2N^2}
-   = \frac{2\mathcal{E}}{N} + Q(\zeta) - \frac{v^2}{2} , \]
-the second form by Lagrange's identity and the energy relation, where $Q$ is an explicit
-function of the shape alone with $Q \to 3$ at the Lagrange shape. By the first form $v$ is
+   = \frac{2\mathcal{E}}{N} + \widetilde U(\zeta) - \frac{v^2}{2} , \]
+the two forms by items (1) and (2) of Lemma~\ref{lem:clusterids}, where $\widetilde U$ is the
+function of the shape alone defined there, with $\widetilde U \to 3$ at the Lagrange shape. By the first form $v$ is
 nondecreasing in $t$, and it is nonnegative, since otherwise the size would stay bounded below
 near the collision; and $(\mathcal{E}/N)' = v\, \mathcal{E}/N \ge 0$. So $v$ and
 $\mathcal{E}/N$ are monotone and bounded below and have limits $v_0 \ge 0$ and $\bar{\mathcal{E}} \ge 0$ as
@@ -2542,7 +2570,8 @@ nonnegative terms of the first form tend to $0$: $\mathcal{E}/N \to 0$, $\ell \t
 $\zeta' \to 0$. Then $\bar{\mathcal{E}} = 0$ gives $v_0 = \sqrt6$, and the identities
 $a = v - \operatorname{Re}(\bar\zeta\zeta')/N$, $b = \ell - \operatorname{Im}(\bar\zeta\zeta')/N$
 and $\beta_2 = \zeta' + \zeta\beta_1$ give $a \to \sqrt6$, $b \to 0$, $c \to 0$ and
-$d \to -\sqrt6$: the reduced state tends to $L^+$. The
+$d \to -\sqrt6$, where $a, b, c, d$ are the reduced coordinates: the reduced state tends to
+$L^+$. The
 reversed curve $\tau \mapsto$ (reduced state of $(q, -p)$ at reduced time $-\tau$) solves the
 reduced system and tends to $L^-$ as $\tau \to \infty$. Hence for $\tau_s$ large it stays in a
 ball about $L^-$ inside the box for all $\tau \ge \tau_s$, with small coordinates; by
@@ -2652,7 +2681,7 @@ as $t \to +\infty$ and a time $s$ with $|Q(s) - q(t_0)| < \delta$ and
 $|P(s) + p(t_0)| < \delta$.
 \end{theorem}
 \begin{proof}
-\emph{Data independent of $n$.} Fix the boxes as in the proof of Theorem~\ref{thm:shadow},
+\emph{Data independent of $n$.} Fix the boxes as in the statement of Theorem~\ref{thm:shadow},
 with radii at most a common bound $\rho_1$ and with the cone condition
 $2L_E \cdot 2K_c < 1$ at $E^+$, and the chart $\mathfrak{B}$ of Theorem~\ref{thm:chart}
 relative to the box at $E^+$. By its item (5) the chart point $\mathfrak{B}(\xi, x, y)$ is the
@@ -2829,16 +2858,16 @@ set of central shapes tends to $0$ as $\tau \to -\infty$.
 Lemma~\ref{lem:clusterids}(2), $T_\perp = \widetilde U + \mathcal{E}/N - v^2/2 \ge \widetilde U - K_0 + 1$,
 so by Lemma~\ref{lem:clusterids}(4), $T_\perp \ge 1$ wherever $N \ge n_1 = (K_0/c_U)^2$ or
 $P \le \delta_1 = K_0^{-2}$ or $M \le \delta_1$. Apply Lemma~\ref{lem:band} to $f = N$ with
-$\underline{f} = n_1$, $\overline{f} = n_1 + 1$: on the band $T_\perp \ge 1$, so Lemma~\ref{lem:clusterids}(3) gives
-$(N')^2 \le 8 N^3 T_\perp \le 8 (n_1 + 1)^3 T_\perp^2$, that is
-$|N'| \le C T_\perp \le C B'$. Hence $N < n_1 + 1$ on a half-line. On that half-line apply
-Lemma~\ref{lem:band} to $f = -P$ with $\underline{f} = -\delta_1$, $\overline{f} = -\delta_1/2$, and likewise to
+$\underline{f} = n_1$, $\overline{f} = n_2 = n_1 + 1$: on the band $T_\perp \ge 1$, so Lemma~\ref{lem:clusterids}(3) gives
+$(N')^2 \le 8 N^3 T_\perp \le 8 n_2^3 T_\perp^2$, that is
+$|N'| \le C T_\perp \le C B'$ with $C = 8 n_2^3 + 1$. Hence $N < n_2$ on a half-line. On that half-line apply
+Lemma~\ref{lem:band} to $f = -P$ with $\underline{f} = -\delta_1$, $\overline{f} = -\delta_2$, where $\delta_2 = \delta_1/2$, and likewise to
 $-M$.
 
 \emph{Compactness.} On a half-line the state lies in the compact set of regular states
 \[ K = \bigl\{ w :\ N \le n_2,\ P \ge \delta_2,\ M \ge \delta_2,\
    a^2 + b^2 + c^2 + d^2 \le B_\beta \bigr\}, \]
-with explicit $n_2, \delta_2, B_\beta$, the last bound from Lemma~\ref{lem:clusterids}(2). The
+with $n_2$ and $\delta_2$ as above and an explicit $B_\beta$, the last bound from Lemma~\ref{lem:clusterids}(2). The
 field is bounded there, so the orbit is Lipschitz, and every function continuous on the compact
 set is uniformly continuous along it.
 
@@ -2999,8 +3028,8 @@ Lean structure \texttt{ShootChain}, together with two computed sign conditions a
 (\texttt{DGcubeL}, \texttt{DGcubeE}).
 \end{hypothesis}
 
-The properties (C1) to (C5) and the two sign conditions are verified for every interval of the six chains by a rigorous
-interval computation, as described in Appendix~\ref{app:computation}.
+The properties (C1) to (C5) are verified for every interval of the six chains, and the two sign conditions on the two cubes,
+by a rigorous interval computation, as described in Appendix~\ref{app:computation}.
 
 \begin{proposition}\label{prop:computed}
 Hypothesis~\ref{hyp:computed} implies rotation coverage (Property~\ref{hyp:IV}).
@@ -3587,9 +3616,10 @@ outcome is prescribed through the ejection that the solution follows on its way 
 dimensions agree with this. Good ejections through the two Lagrange configurations already have
 every centred triple of distinct velocities as an outcome (Proposition~\ref{prop:good}), and the
 rotations of the connecting orbits cover every orientation at which such an ejection can be
-followed. For the isosceles three-body
-problem with regularized binary collisions Moeckel \cite{MoeckelIsosceles} finds the analogous
-behaviour: a fixed incoming shape reaches all outgoing shapes with at most one exception.
+followed. For the isosceles three-body problem Moeckel \cite{MoeckelIsosceles} finds the
+analogous behaviour: using Sim\'o's numerical description of the flow on the collision manifold,
+for a range of masses that includes equal masses, every isosceles incoming shape other than the
+binary-collision shapes reaches all isosceles outgoing shapes with at most one exception.
 \end{remark}
 
 \section{Scope}\label{sec:scope}
@@ -3633,6 +3663,8 @@ formal statement of Theorem~1.1 of \cite{MadernaVenturelli} is
 Proposition~\ref{prop:good} is \nolinkurl{CollinearScattering.FullImage.goodEjection} (the
 minimizing motion is \nolinkurl{CollinearScattering.RayBridge.exists_minimizing_ray}, from
 \texttt{MinimizingHyperbolicRay.lean}, which is adapted from \cite{LeanEvalMV}),
+Definition~\ref{def:good} is \nolinkurl{CollinearScattering.FullImage.IsGoodEjection},
+Definition~\ref{def:regular} is \nolinkurl{CollinearScattering.FullImage.RegularAt},
 Proposition~\ref{prop:kernel} is \nolinkurl{CollinearScattering.FullImage.physicalKernel} (from
 \nolinkurl{CollinearScattering.MatrixKernelProof.matrixKernel}),
 Proposition~\ref{prop:regular} is \nolinkurl{CollinearScattering.FullImage.regular_of} with
@@ -3662,7 +3694,7 @@ lists the declarations corresponding to the statements of Sections~\ref{ch:state
 to \ref{ch:clustering}.
 
 {\small
-\begin{longtable}{@{}p{0.2\textwidth}p{0.76\textwidth}@{}}
+\begin{longtable}{@{}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
 Statement & Lean declaration(s) \\ \hline \endhead
 \ref{def:solution} & \nolinkurl{CollinearScattering.IsSolution} \\
 \ref{def:scatters} & \nolinkurl{CollinearScattering.Scatters} \\
@@ -3697,16 +3729,16 @@ Statement & Lean declaration(s) \\ \hline \endhead
 \ref{def:admissible} & \nolinkurl{CollinearScattering.Reduced.Transversal} \newline \nolinkurl{CollinearScattering.Reduced.SlowApproach} \newline \nolinkurl{CollinearScattering.Reduced.AdmissibleRotations} \\
 \ref{lem:neg} & \nolinkurl{CollinearScattering.Reduced.neg_mem_AdmissibleRotations} \\
 \ref{thm:graphs} & \nolinkurl{CollinearScattering.ConnectingData.setup_Eplus} \newline \nolinkurl{CollinearScattering.ConnectingData.setup_Lminus} \\
-\ref{thm:graphdiff} & \nolinkurl{CollinearScattering.unstable_manifold_hasFDerivAt} \newline \nolinkurl{CollinearScattering.stable_manifold_hasFDerivAt} \\
-\ref{thm:passage} & \nolinkurl{CollinearScattering.PassageBVP.exists_passage} \newline \nolinkurl{CollinearScattering.PassageBVP.passage_spec} \\
+\ref{thm:graphdiff} & \nolinkurl{CollinearScattering.unstable_manifold_hasFDerivAt} \newline \nolinkurl{CollinearScattering.stable_manifold_hasFDerivAt} \newline \nolinkurl{CollinearScattering.variation_decay} \newline \nolinkurl{CollinearScattering.variation_in_cone} \\
+\ref{thm:passage} & \nolinkurl{CollinearScattering.PassageBVP.exists_passage} \newline \nolinkurl{CollinearScattering.PassageBVP.passage_spec} \newline \nolinkurl{CollinearScattering.PassageBVP.passage_unique} \newline \nolinkurl{CollinearScattering.PassageBVP.passage_bound} \newline \nolinkurl{CollinearScattering.PassageBVP.passU_lipschitz} \newline \nolinkurl{CollinearScattering.PassageBVP.passS_lipschitz} \newline \nolinkurl{CollinearScattering.PassageBVP.continuousOn_passU} \newline \nolinkurl{CollinearScattering.PassageBVP.continuousOn_passS} \\
 \ref{lem:neargraph} & \nolinkurl{CollinearScattering.PassageData.passS_near_graph} \newline \nolinkurl{CollinearScattering.PassageData.passU_near_graph} \\
 \ref{lem:integrals} & \nolinkurl{CollinearScattering.PassageRotation.integral_passage_split_exp} \\
 \ref{thm:collision} & \nolinkurl{CollinearScattering.GapCollisionOrbit.exists_collision_orbit} \newline \nolinkurl{CollinearScattering.EjectionOrbitReduced.exists_ejection_reduced} \newline \nolinkurl{CollinearScattering.EjectionOrbitReduced.ejection_backwardOrbit} \\
-\ref{thm:family} & \nolinkurl{CollinearScattering.exists_beam_family} \newline \nolinkurl{CollinearScattering.BeamSide.exists_base_family} \\
+\ref{thm:family} & \nolinkurl{CollinearScattering.exists_beam_family} \newline \nolinkurl{CollinearScattering.BeamSide.exists_base_family} \newline \nolinkurl{CollinearScattering.LongitudinalSign.reflect_invariant} \newline \nolinkurl{CollinearScattering.LongitudinalSign.collinear_preserved} \newline \nolinkurl{CollinearScattering.past_equivariant_all} \\
 \ref{lem:far} & \nolinkurl{CollinearScattering.FarOffset.far_limit} \newline \nolinkurl{CollinearScattering.FarOffset.gap_limits_pos} \\
 \ref{lem:comparison} & \nolinkurl{CollinearScattering.GapComparison.gap_comparison} \\
 \ref{lem:cone} & \nolinkurl{CollinearScattering.CollinearSign.cone} \newline \nolinkurl{CollinearScattering.CollinearSign.above_graph} \\
-\ref{thm:sign} & \nolinkurl{CollinearScattering.LongitudinalSign.sign_of_offset_family}, stated for a comparison graph with Lipschitz bound $L$ between the two states and $L \cdot 2K_c < 1$ (\texttt{CollinearSign.coneK} is $K_c$); the theorem applies it to the retracted graph $\Phi_E \circ r$ of its proof, with $L = 2L_E$, so the condition is $2L_E \cdot 2K_c < 1$ \\
+\ref{thm:sign} & \nolinkurl{CollinearScattering.LongitudinalSign.sign_of_offset_family}, stated for a comparison graph with Lipschitz bound $L$ between the two states and $L \cdot 2K_c < 1$ (\texttt{CollinearSign.coneK} is $K_c$); the theorem applies it to the retracted graph $\Phi_E \circ \mathrm{ret}$ of its proof, with $L = 2L_E$, so the condition is $2L_E \cdot 2K_c < 1$ \\
 \ref{thm:bending} & \nolinkurl{CollinearScattering.reduced_bending_frame_ne_zero} \\
 \ref{lem:nondeg} & \nolinkurl{CollinearScattering.BeamChart.nondegenerate} \\
 \ref{thm:chart} & \nolinkurl{CollinearScattering.BeamChart.adapted_chart'} \newline \nolinkurl{CollinearScattering.BeamSide.exists_beam_chart} \\
@@ -3720,7 +3752,7 @@ Statement & Lean declaration(s) \\ \hline \endhead
 \ref{thm:slow} & \nolinkurl{CollinearScattering.SlowBending.slow_connecting_bending} \\
 \ref{thm:pm} & \nolinkurl{CollinearScattering.Brouwer.poincare_miranda_box} \\
 \ref{thm:scheme} & \nolinkurl{CollinearScattering.MatchingScheme.Scheme} \newline \nolinkurl{CollinearScattering.MatchingScheme.Scheme.exists_solution} \\
-\ref{thm:shadow} & \nolinkurl{CollinearScattering.ReducedShadow.exists_reduced_shadow'} \\
+\ref{thm:shadow} & \nolinkurl{CollinearScattering.AccumulationFinal.exists_reduced_shadow_unif} (the constants are chosen before $\xi_1, \mu_1$) \\
 \ref{lem:collinearWu} & \nolinkurl{CollinearScattering.RotationLimit.euler_backward_b_zero} \\
 \ref{thm:rotation} & \nolinkurl{CollinearScattering.RotationLimit.rotation_limit} \\
 \ref{thm:entrance} & \nolinkurl{CollinearScattering.LagrangeSide.entrance_angle_rot} \newline \nolinkurl{CollinearScattering.IsEjection.energy_eq} \\
@@ -3882,7 +3914,7 @@ def MiddleIsSecond (v : Fin 3 → ℝ) : Prop :=
 
 The structure \texttt{FinalCore} (\texttt{HndCore.lean}) holds the data and the computed
 properties of one parameter interval; Table~\ref{tab:fields} lists its fields and those of
-\texttt{ShootChain} with the property among (C1) to (C5) that each expresses, the step of the
+\texttt{ShootInterval} and \texttt{ShootChain} with the property among (C1) to (C5) that each expresses, the step of the
 computation that establishes it and the stored output that records it. The statement
 \texttt{HndDefs.ShootHyp} is described in Appendix~\ref{app:computation} under Transversality.
 The predicates \texttt{IsConnecting}, \texttt{Transversal} and \texttt{SlowApproach} are those of
@@ -3921,10 +3953,15 @@ the other the lower bound is at least $B_c$.
 
 \subsection{The verification}
 
-Interval arithmetic with outward rounding supplies the bounds in (C1) to (C5). Validated Taylor
-integration encloses each segment of the reduced flow, using the Levi-Civita field on
-regularized segments. The inclusion and nonsingularity tests for the Krawczyk operator give
-the node enclosures and uniqueness. The latter test also bounds the linearized shooting
+The bounds in (C1) to (C5) are obtained as follows. Validated Taylor integration in interval
+arithmetic with outward rounding encloses each segment of the reduced flow, using the
+Levi-Civita field on regularized segments. The Krawczyk test combines these interval enclosures
+with floating point matrix algebra (NumPy) for the preconditioner and the matrix products, to
+which rigorous a priori bounds $\gamma_n |C|\,|M|$ for the rounding errors of products of length
+$n$ are added. The angles of the reference numbers of the charts are enclosed with the interval
+sine and cosine of mpmath at $100$ bits. The joins, the branch checks of the square root and the
+comparisons with the formal constants are made in exact rational arithmetic. The inclusion and
+nonsingularity tests for the Krawczyk operator give the node enclosures and uniqueness. The latter test also bounds the linearized shooting
 operator. Evaluations on the end balls establish the endpoint inequalities and the
 slow-approach condition. Branch checks and explicit bounds for both tails convert the
 integrated angular increments into enclosures of the total rotation.
@@ -3945,12 +3982,16 @@ components.
 \begin{enumerate}
 \item \emph{Floating point arithmetic.} That addition, subtraction, multiplication, division
 and square root of IEEE double precision numbers are correctly rounded on the hardware used,
-and that the compiler (Numba, through LLVM) preserves this.
+and that the compiler (Numba, through LLVM) and the matrix routines of NumPy preserve this.
 \item \emph{The interval code.} The interval arithmetic was written for this work in Python,
 in the manner of validated integrators such as CAPD \cite{CAPD}: every operation
 on endpoints is followed by an outward step to the neighbouring floating point number. The
-validated Taylor integrator, its form for the Levi-Civita field, and the Krawczyk test are
-built on it.
+validated Taylor integrator and its form for the Levi-Civita field are built on it. The
+Krawczyk test uses these enclosures together with floating point matrix algebra in NumPy, with
+the a priori rounding error bounds $\gamma_n$ added to every matrix product.
+\item \emph{Libraries.} NumPy for the matrix algebra of the Krawczyk test, with the error bounds
+of the previous item, and the interval functions of mpmath at $100$ bits for the enclosures of
+the angles of the reference numbers.
 \item \emph{The correspondence with the formal objects.} That the vector fields, charts, end
 rows and derivative rows of the program are those of the formal definitions. The algebraic
 part of this is checked by exact symbolic computation, outside Lean.
@@ -3970,6 +4011,11 @@ data with the parameter interval cut into $128$ parts, with largest ratio $0.978
 (\texttt{margin\_recheck.py}). At $64$ parts these $41$ intervals also pass, with ratios
 between $0.98$ and $0.99989$; a pass at either setting certifies the same statement, namely that
 the Krawczyk operator maps the stored box into its interior for every parameter of the interval.
+The two families of each of the four paired ranges start from a common first interval, which
+belongs to both families and is tested in each of them. The count $1{,}278$ therefore counts
+these four first intervals twice: there are $1{,}278$ interval tests and $1{,}274$ distinct
+parameter intervals, and the interval counts of Table~\ref{tab:ranges} for ranges~1 to~4 include
+the common first interval once for each family.
 
 The verification is carried out in the fixed rational frames at $L^-$ and $E^+$ that appear in
 the formal statement, and with the constants of the formal local theory, for all intervals of
@@ -4005,7 +4051,7 @@ obtained from a finer replay of the enclosure, the boxes of the formal statement
 ranges of the quadratic boxes over the parameter interval; these contain the nodes and lie
 inside the hulls on which the checks of (C3) are made, so those checks carry over to them. The chain of range~0 consists of $129$ intervals of the family \texttt{a\_plus}, and
 $[A_0, B_0]$ is the range bracketed by the end enclosures of these $129$ intervals. It overlaps
-range~1 in an interval of length $0.0066$, so the cover of Table~\ref{tab:ranges} is closed. The
+range~1 in an interval of length $0.0067$, so the cover of Table~\ref{tab:ranges} is closed. The
 stored family continues for three further intervals, which are not part of the chain and are not
 used.
 
@@ -4045,13 +4091,24 @@ Lean fields & Content & Established by & Recorded in \\ \hline
 \endfirsthead
 Lean fields & Content & Established by & Recorded in \\ \hline
 \endhead
-\texttt{ρ₁ ρ₂ hR₁ hR₂}, \texttt{L₁ L₂} and their bounds (C1) & radii of the balls at $L^-$ and
-$E^+$ in the rational frames, at most $10^{-6}$; slopes in the range of the local theorem &
+\texttt{ρ₁ ρ₂ hρ₁ hR₁ hρ₂ hR₂} (C1) & radii of the balls at $L^-$ and $E^+$ in the rational
+frames, between $0$ and $10^{-6}$ &
 \nolinkurl{verify_chain.py} in rational frames (\nolinkurl{lean_radii.py}) &
 \nolinkurl{*.rat_verify*.out} \\
-\texttt{N lc T g kb dR mid vhat sval dvec}, \texttt{xh th t2h rad} (C1) & layout of nodes and
-segments; centres, first and second order terms and radii of the boxes & input data &
+\texttt{L₁ L₂ hL₁lo hL₁hi hL₂lo hL₂hi} (C1) & slopes in the range of the local theorem,
+$\tfrac{63}{100}\mathcal{K}_L(\rho_1) \le L_1 \le 1$ and
+$\tfrac{377}{1000}\mathcal{K}_E(\rho_2) \le L_2 \le 1$, with $\mathcal{K}_L(\rho)$,
+$\mathcal{K}_E(\rho)$ the rational constants of Lemma~\ref{lem:linear} at $L^-$ and $E^+$ &
+\nolinkurl{manifolds.py}, \nolinkurl{krawczyk.py}, \nolinkurl{lean_radii.py} &
+\nolinkurl{*.rat_verify*.out} \\
+\texttt{N lc h0 hN T g kb dR mid vhat sval dvec}, \texttt{xh th t2h rad} (C1) & layout of nodes and
+segments, with the first and the last segment in the chart of \nolinkurl{red.py}; centres, first
+and second order terms and radii of the boxes & input data &
 \nolinkurl{<chain>.npz} \\
+\texttt{blo bhi} (C1) & lower and upper corners of the node boxes: the hulls of the quadratic
+boxes over the parameter interval; on three intervals of range 0 their exact ranges &
+\nolinkurl{family.py}, \nolinkurl{lean_radii.py}; \nolinkurl{a_plus_exact_boxes.py} &
+\nolinkurl{<chain>.npz}, \nolinkurl{a_plus_exact_boxes.json} \\
 \texttt{x ynode hin hGR hph hfam huniq} (C1, C3) & nodes in their boxes; energy, phase and family
 equations; unique zero of the shooting system in the boxes & Krawczyk test
 (\nolinkurl{family.py}) & \nolinkurl{*.rat_verify*.out}, \nolinkurl{margin_recheck_m128.json} \\
@@ -4068,6 +4125,10 @@ placing them on the local manifolds; base conditions over the end boxes &
 \nolinkurl{verify_chain.py} in rational frames & \nolinkurl{*.rat_verify*.out} \\
 \texttt{hslow hp0} (C2) & the two cone inequalities of slow approach at the last node &
 \nolinkurl{run_family.py} & \nolinkurl{*.rat_verify*.out} \\
+\texttt{core} & the fields of \texttt{FinalCore} listed in this table & & \\
+\texttt{hNpos drop} & at least one segment; the coordinate dropped at each node, in which the
+energy relation replaces a flow equation & layout (\nolinkurl{krawczyk.py}) &
+\nolinkurl{<chain>.npz} \\
 \texttt{hshoot} (C2) & transversality in the finite form \texttt{ShootHyp} & nonsingularity
 part of the Krawczyk test & \nolinkurl{*.rat_verify*.out} \\
 \texttt{n δ B hδ hSR hSL} (C2) & every piece lies in the compact set of regular states &
@@ -4075,13 +4136,18 @@ part of the Krawczyk test & \nolinkurl{*.rat_verify*.out} \\
 \texttt{code hRR hRL hLL hLR} (C5) & angle increments of the segments and their branch checks &
 \nolinkurl{verify_chain.py}; \nolinkurl{branch_sheet_check.py} (exact) &
 \nolinkurl{*.rat_verify*.out}, \nolinkurl{branch_sheet_check.out} \\
+\texttt{K w hw F} & index of the last interval of the chain; half-widths of the parameter
+intervals and their nonnegativity; one \texttt{ShootInterval} per interval &
+\nolinkurl{verify_chain.py} & \nolinkurl{<chain>.npz}, \nolinkurl{*.rat.verified.json} \\
 \texttt{hred} (C4) & joins of consecutive intervals & \nolinkurl{join_recheck.py} (exact rational
 arithmetic) & \nolinkurl{joins_rigorous.rat.out} \\
 \texttt{plo phi henc} (C5) & rotation enclosures with the tail bounds &
 \nolinkurl{verify_chain.py}, \nolinkurl{tail_constants.py} & \nolinkurl{*.rat.verified.json},
 \nolinkurl{tail_constants.out} \\
 \texttt{hwin hrange} (C5) & consecutive enclosures span less than $2\pi$; the end enclosures
-bracket $[A_c, B_c]$ & \nolinkurl{combine_chains.py}, \nolinkurl{circle_cover.py} (exact) &
+bracket $[A_c, B_c]$ & \nolinkurl{verify_chain.py}, \nolinkurl{combine_chains.py},
+\nolinkurl{circle_cover.py} (floating point comparison with the end points moved inward by
+$10^{-9}$) & \nolinkurl{*.rat.verified.json}, \nolinkurl{a_plus.rat.range_0_128.json},
 \nolinkurl{coverage.rat.out} \\
 \texttt{DGcubeL}, \texttt{DGcubeE} & sign of the derivative of the energy on the two cubes &
 \nolinkurl{ends_wprime.py} & \nolinkurl{ends_wprime.json} \\
@@ -4102,7 +4168,7 @@ is checked on all $1{,}278$ entering nodes, with $\operatorname{Re}(\xi \bar g)/
 orbit, in the time of the reduced field, has no nonzero solution $w$ with $d\mathcal{E}(w) = 0$ that
 satisfies the cone conditions at both ends and two linear conditions $\Lambda_1 w = \Lambda_2 w = 0$.
 The program shows that its shooting matrix, built from the flows over fixed regularized
-durations, is nonsingular. The computed hypothesis is this finite statement, \texttt{HndDefs.ShootHyp}: for every parameter of the interval and every pair of end rows with entries bounded by the cone slopes, the homogeneous shooting system in the nodal variations has only the zero solution. The link to \texttt{hnd} is proved in Lean as \texttt{HndFinal.hnd\_of\_shoot}, and the argument below is its mathematical content. On a Levi-Civita segment of regularized duration $T$ the duration in
+durations, is nonsingular. The computed field \texttt{hshoot} is this finite statement, \texttt{HndDefs.ShootHyp}: for every parameter of the interval and every pair of end rows with entries bounded by the cone slopes, the homogeneous shooting system in the nodal variations has only the zero solution. The link to \texttt{hnd} is proved in Lean as \texttt{HndFinal.hnd\_of\_shoot}, and the argument below is its mathematical content. On a Levi-Civita segment of regularized duration $T$ the duration in
 the time of the reduced field is $D(y) = \int_0^T \theta(y(s))\, ds$ with $\theta$ the density of the time change, which depends on the initial
 point; on the other segments it is fixed. Given $w$, let $t_i$ be the time of node $i$, put
 $c_0 = 0$, and let $\delta X_i$ be the chart image at node $i$ of $w(t_i) + c_i f(x_i)$, where $f$

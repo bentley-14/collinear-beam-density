@@ -9,7 +9,7 @@ first-order jet rules (product rule and `d(s^a) = a s^a (1/s) ds`, as in `c1.con
 `jets.jpow`).
 
 The identifications checked are those of the header of `lean/CollinearScattering/ComputedCertificate.lean`
-("List of claims" (b)) and Appendix B.3 of the paper.
+("List of claims" (b)) and Appendix B.4 of the paper.
 
 | Claim | Script | Result |
 |---|---|---|
@@ -17,7 +17,7 @@ The identifications checked are those of the header of `lean/CollinearScattering
 | `field_lc` and `ltaylor` (k = 0) = `fieldLC` | compare_lc.py | IDENTICAL (6 + 6 components) |
 | `G_lc`, `G_lc_jets` (value, gradient) = `GLC` | compare_lc.py | IDENTICAL |
 | `theta_lc` = `thetaLC`; angle row of `field_lc` / `ltaylor` = `codeIntegrand` | compare_lc.py | IDENTICAL |
-| red.py `G` (docstring), `Gjet`, `G_s_jets` (values, gradients) = `State.G` = `Gvec` | compare_energy.py | IDENTICAL |
+| red.py `G` (docstring), `Gjet`; jets.py `G_s_jets` (values, gradients) = `State.G` = `Gvec` | compare_energy.py | IDENTICAL |
 | phase row `v_jet`, `v_jets` (value, gradient) = `phaseV` (= `State.v`) | compare_energy.py | IDENTICAL |
 | `from_lc`, `from_lc_jets` (values and 6 x 6 Jacobian) = `fromLC pair23` | compare_charts.py | IDENTICAL |
 | `to_lc`, `to_lc_jets` invert `fromLC pair23` on the branch of the reference number | compare_charts.py | IDENTICAL (branch: see below) |

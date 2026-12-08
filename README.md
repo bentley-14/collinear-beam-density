@@ -4,7 +4,7 @@ This repository contains the paper, the Lean 4 formalization and the interval co
 following results on the planar Newtonian n-body problem.
 
 **Theorem A.** For at least three bodies with any positive masses, the scattering image of a
-collinear beam contains a nonempty open subset of the energy sphere.
+collinear beam contains a nonempty relatively open subset of the energy sphere.
 
 **Theorem B.** For three equal masses, the scattering image of every collinear beam is dense in the
 energy sphere.
@@ -16,8 +16,8 @@ energy of the beam is attained.
 Theorem C of the paper is the shadowing statement near triple collision that Theorems B and D
 use (`AccumulationFinal.beamAccumulation_unit`).
 
-A beam is the family of collision-free solutions with prescribed incoming asymptotic velocities
-of zero total momentum;
+A beam is the family of collision-free solutions with prescribed pairwise distinct incoming
+asymptotic velocities of zero total momentum;
 its scattering image is the set of outgoing asymptotic velocities they reach. Montgomery asks
 whether the image of a beam is open and dense in the sphere of outgoing directions. For collinear
 beams of three equal masses, Theorem D shows that the image contains the open dense set of
@@ -28,18 +28,25 @@ directions with pairwise distinct velocities.
 | Part | Checked by |
 | --- | --- |
 | Theorems A and C | Lean |
-| Theorems B and D, given three computed hypotheses | Lean |
+| Theorems B and D, given the computed hypothesis | Lean |
 | Theorem 1.1 of Maderna and Venturelli (used in Theorems B and D) | Lean, through a third-party formal proof vendored in `lean/vendor/leaneval_mv` |
-| The three computed hypotheses | A rigorous interval-arithmetic computation in Python (`numerics/`), with stored outputs and a script that reruns it |
+| The computed hypothesis | A validated computation in Python (`numerics/`), with stored outputs and a script that reruns it |
 
 Theorems B and D are computer-assisted theorems: Lean checks their deduction from the
 computed properties, and the interval computation, which is outside Lean, verifies those
-properties. Both use the same three hypotheses.
+properties. Both use the same computed hypothesis: two sign conditions at the rest points and
+the properties of six chains of connecting orbits.
+
+The computation integrates the reduced flow with a validated Taylor integrator in interval
+arithmetic with outward rounding. The Krawczyk test (`numerics/validated/family.py`) uses floating
+point matrix algebra (NumPy) with rigorous a priori bounds on the rounding errors added to every
+estimate. The enclosures of the angles of the reference numbers of the charts use the interval sine and cosine of mpmath at 100 bits.
 
 ## Layout
 
     paper/        the paper (PDF and LaTeX source)
-    lean/         the Lean project (about 104,000 lines, Lean v4.33.0, Mathlib 6f1ef4e5)
+    lean/         the Lean project (about 104,000 lines, plus about 80,000 lines of the vendored
+                  proof in lean/vendor; Lean v4.33.0, Mathlib 6f1ef4e5)
     numerics/     the interval computation, its stored outputs and the reproduction script
 
 ## The statement
@@ -83,8 +90,9 @@ theorem FullImage.collinearFullImageEqualMasses
     CollinearFullImageEqualMasses
 ```
 
-The three hypotheses are the computed ones: two sign conditions on small cubes at the rest
-points, and six chains of certified intervals (1,278 intervals) whose rotations cover the circle.
+The three arguments form the computed hypothesis: two sign conditions on small cubes at the rest
+points, and the properties of six chains of connecting orbits (1,278 certified intervals) whose
+rotations cover the circle.
 Theorem A is `CollinearScattering.collinearOpenImage`. Appendix A of the paper maps
 every numbered statement to its Lean name, and `lean/README.md` lists the Lean files by section of
 the paper.
@@ -109,7 +117,7 @@ Python 3.13 with numpy, numba, mpmath and sympy; exact versions are in
 
     bash numerics/reproduce/verify_checksums.sh        # 166 files
     bash numerics/reproduce/reproduce.sh --smoke       # one interval, about a minute
-    bash numerics/reproduce/reproduce.sh --quick       # the steps without integration, minutes
+    bash numerics/reproduce/reproduce.sh --quick       # the short steps (no interval tests of the chains), minutes
     bash numerics/reproduce/reproduce.sh --out DIR     # everything from scratch, about a day
 
 The full guide, including what each Lean hypothesis needs from the computation, what output to
@@ -129,7 +137,7 @@ Everything needed to check the result independently is here. The natural checks 
 2. **The computation.** Rerun it, in whole or in part, with the script above or with an
    independent validated integrator such as CAPD.
 3. **The link between the computation and Lean.** The formal Theorems B and D take the computed
-   properties as hypotheses (`ShootChain`, `DGcubeL`, `DGcubeE`). Their fields
+   hypothesis as arguments (`ShootChain`, `DGcubeL`, `DGcubeE`). Their fields
    (`lean/CollinearScattering/HndCore.lean`, `HndDefs.lean`, `HndChain.lean`,
    `EndRowsManifold.lean`) can be compared with what the program
    checks (`krawczyk.py`, `family.py`; symbolic comparison in `numerics/fieldcheck`,

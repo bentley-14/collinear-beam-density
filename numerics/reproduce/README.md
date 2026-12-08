@@ -16,8 +16,8 @@ Paths below without a directory are in `numerics/validated`; `runs/` is `numeric
 
 ## 1. What the theorems need from the computation
 
-Theorems B and D take the computation as three hypotheses: the Lean structure `ShootChain A B`
-(`lean/CollinearScattering/HndChain.lean`), once for each of the six rotation ranges of the table `tab:ranges` of the
+Theorems B and D take the computation as one hypothesis, given to Lean as three arguments: the Lean structure `ShootChain A B`
+(`lean/CollinearScattering/HndChain.lean`), once for each of the six rotation ranges of Table 1 of the
 paper, and the two sign conditions `DGcubeL`, `DGcubeE` (`EndRowsManifold.lean`). Appendix B of the paper states the
 content of `ShootChain` as (C1) to (C5). Its intervals are `ShootInterval` (the fields of `FinalCore`,
 `HndCore.lean`, and `hshoot`). The header of `FinalCertificate.lean` lists every field with its source. `FinalCore`
@@ -59,7 +59,7 @@ rows `hrow₁ hrow₂` are equalities with the graphs `PhiL`, `PsiE`. The slopes
 theorem holds (`compare_ends.py`, item 6), so the local manifold is a graph of slope L, and it agrees with `PhiL`,
 `PsiE` on the admissible base points (`graphL_unique`, `graphE_unique`).
 
-The six ranges come from ten chains: `a_plus` (129 intervals; range 0, which overlaps range 1 by 0.0066; the stored
+The six ranges come from ten chains: `a_plus` (129 intervals; range 0, which overlaps range 1 by 0.0067; the stored
 family has three further intervals that the chain does not use), the pairs `a_minus`+`a_bridge`,
 `f0_up`+`f0_dn`, `f1_up`+`f1_dn`, `f2_up`+`f2_dn` (ranges 1 to 4; the two chains of a pair leave the same first
 interval in opposite directions and are joined by `combine_chains.py`), and `f3u` (range 5). 1278 = the sum of the ten
@@ -86,7 +86,7 @@ Exact commands, with the environment of each step: `bash reproduce.sh --dry-run`
 
     bash reproduce.sh --dry-run                     # print every command; runs nothing
     bash reproduce.sh --smoke                       # interval 1 of a_bridge into a scratch directory, compared with the stored line
-    bash reproduce.sh --quick                       # steps without integration (5 except the rat joins and the exact boxes, 6, 7): minutes
+    bash reproduce.sh --quick                       # the short steps (no interval tests of the chains; 5 except the rat joins and the exact boxes, 6, 7): minutes
     bash reproduce.sh 2>&1 | tee -a reproduce.log   # everything, one heavy job at a time, into numerics/reproduce/out
     bash reproduce.sh --lanes 4                     # heavy steps in 4 lanes, NUMBA_NUM_THREADS = cores / 4
     bash reproduce.sh --out DIR                     # another output directory
@@ -125,7 +125,7 @@ must agree. Independently it checks the verdict line of each reproduced text fil
 | --- | --- |
 | `runs/*.rat_verify*.out` | "CHAIN VERIFIED", all tests passed and joined, in all ten (129 + 173 + 4 + 105 + 68 + 89 + 109 + 136 + 300 + 165 = 1278 intervals) |
 | `runs/*.combine.rat.out` | four pairs, "one continuous family"; f1 and f2 joined by the test at the centre (first intervals not bitwise identical) |
-| `runs/coverage.rat.out` | "COVERED"; ranges in degrees [-106.274, 1.170], [-143.634, -105.891], [-157.290, -143.168], [-166.739, -156.690], [-178.703, -165.971], [178.570, 181.676] (paper, table `tab:ranges`) |
+| `runs/coverage.rat.out` | "COVERED"; ranges in degrees [-106.274, 1.170], [-143.634, -105.891], [-157.290, -143.168], [-166.739, -156.690], [-178.703, -165.971], [178.570, 181.676] (paper, Table 1) |
 | `runs/kset_summary.out` | "ALL 1278 intervals ... n = 50.8631, delta = 0.000000000000361820, B = 5143660" |
 | `runs/joins_rigorous.out` | 1271 joins inside the ten chains (1268 inside the used ranges, plus 3 of a_plus beyond interval 129) and 4 pair joins, all pass; worst ratio 0.980392 |
 | `runs/joins_rigorous.rat.out` | the 1268 joins inside the used ranges and the 4 pair joins with the RATIONAL_FRAMES enclosures, all pass; worst ratio 0.980672 |
@@ -170,10 +170,13 @@ joins rechecked with them. Both are in `checksums.sha256` (`bash make_checksums.
 
 `checksums.sha256` holds SHA-256 (paths relative to the repository root) of: the ten input chains `runs/*.npz`; the
 frozen frames; the Lean files read by `tail_constants.py` and `compare_ends.py` and the files that state the
-computed hypotheses (`EndRowsManifold`, `JoinAndPieces`, `FinalCertificate`, `HndCore`, `HndDefs`, `HndChain`); the code of every module the pipeline
-imports; and every stored final output listed in section 4. `bash verify_checksums.sh` checks all of them,
+computed hypothesis (`EndRowsManifold`, `JoinAndPieces`, `FinalCertificate`, `HndCore`, `HndDefs`, `HndChain`); the
+modules of `numerics/validated` and `numerics/fieldcheck` that the pipeline runs or imports, and `margin_recheck.py`; and every stored final
+output listed in section 4. The driver scripts of this directory (`reproduce.sh`, `run_module.py`, `summaries.py`,
+`compare_outputs.py`) are not listed. `bash verify_checksums.sh` checks every listed file,
 `bash verify_checksums.sh --inputs` only inputs and code (done by `reproduce.sh` before it starts).
-`make_checksums.sh` regenerates the file (the output list is `compare_outputs.py --list`).
+`bash make_checksums.sh --with-pending` regenerates the file, 166 entries (the output list is
+`compare_outputs.py --list --with-pending`).
 
 ## 7. How to check the code against the Lean definitions
 

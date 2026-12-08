@@ -11,12 +11,12 @@ Where to start reading:
 
 * `CollinearScattering/Statement.lean`, `CollinearScattering/DensityTarget.lean`: the definitions
   and the density statement.
-* `CollinearScattering/HndChain.lean`: the final theorem
+* `CollinearScattering/HndChain.lean`: Theorem B,
   `FinalCertificate.collinearDensityEqualMasses_of_shoot`.
 * `CollinearScattering/FullImageSpine.lean`, `CollinearScattering/FullImageEqualMasses.lean`: the
   statement `CollinearFullImageEqualMasses` and the theorem
   `FullImage.collinearFullImageEqualMasses` (Theorem D).
-* The computed hypotheses: `FinalCore` (`CollinearScattering/HndCore.lean`), `ShootHyp`
+* The computed hypothesis: `FinalCore` (`CollinearScattering/HndCore.lean`), `ShootHyp`
   (`HndDefs.lean`), `ShootInterval` and `ShootChain` (`HndChain.lean`), `DGcubeL` and `DGcubeE`
   (`EndRowsManifold.lean`). The header of `FinalCertificate.lean` lists the source of each field.
 * `CollinearScattering/MVBridge.lean`, `CollinearScattering/MVFromLeanEval.lean`: the statement

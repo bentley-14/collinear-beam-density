@@ -165,11 +165,13 @@ heavy "${S[@]}"
 fi
 
 # ---------------------------------------------------------------------------------------------------- 5. rechecks
-phase "5. rechecks (a_plus_exact_boxes replays three intervals): joins, end rows, exact boxes, tail constants, full-box replay, sheet check"
+phase "5. rechecks (a_plus_exact_boxes replays three intervals): joins, sigma cover, ranges, end rows, exact boxes, tail constants, full-box replay, sheet check"
 L="NUMBA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1"
 step joins_plain - "$L \"$PY\" \"$REV/run_module.py\" runs \"$OUT/runs\" \"$VAL/join_recheck.py\" > runs/joins_rigorous.out 2>&1"
 if [ $QUICK = 0 ]; then
 step joins_rat - "$L \"$PY\" \"$REV/run_module.py\" runs \"$OUT/runs\" \"$VAL/join_recheck.py\" --tight rat > runs/joins_rigorous.rat.out 2>&1"
+step sigma_cover_check - "$L \"$PY\" \"$REV/run_module.py\" runs \"$OUT/runs\" \"$VAL/sigma_cover_check.py\" > runs/sigma_cover_check.out 2>&1"
+step hrange_check - "\"$PY\" \"$REV/run_module.py\" runs \"$OUT/runs\" \"$VAL/hrange_check.py\" > runs/hrange_check.out 2>&1"
 fi
 step ends_wprime - "$L \"$PY\" \"$REV/run_module.py\" runs \"$OUT/runs\" \"$VAL/ends_wprime.py\" > runs/ends_wprime.out 2>&1"
 if [ $QUICK = 0 ]; then

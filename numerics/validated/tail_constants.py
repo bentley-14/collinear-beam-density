@@ -5,7 +5,7 @@
 henc of ComputedChain is stated with the Lean tail
     K1 (1 + L1) |u1(0)| / (aL - ellL(rho1) - ellL(rho1) L1) + K2 (1 + L2) |s2(0)| / (bE - ellE(rho2) - ellE(rho2) L2),
 K1 = 11161/5000, K2 = 1 (EndToEndAnalytic.K1, K2), while run_family.tails prints
-    tailL (1 + LL) uL / rateL + tailE (1 + LE) sE / rateE   (every operation rounded up).
+    tailL (1 + LL) uL / rateL + tailE (1 + LE) sE / rateE   (each term rounded up as described in (3)).
 In RATIONAL_FRAMES mode (lean_radii.rational_ends, the mode of runs/*.rat*) tailL, tailE are brow' = sum_j |W'^{-1}_{3j}|
 rounded up, rateL = a - l - l L rounded down with a = aL, l = (e0 + K rho) rounded up, L the slope L1 itself, and uL, sE
 the Euclidean block norms in the frame W' over the hull of the end node (>= |u1(0)|, |s2(0)|, E3, E4 Euclidean). So
@@ -13,8 +13,11 @@ the printed enclosure implies henc termwise if
     (1) tailL >= K1 and tailE >= K2,
     (2) the constants a, b, e0, K of lean_radii (numerics/radius/gen/frame_*.json) are those of the Lean files
         (RadiusLminus.aL, ell0, ellK; RadiusEplus.bE, ell0, ellK),
-and (3) rounding: l up, rate down, every product and quotient up (by construction in lean_radii.rational_ends and
-run_family.tails). This script checks (1) and (2) in exact rational arithmetic (fractions.Fraction of the binary64
+and (3) rounding: l up and rate down (lean_radii.rational_ends); in run_family.tails (1 + LL) uL is rounded up, the
+product with tailL and the quotient by rateL are rounded to nearest and the result is then rounded up by one unit in
+the last place, so each term is at most 2^-52 times its value below the exact one; verify_chain.py checks that the
+printed enclosures contain the directed sums with a margin of at least 8.9e-13 rad ("Angle sums" in
+runs/*.rat_verify*.out), which covers this. This script checks (1) and (2) in exact rational arithmetic (fractions.Fraction of the binary64
 numbers the code uses and of the decimal or fraction literals of the Lean files), and for comparison (1) also for the
 factor brow of manifolds.cone_constants (float frames, the non-rational modes; about 3.0468 at L^-).
 That the frozen frames of frame_*.json are RadiusLminus.frame, RadiusEplus.frame is checked in

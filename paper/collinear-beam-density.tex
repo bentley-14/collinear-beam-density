@@ -66,17 +66,18 @@
 \begin{abstract}
 For the planar Newtonian $n$-body problem, fix a centred tuple of pairwise distinct collinear
 incoming velocities. We prove that the outgoing velocities of collision-free scattering orbits
-with these incoming data fill a nonempty relatively open subset of the energy sphere for every
+with these incoming data contain a nonempty relatively open subset of the energy sphere for every
 $n\geq 3$ and all positive masses. This extends the planar nonempty-interior theorem of
 Duignan, Moeckel, Montgomery and Yu to collinear incoming configurations. For three equal
 masses we give a computer-assisted proof that the scattered image contains the whole energy
 sphere: every tuple of pairwise distinct outgoing velocities with the momentum and energy of the
 beam is attained. In particular the image is dense.
 The Lean kernel checks the deduction of this statement from an explicit list of properties of
-six chains of connecting orbits together with two sign conditions at the rest points; an interval computation, which Lean does not check, verifies those properties.
+six chains of connecting orbits together with two sign conditions near the rest points; an interval computation, which Lean does not check, verifies those properties.
 The first result uses the second-order longitudinal deflection at weak coupling. The second
 uses shadowing near triple collision. A solution with the prescribed incoming velocities
-approximates any prescribed state of a hyperbolic Lagrange ejection at an admissible rotation.
+approximates any prescribed state of a hyperbolic Lagrange ejection with outcome on the energy
+sphere, rotated by a fixed angle plus an admissible rotation.
 The whole energy sphere is obtained by solving the matching equations with the outcome
 prescribed, at ejections where the outcome map is regular; a matrix Riccati identity shows that
 the minimizing ejections with zero angular momentum are regular.
@@ -118,7 +119,8 @@ Theorem~\ref{thmB} is such a result, with the computer-assisted status described
 
 Theorem~\ref{thmD} replaces closure by equality on the energy sphere. Shadowing alone gives
 outcomes near those of the ejections. To attain a prescribed outcome we add three outcome
-equations and three parameters of the ejection to the matching equations, which requires an ejection at which the outgoing
+equations to the matching equations, with three new unknowns: two parameters of the ejection and
+the position along a chain of connecting orbits. This requires an ejection at which the outgoing
 velocities depend on the ejection with invertible derivative. The ejections that minimize the
 free-time action have this property.
 
@@ -148,12 +150,16 @@ is exactly this implication (Appendix~\ref{app:formal}). The second part is the 
 Hypothesis~\ref{hyp:computed} by an interval computation (Appendix~\ref{app:computation}). Lean
 does not check that computation. It uses interval code written for this work, whose
 components are listed in Appendix~\ref{app:computation}. Theorems~\ref{thmA} and~\ref{thmC} use no computer
-assistance beyond the formal verification of their proofs.
+assistance beyond the formal verification of their proofs. The existence of admissible
+rotations, which gives Theorem~\ref{thmC} its content, follows from
+Hypothesis~\ref{hyp:computed} (Remark~\ref{rem:nonvacuous}).
 
 The theorem of Maderna and Venturelli supplies hyperbolic ejections with prescribed outgoing
 velocities. It is a published theorem, and a formal proof of it \cite{LeanEval, LeanEvalMV} is
 part of the formalization, so it is proved, not assumed. Hypothesis~\ref{hyp:computed} concerns six chains of connecting orbits on the
-equal-mass collision manifold, together with two sign conditions at the rest points. Section~\ref{ch:limits} derives rotation coverage from these
+equal-mass collision manifold, together with two sign conditions on the cubes of half-width
+$10^{-6}$ about the two rest points in fixed rational frames (\texttt{DGcubeL},
+\texttt{DGcubeE}). Section~\ref{ch:limits} derives rotation coverage from these
 chains, and Appendix~\ref{app:computation} describes their interval certificates.
 
 A connecting orbit is a trajectory of the blown-up flow on the collision manifold from the
@@ -442,7 +448,7 @@ its acceleration over $[t_0, \infty)$ is small.
 
 \begin{proposition}[Density from the three inputs]\label{prop:reduction}
 
-Suppose that Property~\ref{hyp:II} holds for all equal masses and all collinear $a$ with zero
+Suppose that Property~\ref{hyp:II} holds for all $G > 0$, all equal masses and all collinear $a$ with zero
 total momentum in which the second body has the middle velocity, that
 Property~\ref{hyp:IV} holds, and that for unit masses and $G = 1$ every such $a$ has the
 accumulation property. Then the density statement of Definition~\ref{def:density} holds.
@@ -513,7 +519,7 @@ Hypothesis~\ref{hyp:computed}.
 
 \begin{theorem}[Conditional density]\label{thm:main}
 
-Suppose Properties~\ref{hyp:II} (for all equal masses and all collinear beams with the second
+Suppose Properties~\ref{hyp:II} (for all $G > 0$, all equal masses and all collinear beams with the second
 body in the middle) and \ref{hyp:IV} hold. Then for three equal masses, every $G > 0$ and every
 collinear $a$ with zero total momentum, the set of $b$ to which $a$ scatters is dense in the
 energy sphere of $a$.
@@ -2413,10 +2419,13 @@ $\mathcal{E}_L = \mathcal{E}(u^T, s^T)$.
 $\gamma_E = v_E$, $\gamma_L = \sqrt6$, $M_z = 2|z_*|$, $M_\ell = |z_*|$. Continuity holds by
 Theorem~\ref{thm:passage} and Lemma~\ref{lem:taylor}. (1) is Theorem~\ref{thm:bendpass} for the
 passage at $E^+$, and $\varepsilon(M_z + M_\ell) = 3|z_*|/200 \le |z_*|/40$. For (2) and the
-bounds on $z_0, \ell_0$: by Lemma~\ref{lem:neargraph},
-$|S_L - \Phi_L(\mathfrak{u}_0 + \mu \hat{\mathfrak{u}})| \le 2\rho_L e^{-(\beta_L - 2\mathcal{K}_L)\sigma}$ and
-$|U_E - \Psi_E(s^T)| \le 2\rho_E e^{-(v_E - 2\mathcal{K}_E)\tau}$, so by continuity of $\mathrm{Tr}$ the
-entrance point tends to $\tilde q(\tau_E)$ as $\mu \to 0$ and $\sigma, \tau \to \infty$; the bounds
+bounds on $z_0, \ell_0$: the bending coordinate is a linear function of the stable coordinates
+at $E^+$, so $z_0$ depends only on $s^T$. By Lemma~\ref{lem:neargraph},
+$|S_L - \Phi_L(\mathfrak{u}_0 + \mu \hat{\mathfrak{u}})| \le 2\rho_L e^{-(\beta_L - 2\mathcal{K}_L)\sigma}$,
+so by continuity of $\mathrm{Tr}$, $s^T \to \sigma_0$ and $z_0 \to z_*$ as $\mu \to 0$ and
+$\sigma \to \infty$, which is (2). Since also
+$|U_E - \Psi_E(s^T)| \le 2\rho_E e^{-(v_E - 2\mathcal{K}_E)\tau}$, the entrance point tends to
+$\tilde q(\tau_E)$ as $\mu \to 0$ and $\sigma, \tau \to \infty$, and the bounds on $z_0, \ell_0$
 hold after shrinking $\mu_{\max}$ and enlarging $S_0, T_0$. (3) is Lemma~\ref{lem:ellsharp},
 with $K_\ell = K\rho_E$, and Lemma~\ref{lem:neargraph},
 $|S_E - \Phi_E(u_{\mathfrak{B}})| \le 2\rho_E e^{-(v_E/4 - 2\mathcal{K}_E)\tau}$, so
@@ -2767,10 +2776,11 @@ classical theorem holds without it; we need only the case stated.
 
 \subsection{Notation and identities}
 
-Write $N = 1 + |\zeta|^2$, and let $P(\zeta)$ and $M(\zeta)$ be the squared normalized distances
-of the two pairs that contain the second body; the third pair collides only as
-$|\zeta| \to \infty$. A reduced state is \emph{regular} if $P > 0$ and $M > 0$. Let
-$\widetilde U(\zeta) = \sqrt N\, (c_U + P^{-1/2} + M^{-1/2})$ with a constant $c_U > 0$; it is
+Write $N = 1 + |\zeta|^2$, and let $P(\zeta) = |\zeta_+|^2$ and $M(\zeta) = |\zeta_-|^2$ be the
+squared distances of the two pairs that contain the second body, divided by $|Z_1|^2$; the
+third pair collides only as $|\zeta| \to \infty$. A reduced state is \emph{regular} if
+$P > 0$ and $M > 0$. Let
+$\widetilde U(\zeta) = \sqrt N\, (c_U + P^{-1/2} + M^{-1/2})$ with $c_U = 1/\sqrt2$; it is
 the potential multiplied by the size, a function of the shape alone. With $v$, $\ell$ and
 $\mathcal{E}$ as in Section~\ref{ch:reduced}, let
 \[ T_\perp = \frac{\ell^2}{2} + \frac{|\zeta'|^2}{2 N^2} \ge 0 \]
@@ -2950,7 +2960,8 @@ total collision with prescribed outgoing asymptotic direction and energy.
 
 \begin{proposition}\label{prop:coverage}
 Theorem~1.1 of \cite{MadernaVenturelli} implies ejection coverage
-(Property~\ref{hyp:II}) for every positive gravitational constant and common mass.
+(Property~\ref{hyp:II}) for every positive gravitational constant and common mass and every
+collinear $a$ with zero total momentum in which the second body has the middle velocity.
 \end{proposition}
 
 \begin{proof}
@@ -2991,7 +3002,8 @@ symmetric, so it suffices that its closure contain, up to multiples of $2\pi$, r
 an interval meeting a multiple of $2\pi$ and an odd multiple of $\pi$.
 
 Table~\ref{tab:ranges} gives the six rotation ranges for the equal-mass collision manifold.
-The certificate uses ten one-parameter families and counts $1{,}278$ parameter intervals
+The certificate uses ten one-parameter families and counts $1{,}278$ interval tests ($1{,}274$ distinct parameter intervals,
+Appendix~\ref{app:computation})
 across the six ranges. The reflected ranges complete the angular covering by
 Lemma~\ref{lem:neg}. Each connecting orbit is represented by a finite sequence of segments
 from the local unstable manifold of $L^-$ to the local stable manifold of $E^+$. Near binary
@@ -3258,12 +3270,12 @@ regular.
 \end{proposition}
 
 \begin{proof}
-Let $\nu(s)$ be the coordinate $a$ of the box point $(\Psi_L(s), s)$. It equals $-\sqrt6$ at
+Let $\varkappa(s)$ be the coordinate $a$ of the box point $(\Psi_L(s), s)$. It equals $-\sqrt6$ at
 $L^-$ and depends continuously on $s$, because $\Psi_L$ is Lipschitz with $\Psi_L(0) = 0$, so it
 does not vanish for $|s| < \varepsilon_0$. The box point is the reduced state of the reversed
-motion, so at the entrance the forward motion has $\operatorname{Re}\beta_1 = -\nu$, and by
+motion, so at the entrance the forward motion has $\operatorname{Re}\beta_1 = -\varkappa$, and by
 $V_1 = r^{-3/2}\beta_1 Z_1$ the length of the first Jacobi vector changes at the rate
-$-\nu\, r^{-3/2}$ in physical time. Fix such a member $(s_0, \chi_0)$, with entrance time $t_s$, and write $f$ for the vector field
+$-\varkappa\, r^{-3/2}$ in physical time. Fix such a member $(s_0, \chi_0)$, with entrance time $t_s$, and write $f$ for the vector field
 of Newton's equation.
 
 \emph{Differentiability.} The entrance state $X(s, \chi)$ is obtained from the reduced point
@@ -3327,7 +3339,7 @@ motions. Thus $\dot J \to 0$.
 \emph{Conclusion.} By Proposition~\ref{prop:kernel}, $J = 0$ for all $t > 0$, so $K = 0$ and
 $V_0 = c\, f(X(s_0, \chi_0))$. The length of the first Jacobi vector equals $1$ at every
 entrance state, so its derivative in the direction $V_0$ is zero, while its derivative in the
-direction $f$ is $-\nu\, r^{-3/2} \neq 0$. Hence $c = 0$, then $V_0 = 0$, and $v = 0$ by the
+direction $f$ is $-\varkappa\, r^{-3/2} \neq 0$. Hence $c = 0$, then $V_0 = 0$, and $v = 0$ by the
 injectivity of $DX$.
 \end{proof}
 
@@ -3374,7 +3386,7 @@ By the intermediate value theorem every point of $[A_c, B_c] + 2\pi N$ is the ro
 orbit of the family. In this sense the ranges are attained, and not only approached.
 
 \begin{lemma}[The slice]\label{lem:slice}
-Let $(s_0, \chi_0)$ be a regular member strictly inside the box. There is an affine map
+Let $(s_0, \chi_0)$ be a regular member strictly inside the box. There is a continuous map
 $z \mapsto s(z)$ from $\mathbb{R}^2$ to the stable coordinates, with $s(0) = s_0$, such that for
 every $\eta > 0$ there is $r_0 > 0$ with the following properties for
 $|z|_\infty = \max(|z_1|, |z_2|) \le r_0$: the point $(s(z), \chi_0)$ is a member inside the
@@ -3434,7 +3446,7 @@ continuity of the local graphs. Each estimate of those sections holds for a give
 stable value with some constants, and with the same constants for all nearby ones; since
 $Z \times [\theta_0, \theta_1]$ is compact, finitely many choices suffice and one choice of
 constants serves the whole set. The winding times are
-$t_n(\theta) = (\arg Z_0 - \phi(\theta) + 2\pi n)/\omega$ with $\phi$ continuous, hence bounded,
+$\tau_n(\theta) = (\arg Z_0 - \arg z_*(\theta) + 2\pi n)/\omega$ with $\arg z_*(\theta)$ continuous, hence bounded,
 on the window, so they tend to infinity uniformly in $\theta$. This gives the continuity of $F$
 and (1) for all large $n$, as in Theorem~\ref{thm:shadow}. The chart of
 Theorem~\ref{thm:chart} is built for the box at $E^+$: its sign statement (1) compares reduced
@@ -3640,7 +3652,8 @@ The formalization is the Lean project \texttt{CollinearScattering} in the direct
 \texttt{lean} of the repository
 \url{https://github.com/bentley-14/collinear-beam-density}. It builds with the toolchain recorded
 in \texttt{lean-toolchain} by \texttt{lake build}. The file \texttt{Axioms.lean} prints the axioms
-used by the main theorems, and \texttt{AuditAll.lean} replays every declaration of the project in
+used by the main theorems, and \texttt{AuditAll.lean} replays every declaration of the project that is not marked
+\texttt{unsafe} or \texttt{partial} (the project source declares none) in
 the kernel.
 
 The main results are
@@ -3776,7 +3789,10 @@ the files \texttt{Statement.lean}, \texttt{DensityTarget.lean}, \texttt{Shadowin
 \texttt{OpenImage.lean}, \texttt{HndChain.lean}, \texttt{AccumulationFinal.lean},
 \texttt{FullImageSpine.lean} and \texttt{FullImageEqualMasses.lean} with comments
 removed and the proofs omitted; \texttt{Pt} is the Euclidean plane. Whether the formal results
-say what the paper says depends only on these lines and on the definitions they mention.
+say what the paper says depends only on these lines and on the definitions they mention; among
+these, \texttt{FinalCore} (\texttt{HndCore.lean}) and \texttt{ShootHyp} (\texttt{HndDefs.lean},
+with \texttt{Rows} from \texttt{HndShooting.lean}) state properties of exact solutions, of the
+formal local manifolds and of the exact variational solution operators.
 In the second and fourth theorems the three arguments are the formal
 Hypothesis~\ref{hyp:computed}.
 
@@ -4002,15 +4018,19 @@ of the previous item identifies the program's output as such data.
 The computation is reproducible from its inputs: the repository contains the inputs, the
 stored outputs with checksums, and a script that reruns the steps and compares the results.
 
-The Krawczyk test is passed with contraction ratio at most $0.98$ on every one of the
-$1{,}278$ intervals. The contraction ratio is the largest componentwise quotient of the computed
-bound by the radius, and the test requires that it be below $1$. For $1{,}237$ intervals this is
-the ratio at the settings of the main run (Taylor order $16$, the parameter interval cut into
-$64$ parts). For the remaining $41$ intervals the certificate is the test on the same stored
-data with the parameter interval cut into $128$ parts, with largest ratio $0.978$
-(\texttt{margin\_recheck.py}). At $64$ parts these $41$ intervals also pass, with ratios
-between $0.98$ and $0.99989$; a pass at either setting certifies the same statement, namely that
-the Krawczyk operator maps the stored box into its interior for every parameter of the interval.
+The Krawczyk test is passed on every one of the $1{,}278$ intervals. The contraction ratio is
+the largest componentwise quotient of the computed bound by the radius, and the test requires
+that it be below $1$. At the settings of the main run (Taylor order $16$, the parameter interval
+cut into $64$ parts)
+the ratio is at most $0.98$ for $1{,}237$ intervals and lies between $0.98$ and $0.99989$ for
+the remaining $41$. A recheck of these $41$ intervals on the same stored data with the parameter
+interval cut into $128$ parts (\texttt{margin\_recheck.py}) gives ratios at most $0.978$. A pass
+at either setting certifies the same statement, namely that the Krawczyk operator maps the
+stored box into its interior for every parameter of the interval.
+The centres of the parts are computed in floating point; \texttt{sigma\_cover\_check.py}
+verifies in exact rational arithmetic that the test holds with the exact distance from a
+parameter to the nearest centre, which exceeds the nominal one by a relative amount of at most
+$1.4\times 10^{-14}$, against margins of at least $1.1\times 10^{-4}$.
 The two families of each of the four paired ranges start from a common first interval, which
 belongs to both families and is tested in each of them. The count $1{,}278$ therefore counts
 these four first intervals twice: there are $1{,}278$ interval tests and $1{,}274$ distinct
@@ -4031,7 +4051,7 @@ all pass. Each range is traversed in one linear order, and along one of the two 
 of a paired range this order is the reverse of the stored one. There the join in the order of
 the chain follows from the checked one: by uniqueness in (C3) the node vectors of the two
 intervals at the corresponding parameters coincide, and each lies in its own boxes
-(\nolinkurl{FinalInterval.exists_reducedJoin_reverse}, a theorem of the formalization).
+(\nolinkurl{CollinearScattering.FinalCertificate.FinalInterval.exists_reducedJoin_reverse}, a theorem of the formalization).
 The end rows of the program use the slope bounds of (C1); these lie in the range of the local
 theorem, so the local manifolds are graphs with these slopes, and they agree with the formal
 parametrizations on the base points used (\texttt{graphL\_unique}, \texttt{graphE\_unique}).
@@ -4072,10 +4092,15 @@ derivatives are at least $6.928$ at $L^-$ and $2.659$ at $E^+$). The fields of
 the node enclosures and their uniqueness, the existence of the solution pieces inside their
 enclosures, freedom from collisions, the end rows, slow approach, the shooting statement \texttt{ShootHyp} (transversality), the compact set
 of (C2), the branch checks of the angle, the joins, and the rotation enclosures with their tail
-bounds. The identifications of the program's objects with the
-formal ones are theorems of the formalization: the end rows of the program place the end nodes on
-the formal local manifolds, the formal solution piece on a regular segment is the chart image of
-the regularized solution, and the joins follow from the computed checks.
+bounds. These fields state the end conditions, the solution pieces and the joins directly for
+the formal objects: the local manifolds \texttt{PhiL} and \texttt{PsiE}, the exact flows and
+their variational solution operators. That the program's enclosures establish them is the
+correspondence of items 4 and 5 of the list above, an argument outside Lean. Lean proves the
+steps that concern only the formal objects: every graph with the properties of the local theorem
+agrees with the formal parametrization on the admissible base points (\texttt{graphL\_unique},
+\texttt{graphE\_unique}), the shooting statement gives transversality
+(\texttt{HndFinal.hnd\_of\_shoot}), and a join checked in one direction gives the join in the
+other (\texttt{exists\_reducedJoin\_reverse}).
 \end{sloppypar}
 
 Table~\ref{tab:fields} gives this correspondence field by field. File names without a directory
@@ -4111,7 +4136,7 @@ boxes over the parameter interval; on three intervals of range 0 their exact ran
 \nolinkurl{<chain>.npz}, \nolinkurl{a_plus_exact_boxes.json} \\
 \texttt{x ynode hin hGR hph hfam huniq} (C1, C3) & nodes in their boxes; energy, phase and family
 equations; unique zero of the shooting system in the boxes & Krawczyk test
-(\nolinkurl{family.py}) & \nolinkurl{*.rat_verify*.out}, \nolinkurl{margin_recheck_m128.json} \\
+(\nolinkurl{family.py}, \nolinkurl{sigma_cover_check.py}) & \nolinkurl{*.rat_verify*.out}, \nolinkurl{margin_recheck_m128.json}, \nolinkurl{sigma_cover_check.out} \\
 \texttt{γR hsegR hregR}, \texttt{y J hLC hG0 hLp hxLC} (C2) & solution pieces of the reduced field
 and of its Levi-Civita form, without collisions; chart equations at their ends & validated
 Taylor integration (\nolinkurl{red.py}, \nolinkurl{lc.py}) & \nolinkurl{*.rat_verify*.out} \\
@@ -4133,22 +4158,22 @@ energy relation replaces a flow equation & layout (\nolinkurl{krawczyk.py}) &
 part of the Krawczyk test & \nolinkurl{*.rat_verify*.out} \\
 \texttt{n δ B hδ hSR hSL} (C2) & every piece lies in the compact set of regular states &
 \nolinkurl{kset.py} & \nolinkurl{*.kset.json} \\
-\texttt{code hRR hRL hLL hLR} (C5) & angle increments of the segments and their branch checks &
-\nolinkurl{verify_chain.py}; \nolinkurl{branch_sheet_check.py} (exact) &
-\nolinkurl{*.rat_verify*.out}, \nolinkurl{branch_sheet_check.out} \\
+\texttt{code hRR hRL hLL hLR} (C5) & angle increments of the segments and, in \texttt{hRL} and
+\texttt{hLR}, the branch checks against the reference numbers &
+\nolinkurl{verify_chain.py} & \nolinkurl{*.rat_verify*.out} \\
 \texttt{K w hw F} & index of the last interval of the chain; half-widths of the parameter
 intervals and their nonnegativity; one \texttt{ShootInterval} per interval &
 \nolinkurl{verify_chain.py} & \nolinkurl{<chain>.npz}, \nolinkurl{*.rat.verified.json} \\
 \texttt{hred} (C4) & joins of consecutive intervals & \nolinkurl{join_recheck.py} (exact rational
 arithmetic) & \nolinkurl{joins_rigorous.rat.out} \\
 \texttt{plo phi henc} (C5) & rotation enclosures with the tail bounds &
-\nolinkurl{verify_chain.py}, \nolinkurl{tail_constants.py} & \nolinkurl{*.rat.verified.json},
+\nolinkurl{verify_chain.py}, \nolinkurl{tail_constants.py} & \nolinkurl{*.rat_verify*.out}
+(each interval), \nolinkurl{*.rat.verified.json} (the ends of each chain),
 \nolinkurl{tail_constants.out} \\
 \texttt{hwin hrange} (C5) & consecutive enclosures span less than $2\pi$; the end enclosures
 bracket $[A_c, B_c]$ & \nolinkurl{verify_chain.py}, \nolinkurl{combine_chains.py},
-\nolinkurl{circle_cover.py} (floating point comparison with the end points moved inward by
-$10^{-9}$) & \nolinkurl{*.rat.verified.json}, \nolinkurl{a_plus.rat.range_0_128.json},
-\nolinkurl{coverage.rat.out} \\
+\nolinkurl{hrange_check.py} & \nolinkurl{*.rat.verified.json}, \nolinkurl{a_plus.rat.range_0_128.json},
+\nolinkurl{hrange_check.out} \\
 \texttt{DGcubeL}, \texttt{DGcubeE} & sign of the derivative of the energy on the two cubes &
 \nolinkurl{ends_wprime.py} & \nolinkurl{ends_wprime.json} \\
 \end{longtable}
@@ -4162,7 +4187,7 @@ vector field, together with the Taylor coefficients the program encloses and the
 phase function; the angle integrands; and the frames, rest points and constants entering the end
 rows. On each segment that enters Levi-Civita coordinates the program's inverse chart selects the
 square root $\xi$ with $\operatorname{Re}(\xi \bar g) > 0$ for a stored reference value $g$; this sign
-is checked on all $1{,}278$ entering nodes, with $\operatorname{Re}(\xi \bar g)/|g|^2 \ge 0.9958$.
+is checked in exact arithmetic (\nolinkurl{branch_sheet_check.py}) on all $1{,}278$ entering nodes, with $\operatorname{Re}(\xi \bar g)/|g|^2 \ge 0.9958$.
 
 \emph{Transversality.} Transversality of the formal orbit (the field \texttt{hnd} of \texttt{FinalInterval}) states that the linearized equation along the formal
 orbit, in the time of the reduced field, has no nonzero solution $w$ with $d\mathcal{E}(w) = 0$ that

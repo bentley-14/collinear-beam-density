@@ -1,0 +1,9 @@
+hrange_check.py: the range inequalities of CertificateRanges.rotationCoverageMod_of_certificates, exact
+chainLo, chainHi parsed from lean/CollinearScattering/CircleCover.lean
+range 0 [-1.854824, 0.020421] (a_plus intervals 1 and 129): holds; margins 1.262e-06 (low end), 5.375e-07 (high end)
+range 1 [-2.506884, -1.848147] (last intervals of a_minus and a_bridge): holds; margins 1.084e-06 (low end), 6.607e-07 (high end)
+range 2 [-2.745226, -2.498754] (last intervals of f0_up and f0_dn): holds; margins 6.822e-07 (low end), 1.370e-06 (high end)
+range 3 [-2.910137, -2.734750] (last intervals of f1_up and f1_dn): holds; margins 1.386e-06 (low end), 7.916e-07 (high end)
+range 4 [-3.118962, -2.896741] (last intervals of f2_up and f2_dn): holds; margins 1.447e-06 (low end), 6.946e-07 (high end)
+range 5 [3.116630, 3.170835] (f3u first and last interval): holds; margins 7.172e-07 (low end), 1.353e-06 (high end)
+ALL HOLD: 6 ranges, 12 inequalities, smallest margin 5.375e-07 rad

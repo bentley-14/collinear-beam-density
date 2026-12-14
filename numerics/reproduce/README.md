@@ -29,20 +29,20 @@ the forms of `ComputedInterval` from these (`EndRowsManifold`, `JoinAndPieces`).
 | Lean field (paper) | content | produced by | stored output |
 | --- | --- | --- | --- |
 | `ρ₁ ρ₂ hR₁ hR₂`, `L₁ L₂ hL..` (C1) | radii of the balls at L^- and E^+ in the frozen rational frames W' (<= 1e-6), slopes in the ranges of `admissible_of_certificate_explicit` | `RATIONAL_FRAMES=1 verify_chain.py` (`lean_radii.rational_ends`) | line "Frozen rational frames W'" of `runs/*.rat_verify*.out` |
-| `x ynode hin hGR hph hfam huniq` (C1, C3) | nodes in the boxes `xh + σ th + σ² t2h ± rad`, unique zero of the shooting system | same run, Krawczyk test (`family.krawczyk_fam`) | "test passed" per interval |
+| `x ynode hin hGR hph hfam huniq` (C1, C3) | nodes in the boxes `xh + σ th + σ² t2h ± rad`, unique zero of the shooting system; the cells of the residual bound cover [-w, w] (exact cell size, and the evaluated cell centres inside the boxes); the square-root sheet of the inverse chart at the nodes entering Levi-Civita coordinates | same run, Krawczyk test (`family.krawczyk_fam`); `sigma_cover_check.py` (exact); `branch_sheet_check.py` (exact) | "test passed" per interval; `runs/sigma_cover_check.out`: "ALL PASS: 1278 intervals"; `runs/branch_sheet_check.out`: "ALL PASS: 1278 entering nodes" |
 | `γR hsegR hregR`, `y J hLC hG0 hLp hxLC` (C2, C3) | solution pieces of the reduced field and of its Levi-Civita form, collision free | same run, validated Taylor integration (`red.py`, `lc.py`, `family.seg_sig`) | "test passed", "\|xi\|^2 >=" |
 | `hexR hexL` (C3) | the flow from every point of the box of the first node of each segment, for the duration of the segment, inside the regular set | `full_box_replay.py` (the integrator of `kset.py` from the Cartesian hulls of the boxes, never narrowed with the family parameter) | `runs/full_box_replay.{jsonl,out}`: "ALL PASS: 407682 pairs of an interval and a segment" |
 | `hBR hBL`, `hLp` on a_plus intervals 127 to 129 | collision clearance where the integration bound alone is not positive | `CLEARANCE=1` (time-tube replay `family.lc_clearance`) | "Collision clearance", "Intervals 1 to 129 have positive clearance" in `runs/a_plus.rat_verify_0_128.out` |
 | `blo bhi` on a_plus intervals 127 to 129 | exact-range boxes of the replay | `a_plus_exact_boxes.py` | `runs/a_plus_exact_boxes.{out,json}` |
 | `hball₁ hrow₁ hB₁`, `hball₂ hrow₂ hB₂` (C2) | end rows in W', ball test, base conditions | `RATIONAL_FRAMES=1 verify_chain.py` | "hbase ratios" per interval |
-| `DGcubeL`, `DGcubeE` | dG/de > 0 on the cubes of half-width 1e-6, and the sign of c = 3v - 2 Re β₁ on every ball of radius <= 1e-6 | `ends_wprime.py` | `runs/ends_wprime.{out,json}` |
+| `DGcubeL`, `DGcubeE` | dG/de > 0 on the cubes of half-width 1e-6 | `ends_wprime.py` | `runs/ends_wprime.{out,json}` |
 | `hslow hp0` (C2) | slow cone at the last node | `run_family.slow_ok` in the same run | "slow mode: True" |
 | `hshoot` (`HndDefs.ShootHyp`) (C2) | transversality: the homogeneous shooting system has only the zero solution; nonsingularity half of the Krawczyk test (Lean derives `hnd` from it, `HndFinal.hnd_of_shoot`) | same run | "test passed" |
 | `n δ B hδ hSR hSL` (C2) | every piece lies in `Clustering.Kset n δ B` | `KSET=1 verify_chain.py` (`kset.py`) | `runs/*.kset.{out,json}`, `runs/kset_summary.out` |
-| `code hRR hRL hLL hLR` (C5) | angle increments and branch checks; the square-root sheet at the nodes entering Levi-Civita coordinates | `RATIONAL_FRAMES=1 verify_chain.py`; `branch_sheet_check.py` (exact) | "same branch of the angle: True"; `runs/branch_sheet_check.out`: "ALL PASS: 1278 entering nodes" |
+| `code hRR hRL hLL hLR` (C5) | angle increments and the branch conditions `0 < Re(D2 conj g)`, `0 < Re(E1 conj g)` at the chart changes | `RATIONAL_FRAMES=1 verify_chain.py` (`jets.cjarg` in `family.seg_sig`, `krawczyk.arg_enclosure`) | "test passed" per interval |
 | `hred` (C4) | node vector of interval k inside the boxes of interval k+1, zero of its system | `verify_chain.py` (round to nearest) and `combine_chains.py` (pairs); exact rational recheck `join_recheck.py` with T from the stored plain test (`--tight plain`) and from the RATIONAL_FRAMES test itself (`rat_tight.py`, then `--tight rat`) | "joined to the previous one: True"; `runs/*.combine.rat.out`; `runs/joins_rigorous[.rat].out`, `runs/*joins_rigorous.json` |
-| `plo phi henc` (C5) | rotation enclosures with tail bounds; tail factors of the code >= the Lean constants K₁ = 11161/5000, K₂ = 1 | `verify_chain.py` (directed angle sums), `tail_constants.py` | "rotation in [..]", "Angle sums"; `runs/tail_constants.out` |
-| `hwin hrange`, the six ranges | consecutive enclosures span < 2π; the ranges with their reflections cover the circle | `verify_chain.py`, `combine_chains.py`, `circle_cover.py` | `runs/*.rat.verified.json`, `runs/a_plus.rat.range_0_128.json`, `runs/coverage.rat.out` |
+| `plo phi henc` (C5) | rotation enclosures with tail bounds; tail factors of the code >= the Lean constants K₁ = 11161/5000, K₂ = 1 | `verify_chain.py` (directed angle sums), `tail_constants.py` | "rotation in [..]" per interval in `runs/*.rat_verify*.out` (six decimals); at full precision the a_plus enclosures in `runs/a_plus.rat.range_0_128.json` (`psis`) and the end values of each chain in `runs/*.rat.verified.json`; "Angle sums"; `runs/tail_constants.out` |
+| `hwin hrange`, the six ranges | consecutive enclosures span < 2π; the end enclosures of each chain against `chainLo`, `chainHi` of `CircleCover.lean` (twelve inequalities); the ranges with their reflections cover the circle | `verify_chain.py`, `combine_chains.py`; `hrange_check.py` (exact); `circle_cover.py` | `runs/*.rat.verified.json`, `runs/a_plus.rat.range_0_128.json`; `runs/hrange_check.out`: "ALL HOLD: 6 ranges, 12 inequalities"; `runs/coverage.rat.out` |
 
 The layout numbers (`N lc T g kb dR mid vhat sval dvec`) and the family boxes (`xh th t2h rad`) are data of the
 input files `runs/<chain>.npz`. The correspondence between the program's objects and the Lean objects is described
@@ -68,7 +68,7 @@ chain lengths as used (the four shared first intervals counted twice).
 ## 2. The pipeline
 
 All steps read `runs/<chain>.npz` (the ten chains), the frozen frames `numerics/radius/gen/frame_{Lminus,Eplus}.json`
-and, for the constant and end checks, four Lean files; they run in this order.
+and, for the constant, end and range checks, Lean files (section 6); they run in this order.
 
 | # | step | command (in the output directory) | outputs |
 | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ and, for the constant and end checks, four Lean files; they run in this order.
 | 2 | pairs and coverage | `RATIONAL_FRAMES=1 python3 combine_chains.py runs/A runs/B runs/AB` (4 pairs); `summaries.py coverage` (calls `circle_cover.py --intervals`) | `runs/{a_minus_bridge,f0,f1,f2}.rat.verified.json`, `runs/*.combine.rat.out`, `runs/coverage.rat.out` |
 | 3 | compact set, heavy | `KSET=1 python3 verify_chain.py runs/a_plus 0 128`, and the other nine; `summaries.py kset` | `runs/*.kset.{json,out}`, `runs/kset_summary.out` |
 | 4 | enclosures of the W' tests, heavy | `python3 rat_tight.py runs/a_plus 0 128`, and the other nine | `runs/*.rat.tight*.{npz,out}` |
-| 5 | rechecks | `join_recheck.py` (plain), `join_recheck.py --tight rat`, `ends_wprime.py`, `a_plus_exact_boxes.py`, `tail_constants.py` | `runs/joins_rigorous[.rat].out` and json, `runs/ends_wprime.*`, `runs/a_plus_exact_boxes.*`, `runs/tail_constants.out` |
+| 5 | rechecks | `join_recheck.py` (plain), `join_recheck.py --tight rat`, `sigma_cover_check.py`, `hrange_check.py`, `ends_wprime.py`, `a_plus_exact_boxes.py`, `tail_constants.py`, `full_box_replay.py`, `branch_sheet_check.py` | `runs/joins_rigorous[.rat].out` and json, `runs/sigma_cover_check.out`, `runs/hrange_check.out`, `runs/ends_wprime.*`, `runs/a_plus_exact_boxes.*`, `runs/tail_constants.out`, `runs/full_box_replay.*`, `runs/branch_sheet_check.out` |
 | 6 | symbolic field checks | the seven `numerics/fieldcheck/compare_*.py` | `fieldcheck/compare_*.out` |
 | 7 | comparison | `compare_outputs.py OUT` | `OUT/compare.out` |
 
@@ -86,7 +86,7 @@ Exact commands, with the environment of each step: `bash reproduce.sh --dry-run`
 
     bash reproduce.sh --dry-run                     # print every command; runs nothing
     bash reproduce.sh --smoke                       # interval 1 of a_bridge into a scratch directory, compared with the stored line
-    bash reproduce.sh --quick                       # the short steps (no interval tests of the chains; 5 except the rat joins and the exact boxes, 6, 7): minutes
+    bash reproduce.sh --quick                       # the short steps (no interval tests of the chains; 5 except the rat joins, the exact boxes, the sigma cover and the range check, 6, 7): minutes
     bash reproduce.sh 2>&1 | tee -a reproduce.log   # everything, one heavy job at a time, into numerics/reproduce/out
     bash reproduce.sh --lanes 4                     # heavy steps in 4 lanes, NUMBA_NUM_THREADS = cores / 4
     bash reproduce.sh --out DIR                     # another output directory
@@ -108,7 +108,7 @@ Exact commands, with the environment of each step: `bash reproduce.sh --dry-run`
   sources at the time of the stored run; a fresh run writes the hash of the present sources.
 * Before starting, the input data and the code are checked against `checksums.sha256`; the run refuses to start
   while a `verify_chain.py` or `rat_tight.py` process is running (`--ignore-busy` overrides).
-* `join_recheck.py`, `ends_wprime.py` and `a_plus_exact_boxes.py` hard-code `RUNS = <their dir>/runs`, and the
+* `join_recheck.py`, `sigma_cover_check.py`, `hrange_check.py`, `ends_wprime.py` and `a_plus_exact_boxes.py` hard-code `RUNS = <their dir>/runs`, and the
   field checks write their `.out` next to themselves. `run_module.py` imports them from their own place, sets that one
   global to `OUT/runs` (resp. `OUT/fieldcheck`) and calls `main()`. Do not run the modules inside
   `numerics/validated` against `runs/`: `verify_chain.py` and the checks overwrite the stored records there.
@@ -129,6 +129,8 @@ must agree. Independently it checks the verdict line of each reproduced text fil
 | `runs/kset_summary.out` | "ALL 1278 intervals ... n = 50.8631, delta = 0.000000000000361820, B = 5143660" |
 | `runs/joins_rigorous.out` | 1271 joins inside the ten chains (1268 inside the used ranges, plus 3 of a_plus beyond interval 129) and 4 pair joins, all pass; worst ratio 0.980392 |
 | `runs/joins_rigorous.rat.out` | the 1268 joins inside the used ranges and the 4 pair joins with the RATIONAL_FRAMES enclosures, all pass; worst ratio 0.980672 |
+| `runs/sigma_cover_check.out` | "ALL PASS: 1278 intervals certified with the exact cell size"; largest (g - eta)/eta 1.366e-14, smallest remaining margin 1.141e-04, largest delta/rad 0.0472; 1268 joins and 4 pairs with the scaled enclosures |
+| `runs/hrange_check.out` | "ALL HOLD: 6 ranges, 12 inequalities", smallest margin 5.375e-07 rad |
 | `runs/ends_wprime.out` | "all chains: ok", also at rho = 1e-6 |
 | `runs/a_plus_exact_boxes.out` | three intervals, "E inside B True, E inside the exact hull True" |
 | `runs/full_box_replay.out`, `runs/full_box_replay.jsonl` | "ALL PASS: 407682 pairs of an interval and a segment" (1278 x 319), no unresolved box |
@@ -141,11 +143,10 @@ count). With `--quick` the join records differ from the stored ones in the field
 output directory holds no RATIONAL_FRAMES enclosures. The smoke test compares the line of interval 1 with
 `runs/a_bridge.rat_verify.out`.
 
-Every interval passes the Krawczyk test with contraction ratio at most 0.98. For 1237 intervals this is the ratio of
-step 1 (m = 64). For the other 41 the certificate is the test at a finer subdivision, `margin_recheck.py`, stored in
-`runs/margin_recheck_m128.{out,json}` ("ALL PASS: 41 of 41 pass at m = 128; largest ratio 0.9778323352"); in step 1
-these 41 pass with ratios between 0.98 and 0.99989. A pass at either setting certifies the same statement.
-`margin_recheck.py` is not part of `reproduce.sh`.
+Every interval passes the Krawczyk test of step 1 (m = 64) with contraction ratio at most 0.99989; 1237 of them with
+ratio at most 0.98. The other 41 are also tested at a finer subdivision, `margin_recheck.py`, stored in
+`runs/margin_recheck_m128.{out,json}` ("ALL PASS: 41 of 41 pass at m = 128; largest ratio 0.9778323352"). A pass at
+either setting certifies the same statement. `margin_recheck.py` is not part of `reproduce.sh`.
 
 ## 5. Runtime and hardware
 
@@ -159,7 +160,7 @@ other jobs):
 | 2 | about 2 min (each pair repeats one interval test) |
 | 3 (min) | a_plus 16, a_minus 84, a_bridge 5, f0_up 31, f0_dn 22, f1_up 24, f1_dn 26, f2_up 42, f2_dn 83, f3u 42; 6.2 h summed |
 | 4 | the cost of step 1 (same test); stored run in 4 lanes: a_plus 77 min, f0_up 76 min |
-| 5, 6 | join_recheck 1 min, ends_wprime < 1 s, tail_constants seconds, a_plus_exact_boxes minutes, full_box_replay and branch_sheet_check seconds; each field check seconds to 1.5 min |
+| 5, 6 | join_recheck 1 min, sigma_cover_check 2 min, hrange_check < 1 s, ends_wprime < 1 s, tail_constants seconds, a_plus_exact_boxes minutes, full_box_replay and branch_sheet_check seconds; each field check seconds to 1.5 min |
 
 Total one job at a time: roughly a day. The first run in a fresh directory also compiles the numba functions.
 
@@ -169,13 +170,13 @@ joins rechecked with them. Both are in `checksums.sha256` (`bash make_checksums.
 ## 6. Checksums
 
 `checksums.sha256` holds SHA-256 (paths relative to the repository root) of: the ten input chains `runs/*.npz`; the
-frozen frames; the Lean files read by `tail_constants.py` and `compare_ends.py` and the files that state the
+frozen frames; the Lean files read by `tail_constants.py`, `hrange_check.py` and `compare_ends.py` and the files that state the
 computed hypothesis (`EndRowsManifold`, `JoinAndPieces`, `FinalCertificate`, `HndCore`, `HndDefs`, `HndChain`); the
 modules of `numerics/validated` and `numerics/fieldcheck` that the pipeline runs or imports, and `margin_recheck.py`; and every stored final
 output listed in section 4. The driver scripts of this directory (`reproduce.sh`, `run_module.py`, `summaries.py`,
 `compare_outputs.py`) are not listed. `bash verify_checksums.sh` checks every listed file,
 `bash verify_checksums.sh --inputs` only inputs and code (done by `reproduce.sh` before it starts).
-`bash make_checksums.sh --with-pending` regenerates the file, 166 entries (the output list is
+`bash make_checksums.sh --with-pending` regenerates the file, 171 entries (the output list is
 `compare_outputs.py --list --with-pending`).
 
 ## 7. How to check the code against the Lean definitions

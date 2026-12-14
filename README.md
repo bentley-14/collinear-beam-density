@@ -34,13 +34,13 @@ directions with pairwise distinct velocities.
 
 Theorems B and D are computer-assisted theorems: Lean checks their deduction from the
 computed properties, and the interval computation, which is outside Lean, verifies those
-properties. Both use the same computed hypothesis: two sign conditions at the rest points and
-the properties of six chains of connecting orbits.
+properties. Both use the same computed hypothesis: two sign conditions on the cubes of half-width
+10⁻⁶ about the two rest points and the properties of six chains of connecting orbits.
 
 The computation integrates the reduced flow with a validated Taylor integrator in interval
 arithmetic with outward rounding. The Krawczyk test (`numerics/validated/family.py`) uses floating
 point matrix algebra (NumPy) with rigorous a priori bounds on the rounding errors added to every
-estimate. The enclosures of the angles of the reference numbers of the charts use the interval sine and cosine of mpmath at 100 bits.
+matrix product. The enclosures of the angles of the reference numbers of the charts use the interval sine and cosine of mpmath at 100 bits.
 
 ## Layout
 
@@ -90,8 +90,8 @@ theorem FullImage.collinearFullImageEqualMasses
     CollinearFullImageEqualMasses
 ```
 
-The three arguments form the computed hypothesis: two sign conditions on small cubes at the rest
-points, and the properties of six chains of connecting orbits (1,278 certified intervals) whose
+The three arguments form the computed hypothesis: two sign conditions on the cubes of half-width
+10⁻⁶ about the two rest points, and the properties of six chains of connecting orbits (1,278 certified intervals) whose
 rotations cover the circle.
 Theorem A is `CollinearScattering.collinearOpenImage`. Appendix A of the paper maps
 every numbered statement to its Lean name, and `lean/README.md` lists the Lean files by section of
@@ -107,7 +107,8 @@ the paper.
 
 `Axioms.lean` prints the axioms of the main theorems; the expected output is `propext`,
 `Classical.choice` and `Quot.sound` only. There is no `sorry`, no added axiom and no
-`native_decide`. `AuditAll.lean` replays every declaration of the project in the kernel. The
+`native_decide`. `AuditAll.lean` replays every declaration of the project that is not marked `unsafe` or
+`partial` (the project source declares none) in the kernel. The
 build needs about 8 GB of free memory (one file, `LCVariational.lean`, uses about 7 GB).
 
 ## Checking the computation
@@ -124,9 +125,9 @@ The full guide, including what each Lean hypothesis needs from the computation, 
 expect and how the code is compared with the Lean definitions, is
 `numerics/reproduce/README.md`. Its section 1 is a table of every field of the Lean hypothesis
 with the script that establishes it and the stored output that records it. Every interval passes
-the Krawczyk test with contraction ratio at most 0.98; for the 41 tightest intervals the
-certificate is the test at a finer subdivision (`numerics/validated/margin_recheck.py`, largest
-ratio 0.978).
+the Krawczyk test in the main run: 1,237 intervals with contraction ratio at most 0.98 and the
+41 tightest with ratios up to 0.99989. A recheck of these 41 at a finer subdivision
+(`numerics/validated/margin_recheck.py`) gives ratios at most 0.978.
 
 ## Independent verification
 

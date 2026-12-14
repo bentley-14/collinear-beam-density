@@ -1,0 +1,13 @@
+sigma_cover_check.py: exact cells of the residual bound (m = 64), the tests and joins with the exact cell size, delta <= rad
+a_plus    129 intervals: largest (g - eta) / eta 1.149e-14, smallest 1 - lam worst (1 + 2^-50) 0.014394, largest delta / rad 0.0472
+a_minus   173 intervals: largest (g - eta) / eta 1.037e-14, smallest 1 - lam worst (1 + 2^-50) 0.008953, largest delta / rad 0.0001
+a_bridge    4 intervals: largest (g - eta) / eta 8.519e-15, smallest 1 - lam worst (1 + 2^-50) 0.016869, largest delta / rad 0.0001
+f0_up     105 intervals: largest (g - eta) / eta 1.133e-14, smallest 1 - lam worst (1 + 2^-50) 0.005480, largest delta / rad 0.0001
+f0_dn      68 intervals: largest (g - eta) / eta 1.033e-14, smallest 1 - lam worst (1 + 2^-50) 0.000114, largest delta / rad 0.0001
+f1_up      89 intervals: largest (g - eta) / eta 1.133e-14, smallest 1 - lam worst (1 + 2^-50) 0.003731, largest delta / rad 0.0001
+f1_dn     109 intervals: largest (g - eta) / eta 1.133e-14, smallest 1 - lam worst (1 + 2^-50) 0.008888, largest delta / rad 0.0001
+f2_up     136 intervals: largest (g - eta) / eta 1.133e-14, smallest 1 - lam worst (1 + 2^-50) 0.002509, largest delta / rad 0.0001
+f2_dn     300 intervals: largest (g - eta) / eta 1.366e-14, smallest 1 - lam worst (1 + 2^-50) 0.001151, largest delta / rad 0.0001
+f3u       165 intervals: largest (g - eta) / eta 1.133e-14, smallest 1 - lam worst (1 + 2^-50) 0.015579, largest delta / rad 0.0001
+joins with tight scaled by lam (1 + 2^-50): 1268 pass in the coverage ranges, worst (sup|cA - cB| + T) / rad_next 0.980672; pairs: a_minus/a_bridge ok, f0_up/f0_dn ok, f1_up/f1_dn ok, f2_up/f2_dn ok
+ALL PASS: 1278 intervals certified with the exact cell size (1273 with g > eta), largest (g - eta) / eta 1.366e-14, smallest remaining margin 1 - lam worst (1 + 2^-50) 1.141e-04, largest delta / rad 0.0472; 1268 joins and 4 pairs

@@ -44,6 +44,7 @@ def expected():
     for c in CH: r += [(c + ".rat.tight.npz", "runs", 1), (c + ".rat.tight.out", "runs", 1)]
     r += [("joins_rigorous.out", "runs", 0), ("combine.joins_rigorous.json", "runs", 0)] + [(c + ".joins_rigorous.json", "runs", 0) for c in ALL]
     r += [("joins_rigorous.rat.out", "runs", 1), ("combine.rat.joins_rigorous.json", "runs", 1)] + [(c + ".rat.joins_rigorous.json", "runs", 1) for c in ALL]
+    r += [("sigma_cover_check.out", "runs", 0), ("hrange_check.out", "runs", 0)]
     r += [("ends_wprime.out", "runs", 0), ("ends_wprime.json", "runs", 0), ("a_plus_exact_boxes.out", "runs", 0), ("a_plus_exact_boxes.json", "runs", 0),
           ("tail_constants.out", "runs", 0)]
     r += [("full_box_replay.jsonl", "runs", 0), ("full_box_replay.out", "runs", 0), ("branch_sheet_check.out", "runs", 0)]
@@ -80,6 +81,8 @@ def verdict(name, text, runs=None):
     if name == "kset_summary.out": return has(r"^ALL 1278 intervals"), "ALL 1278 intervals"
     if ".rat.tight" in name: return (not has(r"FAILS")) and has(r"test passed"), "no FAILS"
     if name.startswith("joins_rigorous"): return joins_verdict(runs, ".rat" if ".rat." in name else "")
+    if name == "sigma_cover_check.out": return has(r"^ALL PASS: 1278 intervals"), "ALL PASS: 1278 intervals"
+    if name == "hrange_check.out": return has(r"^ALL HOLD: 6 ranges"), "ALL HOLD: 6 ranges"
     if name == "ends_wprime.out": return has(r"^all chains: ok"), "all chains: ok"
     if name == "a_plus_exact_boxes.out": return len(re.findall(r"E inside B True, E inside the exact hull True", text)) == 3, "3 x E inside B and hull"
     if name == "tail_constants.out": return has(r"^ALL HOLD"), "ALL HOLD"

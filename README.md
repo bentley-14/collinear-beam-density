@@ -149,7 +149,8 @@ Reports of any discrepancy are welcome as issues on this repository.
 ## Citation
 
 Shilp Shah, *Scattering images of collinear beams in the planar Newtonian n-body problem*,
-December 2026, https://github.com/bentley-14/collinear-beam-density.
+Zenodo, December 2026, https://doi.org/10.5281/zenodo.25173810.
+Source: https://github.com/bentley-14/collinear-beam-density.
 
 ## Licence
 
